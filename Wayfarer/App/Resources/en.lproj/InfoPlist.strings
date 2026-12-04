@@ -1,0 +1,3 @@
+"NSLocalNetworkUsageDescription" = "Wayfarer uses the local network to securely pair with this iPhone through LocalDevVPN.";
+"NSLocationWhenInUseUsageDescription" = "Wayfarer uses your location to show and recenter on your real position after a simulated session.";
+"CFBundleDisplayName" = "Wayfarer";

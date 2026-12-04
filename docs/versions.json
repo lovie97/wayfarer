@@ -1,0 +1,60 @@
+{
+  "app": "Wayfarer",
+  "version": "0.1.0",
+  "build": 1,
+  "releaseTag": "v0.1.0-build1",
+  "prerelease": true,
+  "runtimeRequirement": "iOS 27 or later",
+  "physicalDeviceValidation": "Pending",
+  "downloads": [
+    {
+      "file": "Wayfarer-0.1.0-unsigned.ipa",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-0.1.0-unsigned.ipa",
+      "sha256": "ab569a7516316ffbe9a34471518c568dd08f5a0a0265426de83adca9b2226ccc",
+      "bytes": 2958995
+    },
+    {
+      "file": "Wayfarer-install-kit.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit.zip",
+      "sha256": "0afa97e7186026b2d9bf72f690b5cfe7473774f72e6592fb6c9d6d1f3f8ebc6d",
+      "bytes": 2939859
+    }
+  ],
+  "bootstrapScripts": [
+    {
+      "file": "setup.sh",
+      "url": "https://lovie97.github.io/wayfarer/setup.sh",
+      "sha256": "94207df66f696c9964e201585fd7e094ab67b332e67f8469b24bae25bbaccff3"
+    },
+    {
+      "file": "repair.sh",
+      "url": "https://lovie97.github.io/wayfarer/repair.sh",
+      "sha256": "94980ede419974e612f84dcb02af7858f494ead446759893641d808c1469566c"
+    },
+    {
+      "file": "handoff.py",
+      "url": "https://lovie97.github.io/wayfarer/handoff.py",
+      "sha256": "7af2f96dd9969b5ff364772e50e4a2dbdda15ca2797cb2f3db438af2300ed55c"
+    }
+  ],
+  "upstreamDownloads": [
+    {
+      "name": "install.sh",
+      "url": "https://raw.githubusercontent.com/FrizzleM/siboot/92e049ffdbe32cc9d67298ea141c85c68fb7bb95/minis/install.sh",
+      "sha256": "4273a0b0f3a0b02bf0928e2d2e76861e82a4eaab77d95414a3b5afeedcd2419d",
+      "bytes": 4717
+    },
+    {
+      "name": "siboot-aarch64",
+      "url": "https://raw.githubusercontent.com/FrizzleM/siboot/92e049ffdbe32cc9d67298ea141c85c68fb7bb95/minis/bin/siboot-aarch64",
+      "sha256": "30c1cd25483ecdec45323febc0c350818afd065ed34c6c330b59fbcb7208581b",
+      "bytes": 12077912
+    },
+    {
+      "name": "SideInstaller.ipa",
+      "url": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.1.0/SideInstaller.ipa",
+      "sha256": "5b69089fa88d00d18c4ae8ce8ed5d665d8a15220e06aad953b13446cb3d4a529",
+      "bytes": 10860622
+    }
+  ]
+}

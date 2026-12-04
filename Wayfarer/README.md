@@ -1,0 +1,68 @@
+# Wayfarer
+
+An iPhone location simulation app with its own branding, adapted from the historical MIT-licensed Roam Control source and extended against the current public feature documentation. Intended device platform: **iOS 27 or newer**. Location operation runs on the phone through **LocalDevVPN**, with no Mac companion or server required during use.
+
+This is a development build. The simulator build and automated checks validate application behavior, data handling and movement calculations. **On-device pairing, system-wide location changes, restoration and background behavior still require physical iOS 27 acceptance testing.** The included IPA is unsigned and must be signed before installation.
+
+## Features
+
+- On-device PIN pairing, device-only Keychain storage, import/replace/remove pairing, expiry guidance and local connection checks.
+- Place and coordinate search, map selection, map styles, favourites, recent places and last-location suggestions.
+- Fixed-location sessions, walking/driving/cycling directions, custom speeds, pause/resume, reverse and redirect.
+- Point and freehand routes, GPX import/export, proportional joystick movement, approximately 5 Hz movement updates and interpolated map markers.
+- Confirmed versus unconfirmed restoration, bounded connection recovery, accepted-position checkpoints and explicit recovery after relaunch.
+- Regional units, source-aware mainland China correction, backup/restore, reset and onboarding replay.
+- Themes, accessibility adaptations, ten language choices, live language switching and right-to-left layout.
+- Connection health, local diagnostics, reviewed support uploads, semantic release checking and optional usage statistics. Release checks and feedback links use `lovie97/wayfarer` on GitHub. Optional statistics, country counting and support uploads remain disabled until configured.
+
+See [IMPLEMENTATION.md](IMPLEMENTATION.md) for the implementation ledger and unverified acceptance gates. Source requirements and research are in the parent `research` folder.
+
+## Install with SideStore — iPhone users
+
+Read the [complete SideStore installation guide](SIDESTORE.md). It covers a fresh SideStore setup, installing the supplied IPA from Files, on-device pairing, everyday use, seven-day refreshes and troubleshooting.
+
+If SideStore already works, join Wi-Fi, connect LocalDevVPN, then choose **SideStore → My Apps → +** and select `Wayfarer-0.1.0-unsigned.ipa`. SideStore signs and installs it. Complete Wayfarer's introduction and **Pair This iPhone** flow. No Xcode build or Wayfarer server is required.
+
+The `build/Wayfarer-install-kit.zip` bundles the IPA and an offline installation guide. The [public install page](https://lovie97.github.io/wayfarer/) includes an experimental phone-first Open Minis → SideInstaller → SideStore Nightly route, plus a shortcut for an existing SideStore installation. Fresh phones without Developer Mode remain unverified. SideStore’s official computer-assisted installation and pairing-file repair remain available as fallbacks.
+
+## Build from source — developers only
+
+Requires a Mac with Xcode and XcodeGen. The checked-in native XCFramework was rebuilt from the pinned Rust source. Xcode 26.2 and its iOS 26.2 SDK were used for this development build; deployment is 26.0 for simulator checks, while on-device pairing requires iOS 27. A lower deployment target does not establish location-engine compatibility on older iOS releases.
+
+```sh
+./scripts/build.sh simulator
+./scripts/build.sh device
+```
+
+The device command creates `build/Wayfarer.xcarchive`, `build/Wayfarer-0.1.0-unsigned.ipa` and its SHA-256 checksum. Run `python3 scripts/package-source.py` to create a source archive excluding private configuration and build intermediates. Run `python3 scripts/package-install-kit.py` to bundle the IPA with the offline SideStore installation guide. Each build regenerates translations and records a UTC build timestamp. Open `Wayfarer.xcodeproj` in Xcode to select a development team and sign, or sign the IPA using your usual sideloading workflow. Keep the bundle identifier `app.wayfarer.location` stable across updates to preserve app data.
+
+For local configuration, copy `Configuration/Local.private.xcconfig.example` to `Configuration/Local.private.xcconfig`. This ignored file can set your signing team and optional first-party URLs. The simulator-only entitlements provide an isolated Keychain group for ad-hoc signed tests; do not copy them into a device signing profile.
+
+To rebuild the native engine, install Rust with `aarch64-apple-ios` and `aarch64-apple-ios-sim` targets, then run:
+
+```sh
+./scripts/build-pairing-engine.sh
+python3 scripts/build-license-notices.py
+```
+
+`Cargo.lock` and the `idevice` Git revision are pinned. Generated native intermediates and local signing settings are ignored by Git.
+
+## Verification
+
+```sh
+./scripts/test.sh
+cargo test --locked --manifest-path Native/RoamPairingFFI/Cargo.toml
+(cd Backend && python3 -m unittest -v test_server.py)
+```
+
+The test script uses the `Wayfarer QA` simulator. Set `WAYFARER_TEST_DEVICE` to an Xcode destination if using a different simulator. Unit tests cover route timing, GPX validation, backup policies, coordinate correction, retry limits, signing-key validation and actual simulator Keychain round trips. UI tests exercise onboarding, coordinate selection, manual cycling routes and live Spanish/Arabic switching. No test changes a physical phone's location.
+
+## Optional online services
+
+`Backend/` supplies a separate Python service for explicitly reviewed diagnostics, opt-in event counts, an install-country counter and release metadata. See [Backend/README.md](Backend/README.md). The service base URL and ingestion token are empty, so diagnostics uploads, analytics and country counts are unavailable in this package. Release checks use `https://api.github.com/repos/lovie97/wayfarer/releases`; bug/feature links open `https://github.com/lovie97/wayfarer/issues`. Stable-release checks ignore development prereleases. Forks should replace those two public project URLs with their own. No original Roam Control or TelemetryDeck service receives Wayfarer app data.
+
+## Provenance
+
+Historical source: Roam Control 0.9.0 Build 29, commit `0654d132fcf1129f6487173763222bc5a65315cc`, distributed under MIT. Current public docs were audited at `b53d785d85955a38cb12b1f53f88e6a1ffe9583f`; the current proprietary implementation was not available. This app therefore targets documented functional parity and does not claim identical undocumented behavior or backup interoperability with newer proprietary releases.
+
+The original MIT notice is preserved in `LICENSE`; dependency notices are bundled and visible under Open Source Licenses. Native `roam_pairing_*` symbols and some internal file/type names remain for ABI/source continuity. The app's name, icon, bundle identifier, URL scheme and service destinations use Wayfarer identity.

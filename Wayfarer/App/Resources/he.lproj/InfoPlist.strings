@@ -1,0 +1,3 @@
+"NSLocalNetworkUsageDescription" = "Wayfarer משתמש ברשת המקומית לצימוד מאובטח של iPhone זה דרך LocalDevVPN.";
+"NSLocationWhenInUseUsageDescription" = "Wayfarer משתמש במיקום שלכם להצגת המיקום האמיתי ולמרכוז המפה לאחר סימולציה.";
+"CFBundleDisplayName" = "Wayfarer";

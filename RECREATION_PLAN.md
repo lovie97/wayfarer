@@ -1,0 +1,160 @@
+# Recreating Roam Control for iPhone and iOS 27
+
+Research completed 4 December 2026. Target confirmed by the user: everyday operation entirely on the iPhone, running iOS 27. This document specifies the implementation; it does not claim a built or device-tested replacement.
+
+**Implementation update:** the app is now built as [Wayfarer](Wayfarer/README.md). Its [implementation ledger](Wayfarer/IMPLEMENTATION.md) distinguishes implemented features, simulator checks and pending physical-device acceptance. The initial tooling concern below was resolved by adapting the historical source to build with the installed iOS 26.2 SDK; iOS 27 pairing remains a runtime requirement.
+
+## Decision
+
+The mechanism is reproducible. Apple supplies a developer service for simulated location, and a preserved MIT-licensed version of Roam Control contains the actual connection implementation. Build our own SwiftUI/MapKit app over the MIT `idevice` Rust library, selectively adapting the licensed historical bridge where useful. Implement the later features against the public specification and the acceptance checklist.
+
+Keep LocalDevVPN as a separate on-phone dependency for the first full-parity release, matching Roam Control. No Mac companion is needed during normal use. Building and signing the app remain separate development/distribution steps. Folding the VPN into our own app would be an additional engineering project, not a prerequisite for matching the reference.
+
+**Scope baseline:** publicly available Roam Control 0.9.9 Build 105. Build 108 is described as carrying forward Build 105 features with App Store/privacy changes; it is no longer available. Full parity means every current documented behavior is implemented and verified, with undocumented details explicitly investigated rather than guessed.
+
+## What the investigation established
+
+| Finding | Evidence and consequence |
+|---|---|
+| Current upstream is documentation and binary releases | Main at `b53d785d85955a38cb12b1f53f88e6a1ffe9583f` does not publish the current app source. Its current license is proprietary. |
+| A historical MIT implementation survives | Commit `0654d132fcf1129f6487173763222bc5a65315cc` contains Build 29 Swift, Rust, Xcode configuration, dependency lockfile and MIT license. The same commit/license resolve through original upstream, not just a fork. |
+| The transport is known | Historical source explicitly connects through remote pairing, LocalDevVPN, TLS-PSK, RSD and DVT LocationSimulation. Later proprietary internals were not inspected. |
+| iOS 27 wireless pairing is documented by Apple | Apple's Device Hub documentation describes wireless pairing on iOS/iPadOS 27+. Developer Mode, user pairing and Local Network access are part of setup. |
+| One connection supports all motion features | Fixed mode sets a coordinate; walking/driving/cycling and joystick modes supply changing coordinates to the same writer. Route planning and motion models are app logic. |
+| Background operation is conditional | The historical app uses `BGContinuedProcessingTask`. Apple permits cancellation and system termination; recovery is part of the product, not an optional polish feature. |
+| Restoration must be redesigned carefully | The early MIT bridge ignores the result of its clear command. Our app must distinguish confirmed command completion, an unconfirmed stop, and waiting for a fresh real location. |
+| The recovered project needed SDK adaptation | Installed Xcode is 26.2, build 17C52, with iOS 26.2 SDK. Compatibility fixes and a 26.0 deployment target now permit simulator builds and unsigned device archives with that SDK. On-device pairing still checks for iOS 27. No toolchain upgrade was performed. |
+
+See [source history and reuse](research/history-and-reuse.md) and [Apple mechanism evidence](research/apple-location-mechanism.md) for immutable links and exact source references.
+
+## How it changes location
+
+```mermaid
+flowchart TD
+    UI[Our SwiftUI app: map, routes, joystick] --> Engine[Session coordinator and movement engine]
+    Engine --> Bridge[Swift to Rust bridge using idevice]
+    Pair[iOS Developer Mode: user PIN pairing] --> Keys[Device-only Keychain identity]
+    Keys --> Bridge
+    Bridge --> VPN[LocalDevVPN: local path back to this iPhone]
+    VPN --> Tunnel[Authenticated developer tunnel]
+    Tunnel --> RSD[Remote Service Discovery]
+    RSD --> DVT[Apple Instruments LocationSimulation service]
+    DVT --> Location[iOS reported location]
+    Location --> Apps[Apps consuming location]
+```
+
+The historical source opens `com.apple.instruments.server.services.LocationSimulation`, invokes `simulateLocationWithLatitude:longitude:` for updates, and uses `stopLocationSimulation` to clear the simulation. The network path authenticates against the locally stored pairing identity before reaching that service.
+
+For initial pairing, our app advertises `_remotepairing-pairable-host._tcp`; iOS Settings initiates the connection, and the user enters the PIN generated by the app. For later sessions, our app browses `_remotepairing._tcp`, validates its `authTag` against the saved identity, and connects using the discovered port. This remote-pairing record must not be assumed interchangeable with an ordinary USB pairing file.
+
+Developer Mode enables the necessary development functionality; it is not itself a location picker. LocalDevVPN supplies connectivity rather than location coordinates. This does not change internet IP geolocation, GPS radio signals, or every application's independent location estimate. Apple exposes `CLLocationSourceInformation.isSimulatedBySoftware`, so compatibility with a specific app must be tested.
+
+## Feature scope
+
+The complete implementation and acceptance inventory is [feature-parity.md](research/feature-parity.md): 103 individually identified requirements across 13 groups. The table below groups that inventory for planning; it is not a substitute for its individual checks.
+
+| Area | Required behavior |
+|---|---|
+| Onboarding and pairing | Four-page introduction; Developer Mode guidance; prepare Settings before starting pairing timer; six-digit PIN; notifications; phase-specific expiry/cancellation/retry; local pairing-file import, replace and remove; device-only Keychain storage. |
+| Connection setup | LocalDevVPN install/open/callback; Wi-Fi discovery; cellular off/connect/on guidance with automatic detection and manual fallback; stale announcement and mismatched-device handling; bounded reconnection; tested Personal VPN coexistence. |
+| Map and selection | Apple Maps search with live results and addresses; coordinate entry; map pins; copy/clear selection; recent-location resume; compass; real/simulated recenter behavior; standard/satellite/hybrid styles; map framing, follow and gesture behavior. |
+| Fixed location | Start, hold and update over the same session; explicit status; Stop & Restore with confirmation and accurate restoration state. |
+| Walking, driving, cycling | Mode-specific Apple Maps route previews; custom speeds; progress, remaining distance/time and arrival estimates; pause/resume; reverse; redirect/new destination without dropping the connection; destination actions. |
+| Movement behavior | About five device updates per second during motion; smooth map interpolation; walking pace; driving acceleration, cruise, braking, turn slowdown and selected manoeuvre pauses; cycling slowdown; manual-route bend detection. Exact proprietary tuning remains unspecified. |
+| Manual routes | Point-by-point waypoints; preserve selected endpoint; freehand drawing; two-finger map gestures during drawing; stroke undo; clear/cancel; start/end markers; modes work with walking, driving and cycling. |
+| Joystick | Start from active or newly selected position; progressive drag-to-speed; directional movement; speed units; follow; stop/restoration; interruption recovery without filling history with intermediate samples. |
+| GPX | Import tracks and routes; validate and clean coordinates; reject disconnected segments; import errors; export prepared routes as GPX 1.1 tracks; reliable copy-based document picker for re-signed installs. |
+| Saved data and units | Favourites add/delete/rename/reorder; chronological 30-item history; miles/kilometres and mph/km/h; locale defaults and short-distance thresholds. |
+| Recovery and background | Fixed/route/joystick recovery; checkpoint latest accepted position; preserve route mode and remaining progress; foreground-started continued task; correct expiration/cancellation behavior; explicit resume/restore/already-restored choices. |
+| Regional compatibility | Mainland China correction Off/Automatic/Force; preserve intended manually entered coordinates; locale formatting; documented timezone/restoration behavior with physical-device checks. |
+| Backup and reset | Versioned export/import of favourites, history and supported preferences; validation and migration; clear exclusions of pairing, session state, diagnostics and analytics identity/consent; replay introduction; reset. |
+| Diagnostics and support | Non-destructive connection check; pairing, network, scheduler, write and restoration status; copy/share sanitized diagnostics; reviewed opt-in support upload and short code; retention disclosure; bug/feature forms. |
+| Settings and accessibility | Automatic/light/dark appearance; Dynamic Type; VoiceOver; Reduce Motion; scrollable large-text layouts; localized permissions and errors; in-app help. |
+| Languages | English, Hebrew, Arabic, Simplified Chinese, Traditional Chinese, Japanese, Vietnamese, French, German and Spanish; System Default; immediate switching; Arabic/Hebrew RTL and isolated technical codes. |
+| Distribution and updates | Own app identity and signing; SideStore/LiveContainer behavior; semantic-version checks; ignore draft/prerelease updates; dismissal identity; immutable build metadata and release checksums. |
+| Privacy and service features | Opt-in activity statistics, off by default; clear disclosure and opt-out cancellation/identity deletion; separate documented country install counter; reviewed support uploads. Use our own services, schemas, limits and policy, never Roam's endpoints. |
+
+Some features refer to a particular release history, such as Roam's old-to-new bundle identifier migration. We need equivalent backup/schema migration support for our app, not another product's identity transition. Importing existing proprietary Roam backup files is an interoperability feature whose format must first be established; generic backup parity does not prove it.
+
+Strict parity includes the documented telemetry, country-count and support capabilities even though location simulation itself needs no analytics backend. Keep those capabilities explicitly tracked. Dropping or changing them for a personal-only edition should be a recorded product decision, not silently called full parity. Research has not contacted any ingestion or support endpoint.
+
+## Implementation design
+
+| Module | Responsibility and boundary |
+|---|---|
+| `DeviceTransport` | Rust `idevice`, C ABI and a Swift wrapper for pairing, authentication, tunnel, discovery, location writes and clear. Typed errors, explicit memory ownership, cancellation and timeouts. No UI or route math. |
+| `PairingCoordinator` | Bonjour advertisement, PIN interaction, Settings/notification flow and storage. Validate imported records and match device announcements. Never log/export identity keys. |
+| `SessionCoordinator` | One serialized owner of the connection, lifecycle and latest accepted location. Restore takes priority over all pending writes. Distinguish requested, submitted and acknowledged operations. |
+| `MovementEngine` | Deterministic position generation for fixed, route and joystick modes using monotonic elapsed time. Shared route-distance model and mode-specific speed profiles. |
+| `RoutePlanner` | MapKit directions by transport mode; manual/freehand route geometry; waypoints and bend/manoeuvre metadata; unsupported-route errors. |
+| `MapPresentation` | MapKit UI, search, camera/follow behavior and visual interpolation. Presentation coordinates must not silently overwrite the canonical simulation coordinates. |
+| `GPXCodec` | Bounded parsing/export, validation and segment policy; copy imports into app-owned temporary storage. Keep this independent of document-picker UI. |
+| `Persistence` | Local favourites/history/settings, versioned recovery checkpoints and versioned backups. Keychain records remain outside ordinary backup export. |
+| `BackgroundCoordinator` | Continued task registration under the actual signed bundle identity, progress, expiration handling and recovery. No promise of automatic execution after force quit. |
+| `Diagnostics` | Sanitized event history, non-destructive probes, visible errors and export/review. Avoid raw native errors leaking credentials or coordinates. |
+| `Localization` | String Catalogs, locale formatting, live language selection, RTL, VoiceOver labels and dynamic layout tests. |
+| `ServiceClients` | Separate update, analytics, install-count and explicit support-upload clients; independently configurable destinations and retention. No dependency of core location controls on analytics availability. |
+
+Use SwiftUI for screens and MapKit for maps/directions, with UIKit integration where needed for precise gesture handling and copy-based file imports. Use an actor or equivalent serial executor for the session owner; moving a map camera must never race with sending a stop command. Rebuild the Rust bridge from source for arm64 device and simulator slices instead of trusting the historical precompiled archive.
+
+### State and data contracts
+
+The connection lifecycle is `unpaired → ready → discovering → verifying → active → restoring → stopped`, with separate `interrupted` and `restorationUnconfirmed` states. Movement state is orthogonal: `fixed`, `moving`, `paused`, `arrived` or `joystickIdle`. A paused route still has an active simulated location.
+
+- Persist a recovery checkpoint before beginning an operation that could leave simulation active, then update it with accepted position/progress. Store route source, geometry, mode, speed, direction and pause state, with a schema version.
+- Checkpoint and advance progress using accepted transport updates where acknowledgement is available; the exact DVT success semantics must be validated. Do not label a local queue insertion as device acknowledgement.
+- Keep only the latest pending movement coordinate. After disconnection, discard queued stale coordinates and let the recovery policy decide the next point.
+- Stop cancels motion generation first, then attempts a bounded clear. Keep recovery state if the clear fails. A command completion and a fresh real Core Location sample are different facts.
+- Use canonical WGS84 coordinates internally. Apply regional map compatibility conversions at explicit, source-aware boundaries to avoid double conversion.
+- Never derive route progress from map rendering cadence. Use monotonic elapsed time and geodesic path distance; define behavior for execution gaps without silently jumping a long distance.
+- Diagnostics checks must not call set or clear. A recovery action which does change device state must be clearly named and user initiated.
+
+### Dependencies and ownership
+
+Retain the MIT copyright/license notices for any historical Roam code and `idevice` code incorporated into the new product. Pin exact dependency revisions and audit the shipped dependency graph. The preserved source baseline is reproducible evidence; it is not a grant for later proprietary revisions.
+
+Use our own app name, icon, bundle identifier, URL scheme, onboarding copy, support pages and backend destinations. This is our product incorporating licensed components, not a clean-room implementation if historical code is adapted. Independent GPL/AGPL projects were used to corroborate protocol behavior; incorporating their code is unnecessary for this design.
+
+## Delivery sequence and completion gates
+
+These are dependency-ordered milestones, not promised calendar estimates. Device access, signing and protocol behavior determine the first milestone's duration.
+
+| Milestone | Deliverable | Gate before proceeding |
+|---|---|---|
+| 1. Prove transport | Minimal iOS 27 app with pair, set, update and restore, connected through LocalDevVPN; own bundle identity; rebuilt native code. | On-device PIN pairing, independent location observation, persistent connection updates and honest restoration results all pass on the intended iPhone. |
+| 2. Prove lifecycle | Session actor, recovery records, background task and Wi-Fi/cellular reconnection. | Lock/background/foreground, tunnel loss, task expiration, force quit and failed clear produce correct recoverable states; measure actual execution gaps. |
+| 3. Complete motion | Walking/driving/cycling engine, MapKit/manual/freehand routes, joystick, GPX and units. | Deterministic movement and file-fixture tests plus physical route sessions; every transport mode supports pause/resume/reverse/redirect/restore. |
+| 4. Complete product surface | Saved data, backups, regional handling, diagnostics, help, settings and all languages/accessibility. | All corresponding feature IDs demonstrated; RTL/large type/VoiceOver inspected; malformed imports fail without corrupting data. |
+| 5. Complete services and packaging | Update checks, privacy service capabilities, support codes, release metadata, notices and signed/sideloaded release. | Own endpoints and disclosures match behavior; release installs and operates via supported signing paths; runtime uses no Mac. |
+| 6. Parity sign-off | Evidence for every applicable feature-checklist item on a pinned reference scope and tested OS/device matrix. | No unimplemented row presented as complete; remaining undocumented behavior resolved or explicitly reported as a gap. |
+
+The first deliverable should establish the transport and restore behavior, since every feature depends on them. An attractive map prototype alone would not answer the feasibility question.
+
+## Verification plan
+
+Automated tests should cover substantive logic: coordinate parsing/bounds, units and locale formatting, route interpolation and speed profiles, pause/reverse/redirect, GPX fixtures including disconnected tracks, backup schema migrations, session races/late callbacks, bounded retry, write coalescing, clear failures and telemetry redaction. Use a fake transport for those tests; never report a mocked success as device compatibility.
+
+Physical-device verification must include the intended iOS 27 build, Wi-Fi and cellular startup, screen lock and task expiry, simultaneous supported Personal VPN, signing variations, Location/Local Network permissions, stale pairing, VPN interruption, force quit/reboot, and restore confirmation in another location consumer. Simulators are useful for UI and logic but cannot prove the real pairing or developer-service path.
+
+Prove first-use developer-service availability on a clean device, then after reboot and an OS update, without a Mac first mounting a Developer Disk Image or otherwise preparing the device. The historical Roam connection path does not mount a developer image; whether the intended device needs any prior preparation remains an on-device test question. This is required before claiming completely computer-free setup as well as computer-free daily operation.
+
+Document session duration, acknowledgements, execution gaps, last accepted coordinate and restoration outcome. Test a fixed location, each movement mode, and a joystick session. Confirm that favourites/backups/diagnostics do not leak pairing credentials. Test fresh install, upgrade, reset and re-signing separately.
+
+## Remaining uncertainties
+
+1. The latest proprietary implementation's exact speed curves, pauses, GPX cleaning tolerances, recovery timing, correction heuristics, backup format and diagnostic payloads are not public. Implement the documented contracts and investigate visible behavior where exact matching matters.
+2. No actual iPhone was connected or modified. The protocol is confirmed in source, but compatibility with the user's exact device/build has not been tested.
+3. Continuous background execution cannot be guaranteed. Design for interruption and make the UI truthful about its state.
+4. The documented timezone handling is not proof that an ordinary app may directly set the system timezone. Check the actual effect of location simulation and restoration under automatic timezone settings.
+5. A single self-contained app with an integrated VPN extension has not been validated. LocalDevVPN matches the reference dependency and satisfies on-phone runtime.
+6. App Store distribution is uncertain: upstream reports its App Store and TestFlight availability were disabled after the November 2026 release. Plan a tested signing/sideloading route first; do not promise store approval.
+
+## Research deliverables
+
+- [Complete feature and acceptance inventory](research/feature-parity.md)
+- [Exact Apple mechanism, source citations and device feasibility test](research/apple-location-mechanism.md)
+- [Historical source, license and reuse audit](research/history-and-reuse.md)
+- Current documentation reference: `reference/Roam-Control` at `b53d785d85955a38cb12b1f53f88e6a1ffe9583f`.
+- Historical MIT source reference: `reference/Roam-Control-MIT` at `0654d132fcf1129f6487173763222bc5a65315cc`.
+
+No current proprietary binary was decompiled or repackaged. No new app build, device test, deployment, telemetry submission or software installation was performed during this research.

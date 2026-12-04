@@ -1,0 +1,211 @@
+{
+  "Test this iPhone’s location and movement.": {
+    "de": "Teste den Standort und die Bewegung dieses iPhones.",
+    "fr": "Testez la position et les déplacements de cet iPhone.",
+    "es": "Prueba la ubicación y el movimiento de este iPhone.",
+    "he": "בדיקת המיקום והתנועה של iPhone זה.",
+    "ar": "اختبر موقع هذا الـ iPhone وحركته.",
+    "zh-Hans": "测试此 iPhone 的位置与移动。",
+    "zh-Hant": "測試此 iPhone 的位置與移動。",
+    "ja": "このiPhoneの位置と移動をテストします。",
+    "vi": "Kiểm thử vị trí và chuyển động của iPhone này."
+  },
+  "Enable Developer Mode. Prepare Settings, complete six-digit pairing, and keep the pairing record on this iPhone.": {
+    "de": "Aktiviere den Entwicklermodus. Bereite die Einstellungen vor, kopple mit dem sechsstelligen Code und bewahre den Kopplungsdatensatz auf diesem iPhone auf.",
+    "fr": "Activez le mode développeur. Préparez Réglages, effectuez le jumelage à six chiffres et conservez le fichier de jumelage sur cet iPhone.",
+    "es": "Activa el modo de desarrollador. Prepara Ajustes, completa el enlace de seis dígitos y guarda el registro de enlace en este iPhone.",
+    "he": "יש להפעיל את מצב המפתחים, להכין את מסך ההגדרות, להשלים את הקישור בקוד בן שש ספרות ולשמור את רשומת הקישור ב-iPhone זה.",
+    "ar": "فعّل نمط المطور. جهّز الإعدادات، وأكمل الاقتران بالرمز المكوّن من ستة أرقام، واحتفظ بسجل الاقتران على هذا الـ iPhone.",
+    "zh-Hans": "启用开发者模式，准备好“设置”，使用六位数代码完成配对，并将配对记录保存在此 iPhone 上。",
+    "zh-Hant": "啟用開發者模式，準備好「設定」，使用六位數代碼完成配對，並將配對記錄保存在此 iPhone 上。",
+    "ja": "デベロッパモードを有効にし、設定画面を準備して6桁のコードでペアリングします。ペアリング記録はこのiPhoneに保存してください。",
+    "vi": "Bật Chế độ nhà phát triển. Chuẩn bị màn hình Cài đặt, hoàn tất ghép đôi bằng mã sáu chữ số và giữ bản ghi ghép đôi trên iPhone này."
+  },
+  "Connect LocalDevVPN": {
+    "de": "LocalDevVPN verbinden",
+    "fr": "Connecter LocalDevVPN",
+    "es": "Conectar LocalDevVPN",
+    "he": "חיבור LocalDevVPN",
+    "ar": "توصيل LocalDevVPN",
+    "zh-Hans": "连接 LocalDevVPN",
+    "zh-Hant": "連接 LocalDevVPN",
+    "ja": "LocalDevVPNに接続",
+    "vi": "Kết nối LocalDevVPN"
+  },
+  "Enable the local tunnel before starting. On cellular, follow the prompts to turn mobile data off and back on.": {
+    "de": "Aktiviere vor dem Start den lokalen Tunnel. Folge bei einer Mobilfunkverbindung den Hinweisen, mobile Daten aus- und wieder einzuschalten.",
+    "fr": "Activez le tunnel local avant de commencer. Sur le réseau cellulaire, suivez les invites pour désactiver puis réactiver les données mobiles.",
+    "es": "Activa el túnel local antes de empezar. En la red móvil, sigue las indicaciones para desactivar y volver a activar los datos móviles.",
+    "he": "יש להפעיל את המנהרה המקומית לפני ההתחלה. בחיבור סלולרי, יש לפעול לפי ההנחיות לכיבוי הנתונים הסלולריים ולהפעלתם מחדש.",
+    "ar": "فعّل النفق المحلي قبل البدء. عند استخدام الشبكة الخلوية، اتبع التعليمات لإيقاف البيانات الخلوية ثم تشغيلها مجددًا.",
+    "zh-Hans": "开始前请启用本地隧道。使用蜂窝网络时，按照提示关闭并重新开启蜂窝数据。",
+    "zh-Hant": "開始前請啟用本機通道。使用行動網路時，依照提示關閉並重新開啟行動數據。",
+    "ja": "開始前にローカルトンネルを有効にしてください。モバイル通信では、案内に従ってモバイルデータ通信を一度オフにしてからオンに戻します。",
+    "vi": "Bật đường hầm cục bộ trước khi bắt đầu. Khi dùng mạng di động, làm theo hướng dẫn để tắt rồi bật lại dữ liệu di động."
+  },
+  "Choose a Location": {
+    "de": "Standort wählen",
+    "fr": "Choisir un lieu",
+    "es": "Elegir una ubicación",
+    "he": "בחירת מיקום",
+    "ar": "اختيار موقع",
+    "zh-Hans": "选择位置",
+    "zh-Hant": "選擇位置",
+    "ja": "場所を選択",
+    "vi": "Chọn vị trí"
+  },
+  "Search places or coordinates, tap the map, or choose a favourite or recent place.": {
+    "de": "Suche nach Orten oder Koordinaten, tippe auf die Karte oder wähle einen Favoriten oder zuletzt verwendeten Ort.",
+    "fr": "Recherchez un lieu ou des coordonnées, touchez la carte ou choisissez un favori ou un lieu récent.",
+    "es": "Busca lugares o coordenadas, toca el mapa o elige un lugar favorito o reciente.",
+    "he": "אפשר לחפש מקומות או קואורדינטות, להקיש על המפה או לבחור מקום מהמועדפים או מההיסטוריה.",
+    "ar": "ابحث عن أماكن أو إحداثيات، أو اضغط على الخريطة، أو اختر مكانًا مفضّلًا أو حديثًا.",
+    "zh-Hans": "搜索地点或坐标、轻点地图，或选择收藏及最近使用的地点。",
+    "zh-Hant": "搜尋地點或座標、點一下地圖，或選擇喜好及最近使用的地點。",
+    "ja": "場所や座標を検索するか、地図をタップするか、お気に入りや最近使った場所から選択します。",
+    "vi": "Tìm địa điểm hoặc tọa độ, chạm vào bản đồ, hoặc chọn địa điểm yêu thích hay gần đây."
+  },
+  "Wayfarer": {
+    "de": "Wayfarer",
+    "fr": "Wayfarer",
+    "es": "Wayfarer",
+    "he": "Wayfarer",
+    "ar": "Wayfarer",
+    "zh-Hans": "Wayfarer",
+    "zh-Hant": "Wayfarer",
+    "ja": "Wayfarer",
+    "vi": "Wayfarer"
+  },
+  "Start holds one location. Choose another place and tap Update Location to move the active session.": {
+    "de": "Start hält einen Standort fest. Wähle einen anderen Ort und tippe auf „Standort aktualisieren“, um die aktive Sitzung dorthin zu verschieben.",
+    "fr": "Démarrer maintient une position fixe. Choisissez un autre lieu, puis touchez Mettre à jour la position pour déplacer la session active.",
+    "es": "Iniciar mantiene una ubicación fija. Elige otro lugar y toca Actualizar ubicación para mover la sesión activa.",
+    "he": "התחלה מקבעת מיקום אחד. כדי להעביר את ההפעלה הפעילה, יש לבחור מקום אחר ולהקיש על עדכון מיקום.",
+    "ar": "يحافظ زر البدء على موقع واحد. اختر مكانًا آخر واضغط على تحديث الموقع لنقل الجلسة النشطة.",
+    "zh-Hans": "开始后将保持在一个位置。选择其他地点并轻点“更新位置”，即可移动当前会话的位置。",
+    "zh-Hant": "開始後將保持在一個位置。選擇其他地點並點一下「更新位置」，即可移動目前階段的位置。",
+    "ja": "開始すると1か所に位置を固定します。別の場所を選び「位置を更新」をタップすると、実行中のセッションの位置を変更できます。",
+    "vi": "Bắt đầu giữ nguyên một vị trí. Chọn địa điểm khác rồi chạm Cập nhật vị trí để di chuyển phiên đang hoạt động."
+  },
+  "Preview Apple Maps directions, choose a mode and speed, then start. Pause holds position. Resume, reverse or choose a new destination to continue.": {
+    "de": "Sieh dir die Route in Apple Karten an, wähle Modus und Tempo und starte. Pause hält die Position. Setze die Route fort, kehre um oder wähle ein neues Ziel.",
+    "fr": "Prévisualisez un itinéraire Apple Plans, choisissez un mode et une vitesse, puis démarrez. La pause maintient la position. Reprenez, inversez le trajet ou choisissez une nouvelle destination.",
+    "es": "Consulta la ruta de Apple Maps, elige un modo y una velocidad y empieza. Pausar mantiene la posición. Reanuda, invierte la ruta o elige un nuevo destino para continuar.",
+    "he": "אפשר להציג מסלול של מפות Apple, לבחור מצב ומהירות ולהתחיל. השהיה שומרת על המיקום. להמשך, אפשר לחדש, להפוך את המסלול או לבחור יעד חדש.",
+    "ar": "عاين مسار خرائط Apple، واختر النمط والسرعة، ثم ابدأ. يثبت الإيقاف المؤقت الموقع. استأنف أو اعكس المسار أو اختر وجهة جديدة للمتابعة.",
+    "zh-Hans": "预览 Apple 地图路线，选择模式和速度，然后开始。暂停会保持当前位置。您可以继续、反向行进或选择新目的地。",
+    "zh-Hant": "預覽 Apple 地圖路線，選擇模式與速度，然後開始。暫停會保持目前位置。您可以繼續、反向行進或選擇新目的地。",
+    "ja": "Appleマップの経路を確認し、移動モードと速度を選んで開始します。一時停止するとその位置を保持します。再開、逆方向への移動、新しい目的地の選択ができます。",
+    "vi": "Xem trước chỉ đường Apple Maps, chọn chế độ và tốc độ rồi bắt đầu. Tạm dừng sẽ giữ vị trí. Tiếp tục, đảo chiều hoặc chọn đích mới để đi tiếp."
+  },
+  "Draw points or freehand strokes when directions are unavailable. Undo removes the last addition. Import a continuous GPX track or route, or export a prepared route.": {
+    "de": "Zeichne Punkte oder Freihandlinien, wenn keine Route verfügbar ist. Rückgängig entfernt die letzte Ergänzung. Importiere einen durchgehenden GPX-Track oder eine GPX-Route oder exportiere eine vorbereitete Route.",
+    "fr": "Dessinez des points ou des traits à main levée si aucun itinéraire n’est disponible. Annuler retire le dernier ajout. Importez une trace ou un itinéraire GPX continu, ou exportez un itinéraire préparé.",
+    "es": "Dibuja puntos o trazos a mano alzada cuando no haya indicaciones. Deshacer elimina la última adición. Importa un recorrido o una ruta GPX continua, o exporta una ruta preparada.",
+    "he": "כשאין הוראות מסלול, אפשר לצייר נקודות או קווים ביד חופשית. ביטול מסיר את התוספת האחרונה. אפשר לייבא מסלול GPX רציף או לייצא מסלול מוכן.",
+    "ar": "ارسم نقاطًا أو خطوطًا حرة عند تعذّر الحصول على اتجاهات. يزيل التراجع آخر إضافة. استورد مسار GPX متصلًا أو صدّر مسارًا جاهزًا.",
+    "zh-Hans": "无法获取导航路线时，可逐点或徒手绘制。“撤销”会移除最后添加的内容。您可以导入连续的 GPX 轨迹或路线，也可导出已准备好的路线。",
+    "zh-Hant": "無法取得導航路線時，可逐點或徒手繪製。「復原」會移除最後新增的內容。您可以匯入連續的 GPX 軌跡或路線，也可匯出已準備好的路線。",
+    "ja": "経路が取得できない場合は、点やフリーハンドで描画します。「取り消す」で最後の追加を削除できます。連続したGPXトラックやルートの読み込み、準備したルートの書き出しもできます。",
+    "vi": "Vẽ điểm hoặc nét tự do khi không có chỉ đường. Hoàn tác xóa phần vừa thêm. Nhập đường đi hoặc tuyến GPX liên tục, hoặc xuất tuyến đã chuẩn bị."
+  },
+  "Drag for direction and speed; release to hold position. Movement points are not added to history.": {
+    "de": "Ziehe, um Richtung und Tempo zu wählen; lasse los, um die Position zu halten. Bewegungspunkte werden nicht im Verlauf gespeichert.",
+    "fr": "Faites glisser pour choisir la direction et la vitesse, puis relâchez pour maintenir la position. Les points du déplacement ne sont pas ajoutés à l’historique.",
+    "es": "Arrastra para elegir dirección y velocidad; suelta para mantener la posición. Los puntos del movimiento no se añaden al historial.",
+    "he": "גרירה קובעת כיוון ומהירות; שחרור שומר על המיקום. נקודות התנועה אינן מתווספות להיסטוריה.",
+    "ar": "اسحب لتحديد الاتجاه والسرعة، ثم اترك لتثبيت الموقع. لا تُضاف نقاط الحركة إلى السجل.",
+    "zh-Hans": "拖动以选择方向和速度，松开即可保持位置。移动过程中的位置点不会加入历史记录。",
+    "zh-Hant": "拖曳以選擇方向與速度，放開即可保持位置。移動過程中的位置點不會加入記錄。",
+    "ja": "ドラッグで方向と速度を選び、指を離すとその位置を保持します。移動途中の地点は履歴に追加されません。",
+    "vi": "Kéo để chọn hướng và tốc độ; thả để giữ vị trí. Các điểm trong quá trình di chuyển không được thêm vào lịch sử."
+  },
+  "Drag to explore the map. Tap the location control to follow movement again; tap the compass to face north.": {
+    "de": "Ziehe, um die Karte zu erkunden. Tippe auf die Standorttaste, um der Bewegung wieder zu folgen, oder auf den Kompass, um die Karte nach Norden auszurichten.",
+    "fr": "Faites glisser pour explorer la carte. Touchez le bouton de position pour suivre de nouveau le déplacement, ou la boussole pour orienter la carte au nord.",
+    "es": "Arrastra para explorar el mapa. Toca el botón de ubicación para volver a seguir el movimiento; toca la brújula para orientar el mapa al norte.",
+    "he": "אפשר לגרור כדי לסייר במפה. הקשה על כפתור המיקום תחזיר את המעקב אחר התנועה; הקשה על המצפן תכוון את המפה לצפון.",
+    "ar": "اسحب لاستكشاف الخريطة. اضغط على زر الموقع لمتابعة الحركة مجددًا، أو على البوصلة لتوجيه الخريطة نحو الشمال.",
+    "zh-Hans": "拖动以浏览地图。轻点定位按钮可重新跟随移动，轻点指南针可将地图朝向北方。",
+    "zh-Hant": "拖曳以瀏覽地圖。點一下定位按鈕可重新跟隨移動，點一下指南針可將地圖朝向北方。",
+    "ja": "ドラッグして地図を探索できます。位置ボタンをタップすると移動の追跡に戻り、コンパスをタップすると北が上になります。",
+    "vi": "Kéo để khám phá bản đồ. Chạm nút vị trí để theo dõi chuyển động trở lại; chạm la bàn để hướng bản đồ về phía bắc."
+  },
+  "Confirm Stop & Restore and keep Wayfarer open until the result is known. Other apps may need a fresh location sample to show the real position.": {
+    "de": "Bestätige „Stoppen & Wiederherstellen“ und lasse Wayfarer offen, bis das Ergebnis feststeht. Andere Apps benötigen eventuell eine neue Standortmessung, um die echte Position anzuzeigen.",
+    "fr": "Confirmez Arrêter et rétablir, puis gardez Wayfarer ouvert jusqu’au résultat. Les autres apps peuvent avoir besoin d’une nouvelle mesure de position pour afficher le lieu réel.",
+    "es": "Confirma Detener y restaurar y mantén Wayfarer abierto hasta conocer el resultado. Otras apps pueden necesitar una nueva lectura de ubicación para mostrar la posición real.",
+    "he": "יש לאשר עצירה ושחזור ולהשאיר את Wayfarer פתוח עד שתתקבל תוצאה. ייתכן שאפליקציות אחרות יצטרכו קריאת מיקום חדשה כדי להציג את המיקום האמיתי.",
+    "ar": "أكّد الإيقاف والاستعادة، واترك Wayfarer مفتوحًا حتى تظهر النتيجة. قد تحتاج التطبيقات الأخرى إلى قراءة موقع جديدة لعرض الموقع الحقيقي.",
+    "zh-Hans": "确认“停止并恢复”，并保持 Wayfarer 打开直至结果确定。其他 App 可能需要新的位置读数才能显示真实位置。",
+    "zh-Hant": "確認「停止並還原」，並保持 Wayfarer 開啟直到結果確定。其他 App 可能需要新的位置讀數才能顯示真實位置。",
+    "ja": "「停止して復元」を確定し、結果がわかるまでWayfarerを開いたままにしてください。他のアプリが実際の位置を表示するには、新しい位置情報の取得が必要な場合があります。",
+    "vi": "Xác nhận Dừng và khôi phục, rồi giữ Wayfarer mở cho đến khi có kết quả. Ứng dụng khác có thể cần lấy vị trí mới để hiển thị vị trí thật."
+  },
+  "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically.": {
+    "de": "Nach einer Unterbrechung kannst du fortsetzen, den echten Standort wiederherstellen oder bestätigen, dass er bereits zurück ist. Beim Start setzt Wayfarer keine Sitzung automatisch fort.",
+    "fr": "Après une interruption, reprenez, rétablissez la position réelle ou confirmez qu’elle est déjà revenue. Ouvrir Wayfarer ne reprend jamais une session automatiquement.",
+    "es": "Tras una interrupción, reanuda, restaura la ubicación real o confirma que ya ha vuelto. Abrir Wayfarer nunca reanuda una sesión automáticamente.",
+    "he": "לאחר הפרעה, אפשר לחדש, לשחזר את המיקום האמיתי או לאשר שהוא כבר חזר. פתיחת Wayfarer לעולם אינה מחדשת הפעלה באופן אוטומטי.",
+    "ar": "بعد الانقطاع، استأنف الجلسة أو استعد الموقع الحقيقي أو أكّد أنه عاد بالفعل. لا يؤدي فتح Wayfarer إلى استئناف أي جلسة تلقائيًا.",
+    "zh-Hans": "中断后，您可以继续会话、恢复真实位置，或确认真实位置已经恢复。启动 Wayfarer 不会自动继续任何会话。",
+    "zh-Hant": "中斷後，您可以繼續階段、還原真實位置，或確認真實位置已經恢復。啟動 Wayfarer 不會自動繼續任何階段。",
+    "ja": "中断後は、再開、実際の位置の復元、またはすでに実際の位置に戻ったことの確認を選べます。Wayfarerを起動してもセッションが自動再開することはありません。",
+    "vi": "Sau khi bị gián đoạn, hãy tiếp tục, khôi phục vị trí thật hoặc xác nhận vị trí thật đã trở lại. Mở Wayfarer không bao giờ tự động tiếp tục phiên."
+  },
+  "iOS controls background execution. If movement stops, reopen Wayfarer to recover the session.": {
+    "de": "iOS steuert die Ausführung im Hintergrund. Wenn die Bewegung stoppt, öffne Wayfarer erneut, um die Sitzung wiederherzustellen.",
+    "fr": "iOS contrôle l’exécution en arrière-plan. Si le déplacement s’arrête, rouvrez Wayfarer pour récupérer la session.",
+    "es": "iOS controla la ejecución en segundo plano. Si el movimiento se detiene, vuelve a abrir Wayfarer para recuperar la sesión.",
+    "he": "iOS שולטת בפעילות ברקע. אם התנועה נעצרת, יש לפתוח מחדש את Wayfarer כדי לשחזר את ההפעלה.",
+    "ar": "يتحكم iOS في التنفيذ في الخلفية. إذا توقفت الحركة، فأعد فتح Wayfarer لاستعادة الجلسة.",
+    "zh-Hans": "iOS 控制后台运行。如果移动停止，请重新打开 Wayfarer 以恢复会话。",
+    "zh-Hant": "iOS 控制背景執行。如果移動停止，請重新開啟 Wayfarer 以恢復階段。",
+    "ja": "バックグラウンド実行はiOSが管理します。移動が止まった場合は、Wayfarerを開き直してセッションを復旧してください。",
+    "vi": "iOS kiểm soát hoạt động nền. Nếu chuyển động dừng lại, hãy mở lại Wayfarer để khôi phục phiên."
+  },
+  "Rename, reorder or remove favourites. History holds 30 recent places. Backups include places and settings, but not pairing or sessions.": {
+    "de": "Benenne Favoriten um, ordne sie neu oder entferne sie. Der Verlauf enthält 30 zuletzt verwendete Orte. Sicherungen enthalten Orte und Einstellungen, aber keine Kopplung oder Sitzungen.",
+    "fr": "Renommez, réorganisez ou supprimez les favoris. L’historique conserve 30 lieux récents. Les sauvegardes incluent les lieux et les réglages, mais pas le jumelage ni les sessions.",
+    "es": "Renombra, reordena o elimina favoritos. El historial guarda 30 lugares recientes. Las copias incluyen lugares y ajustes, pero no el enlace ni las sesiones.",
+    "he": "אפשר לשנות שמות, לסדר מחדש או להסיר מועדפים. ההיסטוריה שומרת 30 מקומות אחרונים. גיבויים כוללים מקומות והגדרות, אך לא קישור או הפעלות.",
+    "ar": "أعد تسمية المفضّلة أو ترتيبها أو احذفها. يحتفظ السجل بآخر 30 مكانًا. تتضمن النسخ الاحتياطية الأماكن والإعدادات، دون الاقتران أو الجلسات.",
+    "zh-Hans": "您可以重命名、重新排序或删除收藏。历史记录保存最近的 30 个地点。备份包含地点和设置，但不包含配对信息或会话。",
+    "zh-Hant": "您可以重新命名、排序或刪除喜好項目。記錄保存最近的 30 個地點。備份包含地點與設定，但不包含配對資訊或階段。",
+    "ja": "お気に入りの名前変更、並べ替え、削除ができます。履歴は最近の30か所を保存します。バックアップには場所と設定が含まれ、ペアリングやセッションは含まれません。",
+    "vi": "Đổi tên, sắp xếp lại hoặc xóa mục yêu thích. Lịch sử lưu 30 địa điểm gần đây. Bản sao lưu gồm địa điểm và cài đặt, không gồm ghép đôi hay phiên."
+  },
+  "Check the connection without changing location. Inspect accepted updates and restoration status. Review diagnostics before sharing.": {
+    "de": "Prüfe die Verbindung, ohne den Standort zu ändern. Kontrolliere bestätigte Aktualisierungen und den Wiederherstellungsstatus. Prüfe Diagnosedaten vor dem Teilen.",
+    "fr": "Vérifiez la connexion sans modifier la position. Consultez les mises à jour acceptées et l’état de restauration. Relisez les diagnostics avant de les partager.",
+    "es": "Comprueba la conexión sin cambiar la ubicación. Consulta las actualizaciones aceptadas y el estado de restauración. Revisa los diagnósticos antes de compartirlos.",
+    "he": "אפשר לבדוק את החיבור בלי לשנות מיקום, לעיין בעדכונים שאושרו ובמצב השחזור, ולבדוק את נתוני האבחון לפני שיתוף.",
+    "ar": "افحص الاتصال دون تغيير الموقع. راجع التحديثات المقبولة وحالة الاستعادة، واطّلع على بيانات التشخيص قبل مشاركتها.",
+    "zh-Hans": "检查连接而不改变位置。查看已接受的更新和恢复状态，并在分享前检查诊断信息。",
+    "zh-Hant": "檢查連線而不改變位置。查看已接受的更新與還原狀態，並在分享前檢查診斷資訊。",
+    "ja": "位置を変更せずに接続を確認できます。受理された更新と復元状況を確認し、共有前に診断内容を確認してください。",
+    "vi": "Kiểm tra kết nối mà không đổi vị trí. Xem các cập nhật đã được chấp nhận và trạng thái khôi phục. Xem lại chẩn đoán trước khi chia sẻ."
+  },
+  "Optional usage statistics start off and exclude locations, routes and pairing keys. Privacy Details explains install-country counts and support uploads.": {
+    "de": "Optionale Nutzungsstatistiken sind zunächst deaktiviert und enthalten keine Standorte, Routen oder Kopplungsschlüssel. Datenschutzdetails erläutern Installationszählungen nach Land und Support-Uploads.",
+    "fr": "Les statistiques d’utilisation facultatives sont désactivées par défaut et excluent positions, itinéraires et clés de jumelage. Détails de confidentialité explique le comptage par pays d’installation et les envois au support.",
+    "es": "Las estadísticas de uso opcionales están desactivadas inicialmente y excluyen ubicaciones, rutas y claves de enlace. Detalles de privacidad explica los recuentos por país de instalación y los envíos a soporte.",
+    "he": "סטטיסטיקות השימוש הן לבחירה, כבויות בתחילה ואינן כוללות מיקומים, מסלולים או מפתחות קישור. פרטי הפרטיות מסבירים על ספירת התקנות לפי מדינה והעלאות לתמיכה.",
+    "ar": "إحصاءات الاستخدام اختيارية ومعطّلة في البداية، ولا تتضمن المواقع أو المسارات أو مفاتيح الاقتران. تشرح تفاصيل الخصوصية إحصاءات التثبيت حسب البلد وعمليات الرفع للدعم.",
+    "zh-Hans": "可选使用统计默认关闭，且不包含位置、路线和配对密钥。“隐私详情”说明了按安装国家统计的数量及支持上传内容。",
+    "zh-Hant": "可選用量統計預設關閉，且不包含位置、路線與配對金鑰。「隱私詳細資訊」說明了依安裝國家統計的數量及支援上傳內容。",
+    "ja": "任意の使用統計は初期状態でオフで、位置、ルート、ペアリングキーを含みません。インストール国別の集計とサポートへのアップロードは「プライバシーの詳細」で説明しています。",
+    "vi": "Thống kê sử dụng là tùy chọn, mặc định tắt và không gồm vị trí, tuyến hay khóa ghép đôi. Chi tiết quyền riêng tư giải thích số lượt cài đặt theo quốc gia và dữ liệu tải lên hỗ trợ."
+  },
+  "Wayfarer uses MIT-licensed code from Roam Control 0.9.0 and idevice. Copyright and license notices are included in the project and app resources.": {
+    "de": "Wayfarer verwendet MIT-lizenzierten Code aus Roam Control 0.9.0 und idevice. Urheberrechts- und Lizenzhinweise sind im Projekt und in den App-Ressourcen enthalten.",
+    "fr": "Wayfarer utilise du code de Roam Control 0.9.0 et d’idevice sous licence MIT. Les mentions de droits d’auteur et de licence sont incluses dans le projet et les ressources de l’app.",
+    "es": "Wayfarer usa código de Roam Control 0.9.0 e idevice bajo licencia MIT. Los avisos de derechos de autor y licencia se incluyen en el proyecto y los recursos de la app.",
+    "he": "Wayfarer משתמש בקוד ברישיון MIT מתוך Roam Control 0.9.0 ו-idevice. הודעות זכויות יוצרים ורישיונות כלולות בפרויקט ובמשאבי האפליקציה.",
+    "ar": "يستخدم Wayfarer شيفرة من Roam Control 0.9.0 وidevice بموجب رخصة MIT. إشعارات حقوق النشر والتراخيص مضمّنة في المشروع وموارد التطبيق.",
+    "zh-Hans": "Wayfarer 使用来自 Roam Control 0.9.0 和 idevice 的 MIT 许可代码。版权和许可声明包含在项目及 App 资源中。",
+    "zh-Hant": "Wayfarer 使用來自 Roam Control 0.9.0 和 idevice 的 MIT 授權程式碼。著作權與授權聲明包含在專案及 App 資源中。",
+    "ja": "WayfarerはRoam Control 0.9.0およびideviceのMITライセンスコードを使用しています。著作権とライセンスの通知はプロジェクトとアプリのリソースに含まれています。",
+    "vi": "Wayfarer sử dụng mã được cấp phép MIT từ Roam Control 0.9.0 và idevice. Thông báo bản quyền và giấy phép có trong dự án và tài nguyên ứng dụng."
+  }
+}

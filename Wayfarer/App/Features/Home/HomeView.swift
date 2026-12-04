@@ -1,0 +1,386 @@
+import MapKit
+import SwiftUI
+
+struct HomeView: View {
+    @Environment(AppModel.self) private var appModel
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var mapModel = MapViewModel()
+    @State private var planner = WalkingRoutePlanner()
+    @State private var simulation = WalkingSimulationController()
+    @State private var joystick = JoystickController()
+    @State private var isShowingDeviceSetup: Bool
+    @State private var isShowingSettings: Bool
+    @State private var isShowingSavedPlaces = false
+    @State private var isImportingGPX = false
+    @State private var exportFile: RouteExportFile?
+    @State private var confirmsStop = false
+    @State private var followsSimulation = false
+    @State private var drawingMode: String?
+    @State private var strokes: [[RouteCoordinate]] = []
+    @State private var lockedDestination: LocationTarget?
+    @State private var isRecovering = false
+    @State private var isPreparingManualRoute = false
+    @State private var operationError: String?
+    @FocusState private var searchFocused: Bool
+
+    init(showDeviceSetupInitially: Bool = false, showSettingsInitially: Bool = false) {
+        _isShowingDeviceSetup = State(initialValue: showDeviceSetupInitially)
+        _isShowingSettings = State(initialValue: showSettingsInitially)
+    }
+    var body: some View {
+        ZStack {
+            InteractiveRouteMap(position: mapModel.cameraPosition, style: appModel.mapDisplayStyle,
+                selection: mapModel.selectedLocation, route: drawingMode != nil ? manualCoordinates : (planner.route?.coordinates ?? []),
+                simulated: simulatedCoordinate, mode: planner.mode, showsRealLocation: shouldShowRealLocation,
+                followsSimulation: followsSimulation, reduceMotion: reduceMotion, drawingMode: drawingMode,
+                onTap: mapTapped, onDrawPoint: appendDrawingPoint, onPan: { followsSimulation = false })
+                .ignoresSafeArea()
+            GeometryReader { geometry in
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(spacing: 8) {
+                        toolbar
+                        Spacer(minLength: 8)
+                        ScrollView {
+                            VStack(spacing: 12) {
+                                searchControls
+                                pairingPrompt
+                                mapControls
+                                statusError
+                                sessionCard
+                            }
+                            .padding(.bottom, 8)
+                        }
+                        .scrollDismissesKeyboard(.interactively)
+                        .frame(maxHeight: max(240, geometry.size.height * 0.72))
+                    }
+                } else {
+                    VStack(spacing: 10) {
+                        searchControls
+                        toolbar
+                        pairingPrompt
+                        Spacer(minLength: 10)
+                        mapControls
+                        statusError
+                        sessionCard
+                    }
+                }
+            }
+            .padding(.horizontal, 14).padding(.top, 8).padding(.bottom, 8)
+            recoveryOverlay
+            mobileDataOverlay
+        }
+        .task {
+            await appModel.restorePairingStatus()
+            if let last = appModel.interruptedSession?.lastReportedLocation ?? appModel.resumeLocation { mapModel.center(on: last) }
+            mapModel.prepareCurrentLocation(recenter: appModel.resumeLocation == nil && appModel.interruptedSession == nil)
+        }
+        .onChange(of: appModel.deviceSession.phase) { old, new in
+            simulation.handleDeviceSessionPhase(new, deviceSession: appModel.deviceSession)
+            joystick.handle(new, session: appModel.deviceSession)
+            if case .active = new { mapModel.invalidateRealLocationCache() }
+            if old == .stopping, new == .idle {
+                followsSimulation = false; planner.clear(); simulation.reset(); joystick.close()
+                mapModel.showRealLocationAfterSession()
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { appModel.deviceSession.appDidBecomeActive() }
+            else { joystick.inputX = 0; joystick.inputY = 0 }
+        }
+        .sheet(isPresented: $isShowingDeviceSetup) { PairingSetupView().environment(appModel).liveAppLanguage() }
+        .sheet(isPresented: $isShowingSettings) { SettingsView().environment(appModel).liveAppLanguage() }
+        .sheet(isPresented: $isShowingSavedPlaces) { savedPlaces.liveAppLanguage() }
+        .sheet(isPresented: $isImportingGPX) { RouteDocumentPicker { result in isImportingGPX = false; importGPX(result) } }
+        .sheet(item: $exportFile) { RouteFileExporter(url: $0.url) }
+        .sheet(item: Binding(get: { appModel.updateService.latest }, set: { if $0 == nil { appModel.updateService.dismiss() } })) {
+            ReleaseAvailableView(release: $0, onDismiss: appModel.updateService.dismiss).liveAppLanguage()
+        }
+        .confirmationDialog("Stop and restore your real location?", isPresented: $confirmsStop, titleVisibility: .visible) {
+            Button("Stop & Restore", role: .destructive, action: stopAll)
+            Button("Cancel", role: .cancel) {}
+        }
+    }
+    @ViewBuilder private var pairingPrompt: some View {
+        if !isPaired {
+            Button { isShowingDeviceSetup = true } label: {
+                Label("Pair this iPhone to begin", systemImage: "iphone.and.arrow.forward").frame(maxWidth: .infinity).padding(12)
+            }.buttonStyle(.plain).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        }
+    }
+    @ViewBuilder private var statusError: some View {
+        if let error = operationError ?? mapModel.errorMessage {
+            HStack(alignment: .top) {
+                Text(L10n.t(error)).font(.caption).fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                Button { operationError = nil; mapModel.errorMessage = nil } label: { Image(systemName: "xmark.circle.fill").frame(width: 44, height: 44) }
+                    .accessibilityLabel("Dismiss")
+            }.padding(12).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16)).foregroundStyle(.red)
+        }
+    }
+    @ViewBuilder private var sessionCard: some View {
+        if drawingMode != nil { manualCard }
+        else if joystick.isPresented { JoystickCard(controller: joystick, onStop: stopAll, onClose: { joystick.close(); appModel.holdCurrentLocation() }) }
+        else if let route = planner.route, let destination = planner.destination { routeCard(route, destination: destination) }
+        else { selectionCard }
+    }
+    private var searchControls: some View {
+        VStack(spacing: 6) {
+            MapSearchBar(query: Binding(get: { mapModel.searchQuery }, set: mapModel.updateSearchQuery), isFocused: $searchFocused, isSearching: mapModel.isSearching,
+                onSubmit: { Task { await mapModel.search() } }, onClear: mapModel.clearSearch)
+                .disabled(simulation.locksDestination || drawingMode != nil)
+            if mapModel.isShowingSuggestions && !simulation.locksDestination {
+                SearchSuggestionsView(suggestions: mapModel.searchSuggestions) { suggestion in
+                    searchFocused = false; followsSimulation = false
+                    Task { await mapModel.selectSuggestion(suggestion) }
+                }
+            }
+        }
+    }
+    private var toolbar: some View {
+        HStack {
+            Button { appModel.deviceSetupWasPresented(); isShowingDeviceSetup = true } label: { ConnectionBadge(state: appModel.connectionState) }.buttonStyle(.plain)
+            Spacer()
+            Button { isShowingSavedPlaces = true } label: { Image(systemName: "heart.text.square.fill").frame(width: 44, height: 44) }.accessibilityLabel("Favourites and history")
+            Button { isShowingSettings = true } label: { Image(systemName: "gearshape.fill").frame(width: 44, height: 44) }.accessibilityLabel("Settings")
+        }.padding(.horizontal, 8).background(.regularMaterial, in: Capsule())
+    }
+    private var mapControls: some View {
+        HStack {
+            if !simulation.locksDestination && drawingMode == nil && !joystick.isPresented {
+                Menu {
+                    Button("Draw Route", systemImage: "pencil.and.outline", action: beginDrawing)
+                    Button("Import GPX", systemImage: "square.and.arrow.down") { isImportingGPX = true }
+                    Button("Joystick", systemImage: "gamecontroller.fill", action: startJoystick)
+                } label: { Label("Movement", systemImage: "point.topleft.down.to.point.bottomright.curvepath").padding(12) }
+                    .background(.regularMaterial, in: Capsule())
+            }
+            Spacer()
+            Button {
+                if simulatedCoordinate != nil { followsSimulation = true }
+                else { followsSimulation = false; mapModel.showCurrentLocation() }
+            } label: {
+                Image(systemName: followsSimulation ? "location.fill" : "location").frame(width: 44, height: 44)
+            }.background(.regularMaterial, in: Circle()).accessibilityLabel(L10n.t(isSessionActive ? "Follow simulated location" : "Show my current location"))
+        }
+    }
+    private var selectionCard: some View {
+        VStack(spacing: 8) {
+            Group {
+                if dynamicTypeSize.isAccessibilitySize { movementModePicker.pickerStyle(.menu) }
+                else { movementModePicker.pickerStyle(.segmented) }
+            }
+            .padding(8).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+            LocationSelectionCard(location: mapModel.selectedLocation, lastLocation: isSessionActive ? nil : appModel.resumeLocation,
+                isFavourite: mapModel.selectedLocation.map(appModel.isFavourite) ?? false, isPaired: isPaired,
+                sessionPhase: appModel.deviceSession.phase, localDevVPNInstallURL: appModel.localDevVPNInstallURL,
+                isPreviewingWalkingRoute: planner.isLoading, walkingRouteError: planner.errorMessage,
+                onToggleFavourite: { if let target = mapModel.selectedLocation { appModel.toggleFavourite(target) } },
+                onClearSelection: { planner.clear(); mapModel.clearSelectedLocation() }, onDismissLast: appModel.dismissResumeLocation,
+                onResumeLast: { if let target = appModel.resumeLocation { mapModel.show(target); Task { await appModel.startLocationSession(at: target) } } },
+                onPreviewWalkingRoute: previewRoute,
+                onStart: { if let target = mapModel.selectedLocation { Task { await appModel.startLocationSession(at: target) } } },
+                onStop: { confirmsStop = true }, mode: planner.mode)
+        }
+    }
+    private var movementModePicker: some View {
+        Picker("Movement mode", selection: $planner.mode) {
+            ForEach(MovementMode.allCases) { mode in
+                Label { Text(LocalizedStringKey(mode.title)) } icon: { Image(systemName: mode.symbol) }.tag(mode)
+            }
+        }
+    }
+    private func routeCard(_ route: RoutePlan, destination: LocationTarget) -> some View {
+        WalkingRoutePreviewCard(route: route, destination: simulation.destination ?? destination, simulation: simulation, isPaired: isPaired,
+            onStart: { followsSimulation = true; Task { await simulation.start(using: appModel) } }, onTogglePause: simulation.togglePause,
+            onWalkBack: {
+                let wasActive = simulation.isRunning || simulation.phase == .arrived
+                if let reversed = simulation.prepareReturnTrip() {
+                    _ = planner.install(coordinates: reversed.coordinates, destination: reversed.destination, source: reversed.source)
+                    if wasActive { followsSimulation = true; Task { await simulation.start(using: appModel) } }
+                }
+            },
+            onChooseNewLocation: { simulation.reset(); appModel.holdCurrentLocation(); planner.clear(); mapModel.clearSelectedLocation() },
+            onStop: stopAll,
+            onDone: { simulation.reset(); planner.clear() }, onExport: exportGPX)
+    }
+    private var manualCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            let headerLayout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout())
+            headerLayout {
+                Label("Draw Route", systemImage: "pencil.and.outline").font(.headline).fixedSize(horizontal: false, vertical: true)
+                if !dynamicTypeSize.isAccessibilitySize { Spacer() }
+                Text(L10n.pointCount(manualCoordinates.count)).font(.caption)
+            }
+            if dynamicTypeSize.isAccessibilitySize { drawingModePicker.pickerStyle(.menu) }
+            else { drawingModePicker.pickerStyle(.segmented) }
+            Text(L10n.t(drawingMode == "freehand" ? "Draw with one finger. Move, zoom or rotate the map with two fingers." : "Tap the map to add route points."))
+                .font(.caption).foregroundStyle(.secondary)
+            if let lockedDestination { Text("\(L10n.t("Destination")): \(lockedDestination.name)").font(.caption) }
+            let actionLayout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout())
+            actionLayout {
+                Button("Undo", systemImage: "arrow.uturn.backward") { if !strokes.isEmpty { strokes.removeLast() } }.disabled(strokes.isEmpty)
+                Button("Cancel") { drawingMode = nil; strokes = []; lockedDestination = nil }
+                if !dynamicTypeSize.isAccessibilitySize { Spacer() }
+                Button(isPreparingManualRoute ? L10n.t("Preparing the route…") : L10n.t("Use Route"), action: useManualRoute).buttonStyle(.borderedProminent).disabled(manualCoordinates.count < 2 || isPreparingManualRoute)
+            }
+        }.padding(16).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24))
+    }
+    private var drawingModePicker: some View {
+        Picker("Drawing mode", selection: Binding(get: { drawingMode ?? "points" }, set: { drawingMode = $0 })) {
+            Text("Points").tag("points"); Text("Freehand").tag("freehand")
+        }
+    }
+    @ViewBuilder private var recoveryOverlay: some View {
+        if let recovery = appModel.interruptedSession, appModel.deviceSession.mobileDataGuidance == nil {
+            Color.black.opacity(0.34).ignoresSafeArea()
+            VStack {
+                Spacer()
+                SessionRecoveryView(recovery: recovery, isPaired: isPaired, isResuming: isRecovering,
+                    isRestoring: appModel.isRestoringInterruptedSession, errorMessage: operationError ?? appModel.interruptedSessionError,
+                    onResume: { resume(recovery) },
+                    onRestore: { simulation.reset(); planner.clear(); joystick.close(); Task { await appModel.restoreRealLocationFromInterruptedSession() } },
+                    onAlreadyRestored: { appModel.dismissInterruptedSessionRecovery(); mapModel.showRealLocationAfterSession() },
+                    onCancel: appModel.cancelInterruptedSessionRestoration)
+            }.padding(12)
+        }
+    }
+    @ViewBuilder private var mobileDataOverlay: some View {
+        if let guidance = appModel.deviceSession.mobileDataGuidance {
+            Color.black.opacity(0.34).ignoresSafeArea()
+            VStack {
+                Spacer()
+                MobileDataGuidanceView(guidance: guidance, onOpenLocalDevVPN: appModel.deviceSession.openLocalDevVPN,
+                    onRetry: appModel.deviceSession.retryConnection, onUseMobileData: appModel.deviceSession.useMobileDataGuidance,
+                    onMobileDataOff: appModel.deviceSession.confirmMobileDataIsOff, onCancel: appModel.stopLocationSession,
+                    onDone: {
+                        if appModel.isRestoringInterruptedSession { appModel.completeInterruptedSessionRestorationAfterMobileData() }
+                        else { appModel.deviceSession.dismissMobileDataGuidance() }
+                    })
+            }.padding(12)
+        }
+    }
+    private var savedPlaces: some View {
+        SavedPlacesView(favourites: appModel.favouriteLocations, history: appModel.locationHistory, isFavourite: appModel.isFavourite,
+            onSelect: { target in if !simulation.locksDestination { followsSimulation = false; mapModel.show(target) } },
+            onToggleFavourite: appModel.toggleFavourite, onDeleteFavourite: appModel.removeFavourite,
+            onRenameFavourite: appModel.renameFavourite, onDeleteHistory: appModel.removeFromHistory,
+            onClearFavourites: appModel.clearFavouriteLocations, onClearHistory: appModel.clearLocationHistory, onMoveFavourites: appModel.moveFavourites)
+    }
+    private var isPaired: Bool { if case .paired = appModel.pairingStatus { true } else { false } }
+    private var isSessionActive: Bool { if case .active = appModel.deviceSession.phase { true } else { appModel.deviceSession.phase == .stopping } }
+    private var shouldShowRealLocation: Bool {
+        !isSessionActive && appModel.interruptedSession == nil
+            && (appModel.deviceSession.lastAcceptedLocation == nil || appModel.deviceSession.lastStopWasConfirmed)
+    }
+    private var activeTarget: LocationTarget? { if case .active(let target) = appModel.deviceSession.phase { target } else { nil } }
+    private var simulatedCoordinate: CLLocationCoordinate2D? { joystick.coordinate.flatMap { joystick.isPresented ? $0 : nil } ?? simulation.currentCoordinate ?? activeTarget?.coordinate }
+    private var manualCoordinates: [RouteCoordinate] {
+        var points = strokes.flatMap { $0 }
+        if let lockedDestination { points.append(RouteCoordinate(lockedDestination.coordinate)) }
+        return MotionPath(points: points).points
+    }
+    private func mapTapped(_ coordinate: CLLocationCoordinate2D) {
+        if searchFocused { searchFocused = false; return }
+        if drawingMode == "points" { appendDrawingPoint(coordinate, true); return }
+        guard !simulation.locksDestination, drawingMode == nil else { return }
+        Task { await mapModel.selectDroppedPin(at: coordinate) }
+    }
+    private func appendDrawingPoint(_ coordinate: CLLocationCoordinate2D, _ newStroke: Bool) {
+        guard drawingMode != nil, strokes.reduce(0, { $0 + $1.count }) < 10_000 else { return }
+        let point = RouteCoordinate(coordinate)
+        if newStroke || strokes.isEmpty { strokes.append([point]) }
+        else if strokes.last?.last.map({ $0.distance(to: point) > 2 }) ?? true { strokes[strokes.count - 1].append(point) }
+    }
+    private func beginDrawing() {
+        followsSimulation = false; drawingMode = "points"; strokes = []; lockedDestination = mapModel.selectedLocation
+        if let target = activeTarget { strokes.append([RouteCoordinate(target.coordinate)]) }
+    }
+    private func useManualRoute() {
+        let points = manualCoordinates
+        guard let last = points.last else { return }
+        let mode = drawingMode
+        let endpoint = lockedDestination
+        isPreparingManualRoute = true
+        Task {
+            var country = endpoint?.countryCode
+            if country == nil && appModel.locationCompatibility == .automatic {
+                country = await mapModel.countryCode(at: last.coordinate)
+            }
+            isPreparingManualRoute = false
+            guard drawingMode == mode, manualCoordinates == points else { return }
+            let target = LocationTarget(name: endpoint?.name ?? L10n.t("Manual Route"), subtitle: endpoint?.subtitle ?? planner.mode.title,
+                latitude: last.latitude, longitude: last.longitude, coordinateSource: endpoint?.coordinateSource ?? .map, countryCode: country)
+            let source: RoutePlan.Source = mode == "freehand" ? .freehand : .manual
+            if let route = planner.install(coordinates: points, destination: target, source: source) {
+                prepare(route); drawingMode = nil; strokes = []; lockedDestination = nil
+            }
+        }
+    }
+    private func previewRoute() {
+        guard let target = mapModel.selectedLocation else { return }
+        Task { if let route = await planner.preview(to: target, from: activeTarget) { prepare(route) } }
+    }
+    private func prepare(_ route: RoutePlan) {
+        simulation.prepare(route: route, destination: route.destination, mode: planner.mode)
+        switch planner.mode { case .walking: simulation.speedMetresPerSecond = appModel.customWalkingSpeed; case .cycling: simulation.speedMetresPerSecond = appModel.customCyclingSpeed; case .driving: simulation.speedMetresPerSecond = appModel.customDrivingSpeed }
+        followsSimulation = false; mapModel.show(route)
+    }
+    private func startJoystick() {
+        guard let target = activeTarget ?? mapModel.selectedLocation ?? appModel.resumeLocation else { operationError = "Choose a starting location for the joystick."; return }
+        guard isPaired else { isShowingDeviceSetup = true; return }
+        followsSimulation = true
+        Task { await joystick.start(at: target, using: appModel) }
+    }
+    private func stopAll() {
+        joystick.close()
+        if simulation.locksDestination { simulation.stop(using: appModel.deviceSession) }
+        else { appModel.stopLocationSession() }
+    }
+    private func importGPX(_ result: Result<URL, Error>) {
+        do {
+            let url = try result.get()
+            let scope = url.startAccessingSecurityScopedResource(); defer { if scope { url.stopAccessingSecurityScopedResource() } }
+            let data = try Data(contentsOf: url, options: .mappedIfSafe)
+            let points = try GPXCodec.decode(data)
+            guard let last = points.last else { return }
+            let target = LocationTarget(name: url.deletingPathExtension().lastPathComponent, subtitle: "GPX route", latitude: last.latitude, longitude: last.longitude, coordinateSource: .imported)
+            if let route = planner.install(coordinates: points, destination: target, source: .gpx) { prepare(route) }
+        } catch { operationError = error.localizedDescription }
+    }
+    private func exportGPX() {
+        guard let route = planner.route else { return }
+        do {
+            let data = try GPXCodec.encode(route.coordinates, name: route.destination.name)
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("Wayfarer-\(UUID().uuidString.prefix(8)).gpx")
+            try data.write(to: url, options: .atomic); exportFile = RouteExportFile(url: url)
+        } catch { operationError = error.localizedDescription }
+    }
+    private func resume(_ recovery: SessionRecoveryRecord) {
+        operationError = nil
+        if recovery.kind == .joystick {
+            appModel.dismissInterruptedSessionRecovery(); followsSimulation = true
+            Task { await joystick.start(at: recovery.lastReportedLocation, using: appModel) }; return
+        }
+        guard recovery.isWalkingRoute, let destination = recovery.destination else {
+            appModel.dismissInterruptedSessionRecovery(); mapModel.show(recovery.lastReportedLocation)
+            Task { await appModel.startLocationSession(at: recovery.lastReportedLocation) }; return
+        }
+        isRecovering = true; planner.mode = recovery.movementMode
+        Task {
+            let route: RoutePlan?
+            if let stored = recovery.routeCoordinates, stored.count >= 2 {
+                let path = MotionPath(points: stored)
+                let accepted = RouteCoordinate(recovery.lastReportedLocation.coordinate)
+                let progress = path.closestDistance(to: accepted, near: recovery.travelledDistance ?? 0)
+                let remaining = path.remaining(from: progress)
+                route = planner.install(coordinates: remaining, destination: destination, source: .recovery)
+            } else { route = await planner.preview(to: destination, from: recovery.lastReportedLocation) }
+            isRecovering = false
+            guard let route else { operationError = planner.errorMessage ?? "The remaining route could not be prepared."; return }
+            appModel.dismissInterruptedSessionRecovery(); simulation.prepareRecovered(route: route, recovery: recovery)
+            followsSimulation = true; await simulation.start(using: appModel)
+        }
+    }
+}

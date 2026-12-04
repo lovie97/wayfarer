@@ -1,0 +1,8 @@
+// Copy to Local.private.xcconfig. Never commit credentials.
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+// Use https:/$()/example.com syntax in xcconfig URLs (// starts a comment).
+WAYFARER_SERVICE_BASE_URL =
+WAYFARER_SERVICE_TOKEN =
+WAYFARER_RELEASES_URL = https:/$()/api.github.com/repos/lovie97/wayfarer/releases
+WAYFARER_SUPPORT_RETENTION_DAYS = 14
+WAYFARER_ISSUES_URL = https:/$()/github.com/lovie97/wayfarer/issues

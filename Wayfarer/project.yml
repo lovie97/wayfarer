@@ -1,0 +1,85 @@
+name: Wayfarer
+options:
+  bundleIdPrefix: app.wayfarer
+  deploymentTarget:
+    iOS: '26.0'
+  createIntermediateGroups: true
+  developmentLanguage: en
+  knownRegions: [en, he, ar, zh-Hans, zh-Hant, ja, vi, fr, de, es, Base]
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    SWIFT_EMIT_LOC_STRINGS: YES
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: 0.1.0
+    TARGETED_DEVICE_FAMILY: 1
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+targets:
+  Wayfarer:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: ThirdParty
+        buildPhase: resources
+      - path: LICENSE
+        buildPhase: resources
+    configFiles:
+      Debug: Configuration/Local.xcconfig
+      Release: Configuration/Local.xcconfig
+    postBuildScripts:
+      - name: Record original build timestamp
+        basedOnDependencyAnalysis: false
+        script: |
+          WAYFARER_STAMP="${WAYFARER_BUILD_TIMESTAMP:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"
+          /usr/libexec/PlistBuddy -c "Set :WayfarerBuildTimestamp $WAYFARER_STAMP" "$TARGET_BUILD_DIR/$INFOPLIST_PATH"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.wayfarer.location
+        INFOPLIST_FILE: Configuration/RoamControl-Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]: Configuration/Simulator.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        OTHER_LDFLAGS: ['$(inherited)', '-lz', '-liconv', '-lc++']
+    dependencies:
+      - framework: Frameworks/RoamPairingFFI.xcframework
+        embed: false
+      - sdk: Security.framework
+      - sdk: Network.framework
+      - sdk: SystemConfiguration.framework
+  WayfarerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+        optional: true
+    dependencies:
+      - target: Wayfarer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.wayfarer.location.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: '$(BUILT_PRODUCTS_DIR)/Wayfarer.app/Wayfarer'
+        BUNDLE_LOADER: '$(TEST_HOST)'
+  WayfarerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Wayfarer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.wayfarer.location.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Wayfarer
+schemes:
+  Wayfarer:
+    build:
+      targets:
+        Wayfarer: all
+        WayfarerTests: [test]
+    test:
+      targets: [WayfarerTests, WayfarerUITests]

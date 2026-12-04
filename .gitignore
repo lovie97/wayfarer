@@ -1,0 +1,19 @@
+# Read-only third-party checkouts used as research references.
+/reference/
+/research/protocol/idevice/
+/research/protocol/pymobiledevice3/
+/research/protocol/StikDebug/
+/research/protocol/LocalDevVPN/
+/research/protocol/apple-evidence/
+/docs/__pycache__/
+.DS_Store
+/Wayfarer/build/
+/Wayfarer/.build/
+/Wayfarer/*.log
+/Wayfarer/Native/**/target/
+/Wayfarer/Configuration/Local.private.xcconfig
+/Wayfarer/**/*.xcuserstate
+/Wayfarer/**/xcuserdata/
+/Wayfarer/Backend/.venv/
+/Wayfarer/Backend/*.sqlite*
+/Wayfarer/Backend/__pycache__/

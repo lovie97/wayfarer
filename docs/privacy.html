@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1818"><title>Wayfarer privacy notes</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="./">Wayfarer / Install</a><a class="top-link" href="https://github.com/lovie97/wayfarer">Source &amp; checks ↗</a></header>
+<main class="intro">
+<p class="eyebrow">Development preview · December 4, 2026</p>
+<h1>Privacy notes.</h1>
+<p class="lede">Wayfarer operates on your iPhone. This page describes build 1 and the optional installation tools.</p>
+<h2>The installation website</h2>
+<p>This guide has no analytics scripts, advertising, account forms or cookies set by its own code. GitHub hosts the website and release downloads and may process ordinary request information, such as your IP address, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>. External links take you to their respective providers.</p>
+<h2>The app</h2>
+<p>Pairing records, favourites, history, routes and settings are stored locally by Wayfarer. Apple’s map, search and directions services receive the requests needed for those features. Public update checks contact the <a href="https://api.github.com/repos/lovie97/wayfarer/releases">GitHub releases API</a>. Opening feedback takes you to this repository’s public GitHub issues.</p>
+<p>This release has no configured statistics or support-upload server. You can copy or export diagnostics yourself; the diagnostic snapshot excludes coordinates, place names, searches, routes, pairing keys, PINs and device identifiers. Review anything you choose to share. Files you export, including route files and backups, are managed by the Files provider you select.</p>
+<h2>Installing through SideStore</h2>
+<p>SideStore and the optional bootstrap tools handle Apple Account sign-in, signing and renewal. They are independent projects with their own behavior and policies. The Wayfarer website does not collect your Apple Account password, pairing code or signing key. Enter credentials only in the setup tools running on your phone.</p>
+<p>The optional repair helper reads the existing signing key in your local Minis environment. After account matching and an explicit tap, it offers a one-time transfer into SideInstaller on that same phone. It serves the transfer page only on loopback with an expiring random URL, and does not upload the key to this website. Do not share that local page or its URL. You can inspect <a href="handoff.py">the helper</a>, <a href="repair.sh">the repair wrapper</a> and <a href="setup.sh">the setup wrapper</a> before using them.</p>
+<h2>Questions and changes</h2>
+<p>Review the <a href="https://github.com/lovie97/wayfarer">source</a> or open a <a href="https://github.com/lovie97/wayfarer/issues/new/choose">GitHub issue</a> without including private account or pairing information. A future release with additional network services must describe them separately.</p>
+<p><a href="./">← Back to the installation guide</a></p>
+</main>
+<footer><span>Wayfarer · Development preview</span><a href="NOTICES.md">Third-party notices</a></footer>
+</body></html>

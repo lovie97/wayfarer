@@ -1,0 +1,3 @@
+"NSLocalNetworkUsageDescription" = "Wayfarer sử dụng mạng cục bộ để ghép đôi an toàn với iPhone này qua LocalDevVPN.";
+"NSLocationWhenInUseUsageDescription" = "Wayfarer sử dụng vị trí của bạn để hiển thị và đưa bản đồ về vị trí thực sau phiên mô phỏng.";
+"CFBundleDisplayName" = "Wayfarer";

@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a Wayfarer problem
+title: "[Bug] "
+body:
+  - type: input
+    id: app-version
+    attributes:
+      label: Wayfarer version and build
+    validations:
+      required: true
+  - type: input
+    id: ios-version
+    attributes:
+      label: iPhone model and iOS version
+    validations:
+      required: true
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Installation method
+      options: [Xcode, SideStore, LiveContainer, Other]
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include what you expected and what happened.
+    validations:
+      required: true
+  - type: input
+    id: support-code
+    attributes:
+      label: Support code, if available
+      description: Use the code from a reviewed diagnostics submission.
