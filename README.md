@@ -6,6 +6,8 @@ An iPhone location simulation app with its own branding, on-device pairing, fixe
 
 The install page follows the Toke-n guide's two paths: start from the experimental Open Minis → SideInstaller → SideStore bootstrap, or use an existing SideStore installation. Wayfarer's own pairing and everyday location operation happen on the iPhone.
 
+With SideStore already signed in and able to refresh itself, the install page now opens the IPA directly in SideStore. Its optional [Wayfarer source](https://lovie97.github.io/wayfarer/source.json) provides future updates inside SideStore. These supported links remove manual file import; they cannot repair SideStore authentication. A reported Nightly sign-in failure currently blocks device acceptance, so this is not yet a validated first-time setup for general users.
+
 ## Development preview
 
 Build 1 passes 28 iOS unit/UI tests, six native-engine tests and six backend tests. Physical iOS 27 installation, pairing, location changes, background behavior and restoration still require device validation. See the [validation record](Wayfarer/VALIDATION.md) and [103-requirement implementation ledger](Wayfarer/IMPLEMENTATION.md). The initial phone-only bootstrap has its own [verification limits](docs/TESTING.md), including fresh devices without Developer Mode.

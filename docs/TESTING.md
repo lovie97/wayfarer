@@ -2,6 +2,12 @@
 
 Prepared 4 December 2026. The application is a development preview.
 
+## Reported installation blocker
+
+A user reached SideStore but installation stopped with “You are not signed in.” SideStore Nightly then returned an Apple HTML 503 response during sign-in. The official configuration recovery sequence was attempted without a confirmed successful login. This is a failure before Wayfarer installation; neither a working first install nor renewal is claimed. Removing manual download steps does not resolve this authentication failure.
+
+The installation page now uses SideStore's supported install and source URL schemes. Browser checks at 375, 390 and 1440 pixels verified layout, decoded targets, icon loading and source metadata against the published IPA. Native links were not invoked during automated checks. Importing the source and completing installation still require physical validation.
+
 ## Existing evidence
 
 The reference Toke-n guide records an Open Minis/LocalDevVPN bootstrap that reached SideInstaller. A tester then reported SideStore installed after a local signing-key handoff. That guide explicitly says the resulting signing identity and complete installation/renewal sequence were not independently captured. This is supporting evidence for the route, not a Wayfarer installation test.

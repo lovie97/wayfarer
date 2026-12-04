@@ -66,6 +66,12 @@ SideInstaller can occupy a temporary active sideloaded-app slot during bootstrap
 
 ## 3. Install Wayfarer entirely on the iPhone
 
+**Quick route:** once SideStore can sign in and refresh itself, open the [installation page](https://lovie97.github.io/wayfarer/) on your iPhone and tap **Install with SideStore**. Confirm in SideStore; it downloads and signs the IPA directly. You can also tap **Add Wayfarer to SideStore for future updates** and confirm the source. Both use SideStore’s supported URL schemes and do not change its authentication settings.
+
+**If SideStore sign-in returns error 503:** the install action cannot proceed until SideStore authentication works. The public website and Wayfarer cannot modify another app’s authentication settings. A managed installer candidate is being developed to prepare the required client configuration automatically; it is not yet validated on a physical iPhone. The current manual recovery is described in [SideStore’s troubleshooting guide](https://github.com/SideStore/SideStore-Docs/blob/main/docs/troubleshooting/common-issues.mdx).
+
+**Manual file-import fallback:**
+
 1. Save the supplied IPA to the iPhone’s **Files** app. For a Safari download, use Downloads or **Share → Save to Files**. If you received `Wayfarer-install-kit.zip`, tap it in Files to extract it; use the IPA inside the extracted folder.
 2. Join Wi-Fi and make sure **LocalDevVPN is connected**.
 3. Open **SideStore → My Apps**.
