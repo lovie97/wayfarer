@@ -2,6 +2,7 @@
 """Bundle the prebuilt IPA with an offline, phone-readable SideStore guide."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
+import argparse
 import hashlib
 import html
 import re
@@ -58,7 +59,11 @@ a{color:var(--accent);text-underline-offset:3px}code{font-size:.91em;background:
 @media print{body{font-size:11pt}main{max-width:none;padding:0}h2{break-after:avoid}a{color:inherit}}
 </style></head><body><main>''' + '\n'.join(body) + '</main></body></html>\n'
 
-destination = root / 'build/Wayfarer-install-kit.zip'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output', type=Path, help='Optional ZIP destination; defaults to build/Wayfarer-install-kit.zip')
+args = parser.parse_args()
+destination = args.output if args.output is not None else root / 'build/Wayfarer-install-kit.zip'
+destination.parent.mkdir(parents=True, exist_ok=True)
 checksum = hashlib.sha256(ipa.read_bytes()).hexdigest()
 with ZipFile(destination, 'w', ZIP_DEFLATED) as archive:
     archive.write(ipa, ipa.name)

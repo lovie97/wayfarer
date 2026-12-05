@@ -14,10 +14,10 @@
       "bytes": 2958995
     },
     {
-      "file": "Wayfarer-install-kit.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit.zip",
-      "sha256": "0afa97e7186026b2d9bf72f690b5cfe7473774f72e6592fb6c9d6d1f3f8ebc6d",
-      "bytes": 2939859
+      "file": "Wayfarer-install-kit-2.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit-2.zip",
+      "sha256": "1b2938d6b05405146a81d85c02ec79ced8c694215ee1f0c19c15609d7a0590ea",
+      "bytes": 2941207
     }
   ],
   "bootstrapScripts": [
@@ -56,5 +56,11 @@
       "sha256": "5b69089fa88d00d18c4ae8ce8ed5d665d8a15220e06aad953b13446cb3d4a529",
       "bytes": 10860622
     }
-  ]
+  ],
+  "installationGuideRevision": 2,
+  "recommendedSideStore": {
+    "version": "0.7.0-alpha",
+    "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
+    "evidence": "User-reported sign-in success; Wayfarer installation currently blocked by three active sideloaded apps."
+  }
 }
