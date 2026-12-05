@@ -52,7 +52,7 @@ To use it, choose a place and tap **Start Location**. Keep LocalDevVPN connected
 
 Free Apple Accounts need a refresh before seven days. Keep SideStore’s expiry alerts enabled.
 
-[Add Refresh Shortcut](https://lovie97.github.io/wayfarer/shortcuts/Refresh%20Apps%20with%20VPN.shortcut). The offline kit also includes `Refresh Apps with VPN.shortcut`. **Adding it does not set a daily time.** Set the schedule once in step 3 below.
+[Add Refresh Shortcut](https://lovie97.github.io/wayfarer/shortcuts/Refresh%20Apps%20with%20VPN.shortcut). The offline kit also includes `Refresh Apps with VPN.shortcut`. **12:00 PM (noon) is already included.** Confirm Daily and enable it once after adding.
 
 The shortcut connects LocalDevVPN, waits 5 seconds, runs SideStore’s **Refresh All Apps**, disconnects the VPN, then shows a success notification.
 
@@ -60,11 +60,11 @@ The shortcut connects LocalDevVPN, waits 5 seconds, runs SideStore’s **Refresh
 
 1. **Add it and select the VPN.** Open the shortcut file, choose **LocalDevVPN for both setup questions**, then confirm **Add Shortcut**. If no questions appear, edit the shortcut and select LocalDevVPN in both **Set VPN** actions.
 2. **Check SideStore.** If the third action is missing or does not find your app, replace it with your installed **SideStore → Refresh All Apps** action. Keep it between **Wait** and **Disconnect VPN**.
-3. **Choose when it runs.** In **Shortcuts**, open **Refresh Apps with VPN → Edit → Automation → Time of Day**. Choose your time, set it to **Daily**, and enable it. Then open **Edit → options → Privacy** and turn on **Allow Running When Locked**.
+3. **Enable daily refresh.** Return to Shortcuts’ main screen and open **Automation → Refresh Apps with VPN**. Check **12:00 PM** and **Daily**, choose **Run Immediately** if shown, and enable it. If the automation is missing, see Help below.
 
 Finish any active location session, then run the shortcut once with your phone unlocked. Open SideStore if asked. A successful free-account refresh normally returns the expiry counters to about **7 days**.
 
-This refreshes SideStore and all its active apps. This shortcut has not yet been verified on an iPhone. Automatic renewal can still need an unlock, a working connection or renewed sign-in. Follow expiry alerts and refresh manually if needed. Installing new Wayfarer versions is separate.
+This refreshes SideStore and all its active apps. Automatic renewal can still need an unlock, a working connection or renewed sign-in. Follow expiry alerts and refresh manually if needed. Installing new Wayfarer versions is separate.
 
 ## Only if you get stuck
 
@@ -86,11 +86,11 @@ This refreshes SideStore and all its active apps. This shortcut has not yet been
 
 **Refresh fails:** the VPN may stay connected; disconnect it manually when finished. Unlock the phone, check Wi-Fi and SideStore sign-in, then retry while Wayfarer is idle.
 
-**It did not ask for a time:** this download asks which VPN to use, but does not include a schedule. Complete step 3 above to choose your daily time. Choose a time when Wayfarer is idle and your phone is on Wi-Fi.
+**It did not ask for a time:** noon is already in the file. Check the imported automation is set to **Daily** and enabled. You can change the time if Wayfarer is usually active at noon.
 
-**The schedule does not run:** review and enable the shortcut’s **Edit → Automation** settings. In **Edit → options → Privacy**, enable **Allow Running When Locked** and allow action-specific permissions if asked. See [Apple’s automation guide](https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios). Allow Running When Locked does not override Apple’s device-unlock requirements. Also enable SideStore’s Background Refresh, iOS Background App Refresh and notifications.
+**No automation appeared:** leave the action editor using the back arrow. From Shortcuts’ main screen, open **Automation → +** (or **New Automation**) → **Time of Day**. Set **12:00 PM → Daily → Run Immediately → Next**, then select **Refresh Apps with VPN**. If your version places automation settings inside the shortcut, use **Edit → Automation**.
 
-**The shortcut’s Automation options are unavailable:** use **Automation → + → Time of Day → Daily → Run Immediately**, then select **Refresh Apps with VPN**.
+**The schedule does not run:** check it is enabled and allow requested permissions. If your version offers **Allow Running When Locked** under the shortcut’s privacy options, enable it. Also enable SideStore’s Background Refresh, iOS Background App Refresh and notifications. Allow Running When Locked does not override Apple’s device-unlock requirements. See [Apple’s automation guide](https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios).
 
 **Updating Wayfarer:** save a backup, keep the existing app installed, and import the newer IPA through the same SideStore account. Finish an active location session with **Stop & Restore** before updating. The [installation page](https://lovie97.github.io/wayfarer/#help-updates) also links the Wayfarer source for future updates.
 
@@ -100,6 +100,6 @@ This refreshes SideStore and all its active apps. This shortcut has not yet been
 
 ## Downloads and source
 
-[Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-0.1.1-unsigned.ipa) · [Offline kit, guide 11](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-11.zip) · [Versions and checksums](https://lovie97.github.io/wayfarer/versions.json) · [Validation record](https://github.com/lovie97/wayfarer/blob/main/Wayfarer/VALIDATION.md).
+[Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-0.1.1-unsigned.ipa) · [Offline kit, guide 12](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-12.zip) · [Versions and checksums](https://lovie97.github.io/wayfarer/versions.json) · [Validation record](https://github.com/lovie97/wayfarer/blob/main/Wayfarer/VALIDATION.md).
 
-The setup command uses pinned siboot 2.1.0. [Review its source](https://github.com/FrizzleM/siboot/tree/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell). Guide revision 11, checked 4 December 2026.
+The setup command uses pinned siboot 2.1.0. [Review its source](https://github.com/FrizzleM/siboot/tree/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell). Guide revision 12, checked 4 December 2026.

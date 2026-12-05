@@ -14,10 +14,10 @@
       "bytes": 2976083
     },
     {
-      "file": "Wayfarer-install-kit-11.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-11.zip",
-      "sha256": "17a3b84e01aab19b5103501ea723b3ec446255f05ff877df3ec41d1580b08987",
-      "bytes": 2965049
+      "file": "Wayfarer-install-kit-12.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-12.zip",
+      "sha256": "9529c1da96b0bd214d5261d9201d5b2dee39af7543fd8f412e258a9b8d494462",
+      "bytes": 2965455
     }
   ],
   "upstreamDownloads": [
@@ -38,7 +38,7 @@
       "route": "default-ashell-mini"
     }
   ],
-  "installationGuideRevision": 11,
+  "installationGuideRevision": 12,
   "recommendedSideStore": {
     "version": "0.7.0-alpha",
     "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
@@ -58,13 +58,13 @@
     "physicalDeviceValidation": "User-reported successful SideStore and Wayfarer build-1 installation. Fresh Developer Mode activation and renewal remain unverified."
   },
   "refreshSetup": {
-    "method": "Import the shortcut, select LocalDevVPN twice, check SideStore and add a daily schedule",
+    "method": "Import the noon-preset shortcut, select LocalDevVPN twice, check SideStore, confirm Daily and enable the automation",
     "file": "Refresh Apps with VPN.shortcut",
-    "url": "https://lovie97.github.io/wayfarer/shortcuts/Refresh%20Apps%20with%20VPN.shortcut",
-    "sha256": "25f96fe83b04464736fa23abab8cbdc46ce04ca81854a04639343c868f29949b",
-    "bytes": 22674,
-    "includedSchedule": false,
-    "requiresDailyScheduleSetup": true,
+    "url": "https://lovie97.github.io/wayfarer/shortcuts/Refresh%20Apps%20with%20VPN.shortcut?v=12",
+    "sha256": "4caa01a27fdfd2042af1dc48f1dea1503854cc0409030ca2ba8a08bacc763a58",
+    "bytes": 22974,
+    "includedSchedule": true,
+    "requiresDailyScheduleSetup": false,
     "mayRequireLocalActionReplacement": true,
     "requiresVPNSelection": true,
     "vpnSelectionQuestions": 2,
@@ -75,7 +75,12 @@
     "requiresWayfarerIdle": true,
     "failureBehavior": "A failed refresh can stop before VPN disconnection",
     "verifiedAgainstSideStoreCommit": "6032424a0e56c1c319762e786099bdd9186a238b",
-    "physicalDeviceValidation": "VPN selection, cross-account import, daily scheduling and refresh pending",
-    "asksForTimeDuringImport": false
+    "physicalDeviceValidation": "User supplied iPhone export; recipient import, daily enablement and execution pending",
+    "asksForTimeDuringImport": false,
+    "requiresAutomationReviewAndEnablement": true,
+    "presetTimeOfDay": "12:00 PM",
+    "intendedRecurrence": "Daily",
+    "explicitRecurrenceSerialized": false,
+    "recurrenceValidation": "Daily repeat must be confirmed on import; no recurrence field is serialized"
   }
 }
