@@ -7,12 +7,14 @@
 "A failed request retries on a later foreground activation. Success is remembered across app reset. Reinstalling can count again; a VPN may be counted in its exit country." = "失敗したリクエストは後のフォアグラウンド復帰時に再試行します。成功状態はリセット後も保持します。再インストールは再集計され、VPNは出口の国に計上される場合があります。";
 "A new version is available" = "新しいバージョンがあります";
 "A real iPhone is required to start a location session." = "位置セッションの開始には実機のiPhoneが必要です。";
+"A road route is unavailable. Move a waypoint or turn off Follow roads." = "道路ルートを取得できません。経由地を移動するか、道路に沿うをオフにしてください。";
 "A support report is uploaded only after you review its exact contents and tap Submit. It has a separate support code and retention period shown before submission." = "サポートレポートは内容を確認して送信をタップした場合のみアップロードされます。専用コードと保存期間があり、送信前に表示されます。";
 "About" = "情報";
 "About Wayfarer" = "Wayfarerについて";
 "Accepted writes" = "受理された書き込み";
 "Add at least two different route points." = "異なるルートポイントを2つ以上追加してください。";
 "Add to favourites" = "お気に入りに追加";
+"Add waypoint" = "経由地を追加";
 "After a confirmed clear, other apps may briefly show a cached position while iOS obtains a fresh real location." = "解除確認後、iOSが新しい実際の位置を取得するまで、他のアプリにキャッシュされた位置が一時的に表示されることがあります。";
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "中断後は、再開、実際の位置の復元、またはすでに実際の位置に戻ったことの確認を選べます。Wayfarerを起動してもセッションが自動再開することはありません。";
 "After pairing, return here to restore your real location or resume the session." = "ペアリング後、ここに戻って実際の位置を復元するか、セッションを再開してください。";
@@ -66,6 +68,7 @@
 "Collapse route details" = "ルート詳細を折りたたむ";
 "Confirm Stop & Restore and keep Wayfarer open until the result is known. Other apps may need a fresh location sample to show the real position." = "「停止して復元」を確定し、結果がわかるまでWayfarerを開いたままにしてください。他のアプリが実際の位置を表示するには、新しい位置情報の取得が必要な場合があります。";
 "Connect LocalDevVPN" = "LocalDevVPNに接続";
+"Connect VPN" = "VPNに接続";
 "Connect your physical iPhone to create the pairing, or import an existing file." = "実機のiPhoneでペアリングを作成するか、既存のファイルを読み込んでください。";
 "Connected to this iPhone" = "このiPhoneに接続済み";
 "Connecting" = "接続中";
@@ -111,7 +114,9 @@
 "Done" = "完了";
 "Drag for direction and speed; release to hold position. Movement points are not added to history." = "ドラッグで方向と速度を選び、指を離すとその位置を保持します。移動途中の地点は履歴に追加されません。";
 "Drag to explore the map. Tap the location control to follow movement again; tap the compass to face north." = "ドラッグして地図を探索できます。位置ボタンをタップすると移動の追跡に戻り、コンパスをタップすると北が上になります。";
+"Draw" = "描画";
 "Draw Route" = "ルートを描く";
+"Draw one stroke. Continue near End; use Move map to reposition." = "線を描いてください。続けるときは終点付近から。位置調整には地図を移動を使います。";
 "Draw points or freehand strokes when directions are unavailable. Undo removes the last addition. Import a continuous GPX track or route, or export a prepared route." = "経路が取得できない場合は、点やフリーハンドで描画します。「取り消す」で最後の追加を削除できます。連続したGPXトラックやルートの読み込み、準備したルートの書き出しもできます。";
 "Draw with one finger. Move, zoom or rotate the map with two fingers." = "指1本で描画します。指2本で地図を移動、拡大縮小、回転できます。";
 "Drawing mode" = "描画モード";
@@ -157,9 +162,12 @@
 "Fixed Location" = "固定位置";
 "Fixed activity counts for onboarding, pairing and location sessions" = "初期設定、ペアリング、位置セッションの定義済み活動数";
 "Fixed failure stage and recovery categories" = "定義済みの失敗段階と復旧区分";
+"Follow roads" = "道路に沿う";
 "Follow simulated location" = "シミュレーション位置を追跡";
 "Follow the language of this iPhone" = "このiPhoneの言語を使用";
+"Following" = "追従中";
 "Force Correction" = "強制補正";
+"Free map" = "地図を自由に操作";
 "Freehand" = "フリーハンド";
 "GPX route" = "GPXルート";
 "Get LocalDevVPN" = "LocalDevVPNを入手";
@@ -183,10 +191,13 @@
 "Install LocalDevVPN" = "LocalDevVPNをインストール";
 "Install LocalDevVPN and switch it on." = "LocalDevVPNをインストールして有効にします。";
 "Install LocalDevVPN before starting a location session." = "位置セッションを開始する前にLocalDevVPNをインストールしてください。";
+"Install LocalDevVPN, then tap Connect VPN." = "LocalDevVPNをインストールして、VPNに接続をタップしてください。";
 "Interrupted Sessions" = "中断されたセッション";
 "Interrupted; restoration not confirmed" = "中断されました。復元は未確認です";
 "Joystick" = "ジョイスティック";
 "Joystick Location" = "ジョイスティック位置";
+"Joystick on left" = "ジョイスティックを左に配置";
+"Joystick options" = "ジョイスティックの設定";
 "Keep Developer Mode enabled on the iPhone." = "iPhoneのデベロッパモードを有効にしておいてください。";
 "Keep this code for your support request." = "サポートへの問い合わせ用にこのコードを保管してください。";
 "Kilometres" = "キロメートル";
@@ -231,6 +242,8 @@
 "Move North" = "北へ移動";
 "Move South" = "南へ移動";
 "Move West" = "西へ移動";
+"Move map" = "地図を移動";
+"Move one step" = "1歩移動";
 "Movement" = "移動";
 "Movement & Units" = "移動と単位";
 "Movement joystick" = "移動ジョイスティック";
@@ -266,6 +279,7 @@
 "Opening LocalDevVPN" = "LocalDevVPNを開いています";
 "Opening LocalDevVPN…" = "LocalDevVPNを開いています…";
 "Opening the secure location session." = "安全な位置セッションを開始しています。";
+"Opens LocalDevVPN to connect, then returns to Wayfarer." = "LocalDevVPNを開いて接続し、Wayfarerに戻ります。";
 "Optional and off by default. Helps estimate activity from participating installations. Locations, searches and pairing data are never included." = "任意で初期状態はオフです。参加するインストールの活動を推定します。位置、検索、ペアリングデータは含みません。";
 "Optional usage statistics are off by default." = "任意の使用統計は初期状態でオフです。";
 "Optional usage statistics start off and exclude locations, routes and pairing keys. Privacy Details explains install-country counts and support uploads." = "任意の使用統計は初期状態でオフで、位置、ルート、ペアリングキーを含みません。インストール国別の集計とサポートへのアップロードは「プライバシーの詳細」で説明しています。";
@@ -294,6 +308,7 @@
 "Pairing took too long. Please try again." = "ペアリングに時間がかかりすぎました。再試行してください。";
 "Pairing verification took too long. Keep LocalDevVPN connected and try again." = "ペアリングの確認がタイムアウトしました。LocalDevVPNを接続したまま、もう一度お試しください。";
 "Pairing was cancelled." = "ペアリングはキャンセルされました。";
+"Pan or zoom, then return to Draw." = "地図を移動・拡大縮小したら、描画に戻ります。";
 "Pause" = "一時停止";
 "Paused" = "一時停止中";
 "Pick any place" = "場所を選ぶ";
@@ -319,6 +334,7 @@
 "Ready in Settings" = "設定で準備完了";
 "Ready to connect" = "接続の準備完了";
 "Reconnecting…" = "再接続中…";
+"Redo" = "やり直す";
 "Relaxed" = "ゆっくり";
 "Remove Pairing" = "ペアリングを削除";
 "Remove from favourites" = "お気に入りから削除";
@@ -438,6 +454,7 @@
 "Tap Pair with Wayfarer." = "「Wayfarerとペアリング」をタップします。";
 "Tap the heart on any selected place to save it." = "選択した場所のハートをタップすると保存できます。";
 "Tap the map to add route points." = "地図をタップしてルートのポイントを追加します。";
+"Tap to add points. Select a pin, then hold and drag to edit." = "タップで点を追加。ピンを選択し、長押ししてドラッグすると編集できます。";
 "Test this iPhone’s location and movement." = "このiPhoneの位置と移動をテストします。";
 "That file is not a valid property list." = "このファイルは有効なプロパティリストではありません。";
 "That is not a valid RPPairing file." = "有効なRPPairingファイルではありません。";
@@ -507,6 +524,7 @@
 "This pairing file has no valid device discovery identity. Pair this iPhone again in Device Setup." = "このファイルに有効なデバイス検出IDがありません。デバイス設定でiPhoneを再ペアリングしてください。";
 "This report excludes coordinates, place names, search text, routes, pairing records, PINs and device identifiers. Upload occurs only when you tap Submit." = "このレポートに座標、地名、検索文、ルート、ペアリング記録、PIN、デバイスIDは含まれません。送信をタップした場合のみアップロードします。";
 "This route could not be saved. Check its name, points and speed." = "ルートを保存できません。名前、地点、速度を確認してください。";
+"This route has too many points. Use a shorter route." = "ルートの地点数が多すぎます。短いルートを使ってください。";
 "This route needs at least two different points." = "このルートには異なるポイントが2つ以上必要です。";
 "Time" = "時間";
 "Try Again" = "再試行";
@@ -523,8 +541,11 @@
 "Updates" = "アップデート";
 "Updates & Feedback" = "アップデートとフィードバック";
 "Updates could not be checked. Try again when connected to the internet." = "更新を確認できませんでした。インターネット接続後に再試行してください。";
+"Use 2–12 waypoints for a road route, or turn off Follow roads." = "道路ルートには2〜12個の経由地を使うか、道路に沿うをオフにしてください。";
+"Use Joystick options for direction buttons and speed." = "方向ボタンと速度はジョイスティックの設定にあります。";
 "Use Route" = "このルートを使う";
 "Use correction only if Apple Maps selections appear offset in mainland China. Automatic corrects map-sourced coordinates only when Apple identifies the country as mainland China. Unknown-country selections remain unchanged. Manually entered and imported coordinates are unchanged. Force also corrects manual and imported coordinates within that region." = "中国本土でAppleマップの選択位置がずれる場合のみ使用してください。自動はAppleが中国と識別した地図座標のみ補正します。国不明・手入力・インポート座標は変更しません。強制はその範囲内の手入力・インポートも補正します。";
+"Use last location" = "前回の位置を使用";
 "Use the code shown here when iOS asks for it." = "iOSに求められたら、ここに表示されたコードを入力します。";
 "Use the direction buttons to move one step." = "方向ボタンで1歩ずつ移動できます。";
 "Validating the record and its keys." = "記録とその鍵を検証しています。";
@@ -562,6 +583,7 @@
 "Wayfarer uses MIT-licensed code from Roam Control 0.9.0 and idevice. Copyright and license notices are included in the project and app resources." = "WayfarerはRoam Control 0.9.0およびideviceのMITライセンスコードを使用しています。著作権とライセンスの通知はプロジェクトとアプリのリソースに含まれています。";
 "Wayfarer will need a new RPPairing file before it can connect again." = "再接続するには新しいRPPairingファイルが必要です。";
 "Wayfarer will return automatically after the tunnel starts." = "トンネルの開始後、自動的にWayfarerに戻ります。";
+"Waypoint %@" = "経由地 %@";
 "Welcome to Wayfarer" = "Wayfarerへようこそ";
 "West" = "西";
 "What Is Shared" = "共有される内容";
@@ -571,6 +593,8 @@
 "Your real location is not available yet." = "実際の位置はまだ取得できません。";
 "Your route library is full. Remove a saved route before adding another." = "ルートライブラリがいっぱいです。保存済みルートを削除してから追加してください。";
 "You’re using the latest version." = "最新バージョンを使用しています。";
+"Zoom in" = "拡大";
+"Zoom out" = "縮小";
 "iOS controls background execution. If movement stops, reopen Wayfarer to recover the session." = "バックグラウンド実行はiOSが管理します。移動が止まった場合は、Wayfarerを開き直してセッションを復旧してください。";
 "iOS could not keep pairing active in the background. Keep Wayfarer open and try again." = "iOSがバックグラウンドでペアリングを継続できませんでした。Wayfarerを開いたまま再試行してください。";
 "iOS could not prepare the location session. Close Wayfarer, reopen it, and try again." = "iOSが位置セッションを準備できませんでした。Wayfarerを閉じて開き直し、再試行してください。";

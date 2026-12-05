@@ -7,12 +7,14 @@
 "A failed request retries on a later foreground activation. Success is remembered across app reset. Reinstalling can count again; a VPN may be counted in its exit country." = "Une requête échouée est réessayée au prochain retour au premier plan. Le succès survit à la réinitialisation. Réinstaller peut recompter ; un VPN peut être attribué à son pays de sortie.";
 "A new version is available" = "Une nouvelle version est disponible";
 "A real iPhone is required to start a location session." = "Un iPhone physique est nécessaire pour démarrer une session de localisation.";
+"A road route is unavailable. Move a waypoint or turn off Follow roads." = "Aucun itinéraire routier disponible. Déplacez une étape ou désactivez Suivre les routes.";
 "A support report is uploaded only after you review its exact contents and tap Submit. It has a separate support code and retention period shown before submission." = "Le rapport est envoyé seulement après vérification de son contenu et appui sur Envoyer. Son code d’assistance et sa conservation sont distincts et indiqués avant l’envoi.";
 "About" = "À propos";
 "About Wayfarer" = "À propos de Wayfarer";
 "Accepted writes" = "Écritures acceptées";
 "Add at least two different route points." = "Ajoutez au moins deux points distincts.";
 "Add to favourites" = "Ajouter aux favoris";
+"Add waypoint" = "Ajouter une étape";
 "After a confirmed clear, other apps may briefly show a cached position while iOS obtains a fresh real location." = "Après confirmation de l’arrêt, d’autres apps peuvent afficher brièvement une position en cache pendant qu’iOS actualise la position réelle.";
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "Après une interruption, reprenez, rétablissez la position réelle ou confirmez qu’elle est déjà revenue. Ouvrir Wayfarer ne reprend jamais une session automatiquement.";
 "After pairing, return here to restore your real location or resume the session." = "Après le jumelage, revenez ici pour rétablir votre position réelle ou reprendre la session.";
@@ -66,6 +68,7 @@
 "Collapse route details" = "Réduire les détails";
 "Confirm Stop & Restore and keep Wayfarer open until the result is known. Other apps may need a fresh location sample to show the real position." = "Confirmez Arrêter et rétablir, puis gardez Wayfarer ouvert jusqu’au résultat. Les autres apps peuvent avoir besoin d’une nouvelle mesure de position pour afficher le lieu réel.";
 "Connect LocalDevVPN" = "Connecter LocalDevVPN";
+"Connect VPN" = "Connecter le VPN";
 "Connect your physical iPhone to create the pairing, or import an existing file." = "Utilisez votre iPhone physique pour créer le jumelage ou importez un fichier existant.";
 "Connected to this iPhone" = "Connecté à cet iPhone";
 "Connecting" = "Connexion";
@@ -111,7 +114,9 @@
 "Done" = "Terminé";
 "Drag for direction and speed; release to hold position. Movement points are not added to history." = "Faites glisser pour choisir la direction et la vitesse, puis relâchez pour maintenir la position. Les points du déplacement ne sont pas ajoutés à l’historique.";
 "Drag to explore the map. Tap the location control to follow movement again; tap the compass to face north." = "Faites glisser pour explorer la carte. Touchez le bouton de position pour suivre de nouveau le déplacement, ou la boussole pour orienter la carte au nord.";
+"Draw" = "Dessiner";
 "Draw Route" = "Dessiner un itinéraire";
+"Draw one stroke. Continue near End; use Move map to reposition." = "Tracez un trait. Reprenez près de la fin ; utilisez Déplacer la carte pour ajuster la vue.";
 "Draw points or freehand strokes when directions are unavailable. Undo removes the last addition. Import a continuous GPX track or route, or export a prepared route." = "Dessinez des points ou des traits à main levée si aucun itinéraire n’est disponible. Annuler retire le dernier ajout. Importez une trace ou un itinéraire GPX continu, ou exportez un itinéraire préparé.";
 "Draw with one finger. Move, zoom or rotate the map with two fingers." = "Dessinez avec un doigt. Déplacez, zoomez ou faites pivoter la carte avec deux doigts.";
 "Drawing mode" = "Mode de dessin";
@@ -157,9 +162,12 @@
 "Fixed Location" = "Position fixe";
 "Fixed activity counts for onboarding, pairing and location sessions" = "Compteurs d’activité prédéfinis pour introduction, jumelage et sessions";
 "Fixed failure stage and recovery categories" = "Étapes d’échec et catégories de récupération prédéfinies";
+"Follow roads" = "Suivre les routes";
 "Follow simulated location" = "Suivre la position simulée";
 "Follow the language of this iPhone" = "Suivre la langue de cet iPhone";
+"Following" = "Suivi actif";
 "Force Correction" = "Forcer la correction";
+"Free map" = "Carte libre";
 "Freehand" = "À main levée";
 "GPX route" = "Itinéraire GPX";
 "Get LocalDevVPN" = "Obtenir LocalDevVPN";
@@ -183,10 +191,13 @@
 "Install LocalDevVPN" = "Installer LocalDevVPN";
 "Install LocalDevVPN and switch it on." = "Installez LocalDevVPN et activez-le.";
 "Install LocalDevVPN before starting a location session." = "Installez LocalDevVPN avant de démarrer une session de localisation.";
+"Install LocalDevVPN, then tap Connect VPN." = "Installez LocalDevVPN, puis touchez Connecter le VPN.";
 "Interrupted Sessions" = "Sessions interrompues";
 "Interrupted; restoration not confirmed" = "Interruption ; restauration non confirmée";
 "Joystick" = "Joystick";
 "Joystick Location" = "Position du joystick";
+"Joystick on left" = "Joystick à gauche";
+"Joystick options" = "Options du joystick";
 "Keep Developer Mode enabled on the iPhone." = "Laissez le mode développeur activé sur l’iPhone.";
 "Keep this code for your support request." = "Conservez ce code pour votre demande d’assistance.";
 "Kilometres" = "Kilomètres";
@@ -231,6 +242,8 @@
 "Move North" = "Aller au nord";
 "Move South" = "Aller au sud";
 "Move West" = "Aller à l’ouest";
+"Move map" = "Déplacer la carte";
+"Move one step" = "Avancer d’un pas";
 "Movement" = "Déplacement";
 "Movement & Units" = "Déplacement et unités";
 "Movement joystick" = "Joystick de déplacement";
@@ -266,6 +279,7 @@
 "Opening LocalDevVPN" = "Ouverture de LocalDevVPN";
 "Opening LocalDevVPN…" = "Ouverture de LocalDevVPN…";
 "Opening the secure location session." = "Ouverture de la session de localisation sécurisée.";
+"Opens LocalDevVPN to connect, then returns to Wayfarer." = "Ouvre LocalDevVPN pour se connecter, puis revient à Wayfarer.";
 "Optional and off by default. Helps estimate activity from participating installations. Locations, searches and pairing data are never included." = "Facultatif et désactivé par défaut. Estime l’activité des installations participantes. Les lieux, recherches et données de jumelage sont exclus.";
 "Optional usage statistics are off by default." = "Les statistiques facultatives sont désactivées par défaut.";
 "Optional usage statistics start off and exclude locations, routes and pairing keys. Privacy Details explains install-country counts and support uploads." = "Les statistiques d’utilisation facultatives sont désactivées par défaut et excluent positions, itinéraires et clés de jumelage. Détails de confidentialité explique le comptage par pays d’installation et les envois au support.";
@@ -294,6 +308,7 @@
 "Pairing took too long. Please try again." = "Le jumelage a pris trop de temps. Réessayez.";
 "Pairing verification took too long. Keep LocalDevVPN connected and try again." = "La vérification du jumelage a pris trop de temps. Gardez LocalDevVPN connecté et réessayez.";
 "Pairing was cancelled." = "Le jumelage a été annulé.";
+"Pan or zoom, then return to Draw." = "Déplacez ou zoomez, puis revenez à Dessiner.";
 "Pause" = "Pause";
 "Paused" = "En pause";
 "Pick any place" = "Choisissez un lieu";
@@ -319,6 +334,7 @@
 "Ready in Settings" = "Prêt dans Réglages";
 "Ready to connect" = "Prêt à se connecter";
 "Reconnecting…" = "Reconnexion…";
+"Redo" = "Rétablir";
 "Relaxed" = "Détendu";
 "Remove Pairing" = "Supprimer le jumelage";
 "Remove from favourites" = "Retirer des favoris";
@@ -438,6 +454,7 @@
 "Tap Pair with Wayfarer." = "Touchez Jumeler avec Wayfarer.";
 "Tap the heart on any selected place to save it." = "Touchez le cœur d’un lieu sélectionné pour l’enregistrer.";
 "Tap the map to add route points." = "Touchez la carte pour ajouter des points.";
+"Tap to add points. Select a pin, then hold and drag to edit." = "Touchez pour ajouter des points. Sélectionnez un repère, puis maintenez et faites glisser pour le modifier.";
 "Test this iPhone’s location and movement." = "Testez la position et les déplacements de cet iPhone.";
 "That file is not a valid property list." = "Ce fichier n’est pas une liste de propriétés valide.";
 "That is not a valid RPPairing file." = "Ce fichier RPPairing n’est pas valide.";
@@ -507,6 +524,7 @@
 "This pairing file has no valid device discovery identity. Pair this iPhone again in Device Setup." = "Ce fichier ne contient pas d’identité de découverte valide. Jumelez à nouveau cet iPhone dans Configuration de l’appareil.";
 "This report excludes coordinates, place names, search text, routes, pairing records, PINs and device identifiers. Upload occurs only when you tap Submit." = "Ce rapport exclut coordonnées, lieux, recherches, itinéraires, jumelages, PIN et identifiants d’appareil. L’envoi se fait seulement sur demande.";
 "This route could not be saved. Check its name, points and speed." = "Impossible d’enregistrer cet itinéraire. Vérifiez son nom, ses points et sa vitesse.";
+"This route has too many points. Use a shorter route." = "Cet itinéraire comporte trop de points. Utilisez un itinéraire plus court.";
 "This route needs at least two different points." = "Cet itinéraire nécessite au moins deux points distincts.";
 "Time" = "Durée";
 "Try Again" = "Réessayer";
@@ -523,8 +541,11 @@
 "Updates" = "Mises à jour";
 "Updates & Feedback" = "Mises à jour et commentaires";
 "Updates could not be checked. Try again when connected to the internet." = "Impossible de vérifier les mises à jour. Réessayez avec une connexion Internet.";
+"Use 2–12 waypoints for a road route, or turn off Follow roads." = "Utilisez 2 à 12 étapes pour suivre les routes, ou désactivez cette option.";
+"Use Joystick options for direction buttons and speed." = "Les boutons de direction et la vitesse sont dans les options du joystick.";
 "Use Route" = "Utiliser cet itinéraire";
 "Use correction only if Apple Maps selections appear offset in mainland China. Automatic corrects map-sourced coordinates only when Apple identifies the country as mainland China. Unknown-country selections remain unchanged. Manually entered and imported coordinates are unchanged. Force also corrects manual and imported coordinates within that region." = "À utiliser seulement si les lieux Apple Plans sont décalés en Chine continentale. Automatique corrige les coordonnées de carte si Apple identifie ce pays. Pays inconnus, saisies manuelles et imports restent inchangés. Forcer corrige aussi les saisies et imports dans cette zone.";
+"Use last location" = "Utiliser la dernière position";
 "Use the code shown here when iOS asks for it." = "Utilisez le code affiché ici lorsque iOS le demande.";
 "Use the direction buttons to move one step." = "Utilisez les boutons de direction pour avancer d’un pas.";
 "Validating the record and its keys." = "Vérification de l’enregistrement et de ses clés.";
@@ -562,6 +583,7 @@
 "Wayfarer uses MIT-licensed code from Roam Control 0.9.0 and idevice. Copyright and license notices are included in the project and app resources." = "Wayfarer utilise du code de Roam Control 0.9.0 et d’idevice sous licence MIT. Les mentions de droits d’auteur et de licence sont incluses dans le projet et les ressources de l’app.";
 "Wayfarer will need a new RPPairing file before it can connect again." = "Wayfarer aura besoin d’un nouveau fichier RPPairing pour se reconnecter.";
 "Wayfarer will return automatically after the tunnel starts." = "Wayfarer revient automatiquement après le démarrage du tunnel.";
+"Waypoint %@" = "Étape %@";
 "Welcome to Wayfarer" = "Bienvenue dans Wayfarer";
 "West" = "Ouest";
 "What Is Shared" = "Données partagées";
@@ -571,6 +593,8 @@
 "Your real location is not available yet." = "Votre position réelle n’est pas encore disponible.";
 "Your route library is full. Remove a saved route before adding another." = "La bibliothèque est pleine. Supprimez un itinéraire avant d’en ajouter un autre.";
 "You’re using the latest version." = "Vous utilisez la dernière version.";
+"Zoom in" = "Zoom avant";
+"Zoom out" = "Zoom arrière";
 "iOS controls background execution. If movement stops, reopen Wayfarer to recover the session." = "iOS contrôle l’exécution en arrière-plan. Si le déplacement s’arrête, rouvrez Wayfarer pour récupérer la session.";
 "iOS could not keep pairing active in the background. Keep Wayfarer open and try again." = "iOS n’a pas pu poursuivre le jumelage en arrière-plan. Gardez Wayfarer ouvert et réessayez.";
 "iOS could not prepare the location session. Close Wayfarer, reopen it, and try again." = "iOS n’a pas pu préparer la session. Fermez puis rouvrez Wayfarer et réessayez.";

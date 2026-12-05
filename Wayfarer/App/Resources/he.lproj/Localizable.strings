@@ -7,12 +7,14 @@
 "A failed request retries on a later foreground activation. Success is remembered across app reset. Reinstalling can count again; a VPN may be counted in its exit country." = "בקשה שנכשלה תנסה שוב בחזרה עתידית לחזית. הצלחה נשמרת באיפוס. התקנה מחדש עשויה להיספר שוב; VPN עשוי להיספר במדינת היציאה שלו.";
 "A new version is available" = "גרסה חדשה זמינה";
 "A real iPhone is required to start a location session." = "נדרש iPhone פיזי כדי להתחיל הפעלת מיקום.";
+"A road route is unavailable. Move a waypoint or turn off Follow roads." = "מסלול כבישים אינו זמין. הזיזו נקודה או כבו מעקב אחר כבישים.";
 "A support report is uploaded only after you review its exact contents and tap Submit. It has a separate support code and retention period shown before submission." = "דוח תמיכה מועלה רק לאחר סקירת תוכנו המדויק והקשה על שליחה. יש לו קוד תמיכה נפרד ותקופת שמירה המוצגת לפני השליחה.";
 "About" = "אודות";
 "About Wayfarer" = "אודות Wayfarer";
 "Accepted writes" = "כתיבות שאושרו";
 "Add at least two different route points." = "הוסיפו לפחות שתי נקודות מסלול שונות.";
 "Add to favourites" = "הוספה למועדפים";
+"Add waypoint" = "הוספת נקודת מסלול";
 "After a confirmed clear, other apps may briefly show a cached position while iOS obtains a fresh real location." = "לאחר אישור הניקוי, יישומים אחרים עשויים להציג זמנית מיקום שמור בזמן ש-iOS משיג מיקום אמיתי עדכני.";
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "לאחר הפרעה, אפשר לחדש, לשחזר את המיקום האמיתי או לאשר שהוא כבר חזר. פתיחת Wayfarer לעולם אינה מחדשת הפעלה באופן אוטומטי.";
 "After pairing, return here to restore your real location or resume the session." = "לאחר הקישור, חזרו לכאן כדי לשחזר את המיקום האמיתי או להמשיך את ההפעלה.";
@@ -66,6 +68,7 @@
 "Collapse route details" = "צמצום פרטי מסלול";
 "Confirm Stop & Restore and keep Wayfarer open until the result is known. Other apps may need a fresh location sample to show the real position." = "יש לאשר עצירה ושחזור ולהשאיר את Wayfarer פתוח עד שתתקבל תוצאה. ייתכן שאפליקציות אחרות יצטרכו קריאת מיקום חדשה כדי להציג את המיקום האמיתי.";
 "Connect LocalDevVPN" = "חיבור LocalDevVPN";
+"Connect VPN" = "חיבור VPN";
 "Connect your physical iPhone to create the pairing, or import an existing file." = "השתמשו ב-iPhone הפיזי כדי ליצור את הקישור, או ייבאו קובץ קיים.";
 "Connected to this iPhone" = "מחובר ל-iPhone הזה";
 "Connecting" = "מתחבר";
@@ -111,7 +114,9 @@
 "Done" = "סיום";
 "Drag for direction and speed; release to hold position. Movement points are not added to history." = "גרירה קובעת כיוון ומהירות; שחרור שומר על המיקום. נקודות התנועה אינן מתווספות להיסטוריה.";
 "Drag to explore the map. Tap the location control to follow movement again; tap the compass to face north." = "אפשר לגרור כדי לסייר במפה. הקשה על כפתור המיקום תחזיר את המעקב אחר התנועה; הקשה על המצפן תכוון את המפה לצפון.";
+"Draw" = "ציור";
 "Draw Route" = "ציור מסלול";
+"Draw one stroke. Continue near End; use Move map to reposition." = "ציירו קו רציף. המשיכו ליד הסוף; לשינוי תצוגה השתמשו בהזזת מפה.";
 "Draw points or freehand strokes when directions are unavailable. Undo removes the last addition. Import a continuous GPX track or route, or export a prepared route." = "כשאין הוראות מסלול, אפשר לצייר נקודות או קווים ביד חופשית. ביטול מסיר את התוספת האחרונה. אפשר לייבא מסלול GPX רציף או לייצא מסלול מוכן.";
 "Draw with one finger. Move, zoom or rotate the map with two fingers." = "מציירים באצבע אחת. מזיזים, מגדילים או מסובבים את המפה בשתי אצבעות.";
 "Drawing mode" = "מצב ציור";
@@ -157,9 +162,12 @@
 "Fixed Location" = "מיקום קבוע";
 "Fixed activity counts for onboarding, pairing and location sessions" = "ספירות פעילות קבועות למבוא, לשיוך ולהפעלות מיקום";
 "Fixed failure stage and recovery categories" = "שלבי כשל וקטגוריות שחזור קבועים";
+"Follow roads" = "מעקב אחר כבישים";
 "Follow simulated location" = "מעקב אחר המיקום המדומה";
 "Follow the language of this iPhone" = "שימוש בשפת ה-iPhone";
+"Following" = "במעקב";
 "Force Correction" = "כפיית תיקון";
+"Free map" = "מפה חופשית";
 "Freehand" = "ציור חופשי";
 "GPX route" = "מסלול GPX";
 "Get LocalDevVPN" = "הורדת LocalDevVPN";
@@ -183,10 +191,13 @@
 "Install LocalDevVPN" = "התקנת LocalDevVPN";
 "Install LocalDevVPN and switch it on." = "התקינו את LocalDevVPN והפעילו אותו.";
 "Install LocalDevVPN before starting a location session." = "התקינו LocalDevVPN לפני התחלת הפעלת מיקום.";
+"Install LocalDevVPN, then tap Connect VPN." = "התקינו LocalDevVPN ואז הקישו על חיבור VPN.";
 "Interrupted Sessions" = "הפעלות שנקטעו";
 "Interrupted; restoration not confirmed" = "הופסק; השחזור לא אושר";
 "Joystick" = "ג׳ויסטיק";
 "Joystick Location" = "מיקום ג׳ויסטיק";
+"Joystick on left" = "ג׳ויסטיק משמאל";
+"Joystick options" = "אפשרויות ג׳ויסטיק";
 "Keep Developer Mode enabled on the iPhone." = "השאירו את מצב מפתח מופעל ב-iPhone.";
 "Keep this code for your support request." = "שמרו את הקוד הזה לפנייה לתמיכה.";
 "Kilometres" = "קילומטרים";
@@ -231,6 +242,8 @@
 "Move North" = "תנועה צפונה";
 "Move South" = "תנועה דרומה";
 "Move West" = "תנועה מערבה";
+"Move map" = "הזזת מפה";
+"Move one step" = "תנועה בצעד אחד";
 "Movement" = "תנועה";
 "Movement & Units" = "תנועה ויחידות";
 "Movement joystick" = "ג׳ויסטיק תנועה";
@@ -266,6 +279,7 @@
 "Opening LocalDevVPN" = "פותח את LocalDevVPN";
 "Opening LocalDevVPN…" = "פותח LocalDevVPN…";
 "Opening the secure location session." = "פותח הפעלת מיקום מאובטחת.";
+"Opens LocalDevVPN to connect, then returns to Wayfarer." = "פותח את LocalDevVPN לחיבור ואז חוזר ל-Wayfarer.";
 "Optional and off by default. Helps estimate activity from participating installations. Locations, searches and pairing data are never included." = "אופציונלי וכבוי כברירת מחדל. מסייע להעריך פעילות בהתקנות משתתפות. מיקומים, חיפושים ונתוני שיוך לעולם אינם כלולים.";
 "Optional usage statistics are off by default." = "סטטיסטיקות שימוש אופציונליות כבויות כברירת מחדל.";
 "Optional usage statistics start off and exclude locations, routes and pairing keys. Privacy Details explains install-country counts and support uploads." = "סטטיסטיקות השימוש הן לבחירה, כבויות בתחילה ואינן כוללות מיקומים, מסלולים או מפתחות קישור. פרטי הפרטיות מסבירים על ספירת התקנות לפי מדינה והעלאות לתמיכה.";
@@ -294,6 +308,7 @@
 "Pairing took too long. Please try again." = "הקישור ארך זמן רב מדי. נסו שוב.";
 "Pairing verification took too long. Keep LocalDevVPN connected and try again." = "אימות הקישור ארך זמן רב מדי. השאירו את LocalDevVPN מחובר ונסו שוב.";
 "Pairing was cancelled." = "הקישור בוטל.";
+"Pan or zoom, then return to Draw." = "הזיזו או שנו קנה מידה ואז חזרו לציור.";
 "Pause" = "השהיה";
 "Paused" = "מושהה";
 "Pick any place" = "בחירת מקום";
@@ -319,6 +334,7 @@
 "Ready in Settings" = "מוכן בהגדרות";
 "Ready to connect" = "מוכן להתחברות";
 "Reconnecting…" = "מתחבר מחדש…";
+"Redo" = "ביצוע חוזר";
 "Relaxed" = "נינוח";
 "Remove Pairing" = "הסרת הקישור";
 "Remove from favourites" = "הסרה מהמועדפים";
@@ -438,6 +454,7 @@
 "Tap Pair with Wayfarer." = "הקישו על קישור עם Wayfarer.";
 "Tap the heart on any selected place to save it." = "הקישו על הלב של מקום נבחר כדי לשמור אותו.";
 "Tap the map to add route points." = "יש להקיש על המפה כדי להוסיף נקודות למסלול.";
+"Tap to add points. Select a pin, then hold and drag to edit." = "הקישו להוספת נקודות. בחרו סיכה, ואז לחצו לחיצה ממושכת וגררו לעריכה.";
 "Test this iPhone’s location and movement." = "בדיקת המיקום והתנועה של iPhone זה.";
 "That file is not a valid property list." = "הקובץ אינו רשימת מאפיינים תקינה.";
 "That is not a valid RPPairing file." = "זה אינו קובץ RPPairing תקין.";
@@ -507,6 +524,7 @@
 "This pairing file has no valid device discovery identity. Pair this iPhone again in Device Setup." = "לקובץ הקישור אין זהות גילוי מכשיר תקינה. קשרו את ה-iPhone מחדש בהגדרת המכשיר.";
 "This report excludes coordinates, place names, search text, routes, pairing records, PINs and device identifiers. Upload occurs only when you tap Submit." = "הדוח אינו כולל קואורדינטות, שמות מקומות, טקסט חיפוש, מסלולים, רשומות שיוך, קודי PIN או מזהי מכשירים. העלאה מתבצעת רק בהקשה על שליחה.";
 "This route could not be saved. Check its name, points and speed." = "לא ניתן לשמור את המסלול. בדקו את השם, הנקודות והמהירות.";
+"This route has too many points. Use a shorter route." = "במסלול יותר מדי נקודות. השתמשו במסלול קצר יותר.";
 "This route needs at least two different points." = "מסלול זה דורש לפחות שתי נקודות שונות.";
 "Time" = "זמן";
 "Try Again" = "ניסיון נוסף";
@@ -523,8 +541,11 @@
 "Updates" = "עדכונים";
 "Updates & Feedback" = "עדכונים ומשוב";
 "Updates could not be checked. Try again when connected to the internet." = "לא ניתן לבדוק עדכונים. נסו שוב כאשר יש חיבור לאינטרנט.";
+"Use 2–12 waypoints for a road route, or turn off Follow roads." = "השתמשו ב-2–12 נקודות למסלול כבישים, או כבו מעקב אחר כבישים.";
+"Use Joystick options for direction buttons and speed." = "השתמשו באפשרויות הג׳ויסטיק לכפתורי כיוון ומהירות.";
 "Use Route" = "שימוש במסלול";
 "Use correction only if Apple Maps selections appear offset in mainland China. Automatic corrects map-sourced coordinates only when Apple identifies the country as mainland China. Unknown-country selections remain unchanged. Manually entered and imported coordinates are unchanged. Force also corrects manual and imported coordinates within that region." = "השתמשו בתיקון רק אם בחירות Apple Maps מוסתות בסין היבשתית. אוטומטי מתקן קואורדינטות מפה רק כש-Apple מזהה את המדינה כסין. מדינה לא ידועה, קלט ידני וייבוא נשארים ללא שינוי. כפייה מתקנת גם קלט ידני וייבוא באזור זה.";
+"Use last location" = "שימוש במיקום האחרון";
 "Use the code shown here when iOS asks for it." = "השתמשו בקוד שמופיע כאן כאשר iOS מבקש אותו.";
 "Use the direction buttons to move one step." = "השתמשו בלחצני הכיוון כדי להתקדם צעד אחד.";
 "Validating the record and its keys." = "מאמתים את הרשומה ואת המפתחות שלה.";
@@ -562,6 +583,7 @@
 "Wayfarer uses MIT-licensed code from Roam Control 0.9.0 and idevice. Copyright and license notices are included in the project and app resources." = "Wayfarer משתמש בקוד ברישיון MIT מתוך Roam Control 0.9.0 ו-idevice. הודעות זכויות יוצרים ורישיונות כלולות בפרויקט ובמשאבי האפליקציה.";
 "Wayfarer will need a new RPPairing file before it can connect again." = "Wayfarer יצטרך קובץ RPPairing חדש לפני שיוכל להתחבר שוב.";
 "Wayfarer will return automatically after the tunnel starts." = "Wayfarer יחזור אוטומטית לאחר הפעלת המנהרה.";
+"Waypoint %@" = "נקודת מסלול %@";
 "Welcome to Wayfarer" = "ברוכים הבאים ל-Wayfarer";
 "West" = "מערב";
 "What Is Shared" = "מה משותף";
@@ -571,6 +593,8 @@
 "Your real location is not available yet." = "המיקום האמיתי שלך עדיין אינו זמין.";
 "Your route library is full. Remove a saved route before adding another." = "ספריית המסלולים מלאה. הסירו מסלול שמור לפני הוספת מסלול חדש.";
 "You’re using the latest version." = "אתם משתמשים בגרסה העדכנית ביותר.";
+"Zoom in" = "הגדלה";
+"Zoom out" = "הקטנה";
 "iOS controls background execution. If movement stops, reopen Wayfarer to recover the session." = "iOS שולטת בפעילות ברקע. אם התנועה נעצרת, יש לפתוח מחדש את Wayfarer כדי לשחזר את ההפעלה.";
 "iOS could not keep pairing active in the background. Keep Wayfarer open and try again." = "iOS לא הצליח להמשיך את הקישור ברקע. השאירו את Wayfarer פתוח ונסו שוב.";
 "iOS could not prepare the location session. Close Wayfarer, reopen it, and try again." = "iOS לא הצליח להכין את ההפעלה. סגרו ופתחו מחדש את Wayfarer ונסו שוב.";

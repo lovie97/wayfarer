@@ -187,7 +187,9 @@ final class WalkingSimulationController {
     var activitySnapshot: RouteActivitySnapshot? {
         guard locksDestination, let destination else { return nil }
         let state: RouteActivitySnapshot.State = isReconnecting ? .reconnecting : phase == .arrived ? .arrived : phase == .paused ? .paused : .running
-        return RouteActivitySnapshot(mode: mode, destination: destination.name, state: state, remainingSeconds: remainingDuration)
+        return RouteActivitySnapshot(mode: mode, destination: destination.name, state: state,
+            remainingSeconds: remainingDuration + max(0, distanceTravelled - acceptedDistance) / max(speedMetresPerSecond, 0.1),
+            confirmedProgress: totalDistance > 0 ? acceptedDistance / totalDistance : 0)
     }
     func refreshActivity() { publishActivity(force: true) }
     private func publishActivity(force: Bool = false) {
@@ -206,7 +208,15 @@ final class JoystickController {
     private(set) var isStarting = false
     private(set) var coordinate: CLLocationCoordinate2D?
     private(set) var liveSpeed = 0.0
-    var maximumSpeed = 5.5
+    var mode: MovementMode = .walking {
+        didSet { requestedMaximumSpeed = min(mode.speedRange.upperBound, max(mode.speedRange.lowerBound, requestedMaximumSpeed)) }
+    }
+    private var requestedMaximumSpeed = 1.4
+    var maximumSpeed: Double {
+        get { requestedMaximumSpeed }
+        set { if newValue.isFinite { requestedMaximumSpeed = min(mode.speedRange.upperBound, max(mode.speedRange.lowerBound, newValue)) } }
+    }
+    private(set) var heading = 0.0
     var inputX = 0.0
     var inputY = 0.0
     @ObservationIgnored private var movementTask: Task<Void, Never>?
@@ -231,6 +241,12 @@ final class JoystickController {
         default: break
         }
     }
+#if DEBUG
+    func loadUITestJoystick(at target: LocationTarget) {
+        guard ProcessInfo.processInfo.arguments.contains("--ui-testing") else { return }
+        coordinate = target.coordinate; isPresented = true; isStarting = false
+    }
+#endif
     func close() { movementTask?.cancel(); movementTask = nil; isPresented = false; isStarting = false; inputX = 0; inputY = 0; liveSpeed = 0 }
     private func begin() {
         guard isStarting else { return }; isStarting = false
@@ -245,7 +261,8 @@ final class JoystickController {
                 let magnitude = min(1, hypot(self.inputX, self.inputY))
                 self.liveSpeed = magnitude < 0.05 ? 0 : self.maximumSpeed * magnitude * magnitude
                 guard self.liveSpeed > 0 else { continue }
-                let next = RouteCoordinate(coordinate).moved(metres: self.liveSpeed * elapsed, bearing: atan2(self.inputX, -self.inputY))
+                self.heading = atan2(self.inputX, -self.inputY)
+                let next = RouteCoordinate(coordinate).moved(metres: self.liveSpeed * elapsed, bearing: self.heading)
                 let target = LocationTarget(name: "Joystick Location", subtitle: "Manual movement", latitude: next.latitude, longitude: next.longitude, coordinateSource: self.coordinateSource, countryCode: self.countryCode)
                 guard model.deviceSession.updateLocation(target) == .updated else { self.close(); return }
                 self.coordinate = next.coordinate

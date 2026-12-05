@@ -1,23 +1,23 @@
 {
   "app": "Wayfarer",
-  "version": "0.1.2",
-  "build": 4,
-  "releaseTag": "v0.1.2-build4",
+  "version": "0.1.3",
+  "build": 5,
+  "releaseTag": "v0.1.3-build5",
   "prerelease": true,
   "runtimeRequirement": "iOS 27 or later",
-  "physicalDeviceValidation": "Build-4 simulator UI and isolated active-route fixture inspected. Physical installation, live speed changes, Dynamic Island display, pairing, location changes, restoration and renewal pending.",
+  "physicalDeviceValidation": "Build-4 walking start, expanded ETA and Stop & Restore were observed on iPhone. Build-5 installation, progress ring, VPN handoff, live speed, background/lock and reconnection acceptance pending.",
   "downloads": [
     {
-      "file": "Wayfarer-0.1.2-unsigned.ipa",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.2-build4/Wayfarer-0.1.2-unsigned.ipa",
-      "sha256": "eae0cef1623f73d912f524ed8258806052de2bd3e1bc4b2e0f186ee89ec52689",
-      "bytes": 3048774
+      "file": "Wayfarer-0.1.3-unsigned.ipa",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.3-build5/Wayfarer-0.1.3-unsigned.ipa",
+      "sha256": "66537bbf01d07acd3c69961d98268a376dda325ba48f8da39d574e7ae7c41c3c",
+      "bytes": 3099875
     },
     {
-      "file": "Wayfarer-install-kit-14.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.2-build4/Wayfarer-install-kit-14.zip",
-      "sha256": "ae276b5d7923f3a111fcaee6ec6e549e57b65f57e4572b6ba84ee9a804bd1def",
-      "bytes": 3038846
+      "file": "Wayfarer-install-kit-15.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.3-build5/Wayfarer-install-kit-15.zip",
+      "sha256": "be8f54f5a10745ddf87129a685a5cc0132a71494a9e84d7e10e81df56d220a3e",
+      "bytes": 3091181
     }
   ],
   "upstreamDownloads": [
@@ -38,7 +38,7 @@
       "route": "default-ashell-mini"
     }
   ],
-  "installationGuideRevision": 14,
+  "installationGuideRevision": 15,
   "recommendedSideStore": {
     "version": "0.7.0-alpha",
     "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
@@ -75,12 +75,14 @@
     "requiresWayfarerIdle": true,
     "failureBehavior": "A failed refresh can stop before VPN disconnection",
     "verifiedAgainstSideStoreCommit": "6032424a0e56c1c319762e786099bdd9186a238b",
-    "physicalDeviceValidation": "User supplied iPhone export; recipient import, daily enablement and execution pending",
+    "physicalDeviceValidation": "Recipient screenshot confirms noon trigger and configured actions imported, with automation initially turned off. Activation and scheduled refresh execution pending.",
     "asksForTimeDuringImport": false,
     "requiresAutomationReviewAndEnablement": true,
     "presetTimeOfDay": "12:00 PM",
     "intendedRecurrence": "Daily",
     "explicitRecurrenceSerialized": false,
-    "recurrenceValidation": "Daily repeat must be confirmed on import; no recurrence field is serialized"
+    "recurrenceValidation": "Daily repeat must be confirmed on import; no recurrence field is serialized",
+    "activationRequiredAfterImport": true,
+    "initialImportState": "User screenshot shows Automation is turned off. Open the blue arrow beside 12:00 PM, enable the schedule and confirm Daily."
   }
 }

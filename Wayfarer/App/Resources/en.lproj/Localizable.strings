@@ -7,12 +7,14 @@
 "A failed request retries on a later foreground activation. Success is remembered across app reset. Reinstalling can count again; a VPN may be counted in its exit country." = "A failed request retries on a later foreground activation. Success is remembered across app reset. Reinstalling can count again; a VPN may be counted in its exit country.";
 "A new version is available" = "A new version is available";
 "A real iPhone is required to start a location session." = "A real iPhone is required to start a location session.";
+"A road route is unavailable. Move a waypoint or turn off Follow roads." = "A road route is unavailable. Move a waypoint or turn off Follow roads.";
 "A support report is uploaded only after you review its exact contents and tap Submit. It has a separate support code and retention period shown before submission." = "A support report is uploaded only after you review its exact contents and tap Submit. It has a separate support code and retention period shown before submission.";
 "About" = "About";
 "About Wayfarer" = "About Wayfarer";
 "Accepted writes" = "Accepted writes";
 "Add at least two different route points." = "Add at least two different route points.";
 "Add to favourites" = "Add to favourites";
+"Add waypoint" = "Add waypoint";
 "After a confirmed clear, other apps may briefly show a cached position while iOS obtains a fresh real location." = "After a confirmed clear, other apps may briefly show a cached position while iOS obtains a fresh real location.";
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically.";
 "After pairing, return here to restore your real location or resume the session." = "After pairing, return here to restore your real location or resume the session.";
@@ -66,6 +68,7 @@
 "Collapse route details" = "Collapse route details";
 "Confirm Stop & Restore and keep Wayfarer open until the result is known. Other apps may need a fresh location sample to show the real position." = "Confirm Stop & Restore and keep Wayfarer open until the result is known. Other apps may need a fresh location sample to show the real position.";
 "Connect LocalDevVPN" = "Connect LocalDevVPN";
+"Connect VPN" = "Connect VPN";
 "Connect your physical iPhone to create the pairing, or import an existing file." = "Connect your physical iPhone to create the pairing, or import an existing file.";
 "Connected to this iPhone" = "Connected to this iPhone";
 "Connecting" = "Connecting";
@@ -111,7 +114,9 @@
 "Done" = "Done";
 "Drag for direction and speed; release to hold position. Movement points are not added to history." = "Drag for direction and speed; release to hold position. Movement points are not added to history.";
 "Drag to explore the map. Tap the location control to follow movement again; tap the compass to face north." = "Drag to explore the map. Tap the location control to follow movement again; tap the compass to face north.";
+"Draw" = "Draw";
 "Draw Route" = "Draw Route";
+"Draw one stroke. Continue near End; use Move map to reposition." = "Draw one stroke. Continue near End; use Move map to reposition.";
 "Draw points or freehand strokes when directions are unavailable. Undo removes the last addition. Import a continuous GPX track or route, or export a prepared route." = "Draw points or freehand strokes when directions are unavailable. Undo removes the last addition. Import a continuous GPX track or route, or export a prepared route.";
 "Draw with one finger. Move, zoom or rotate the map with two fingers." = "Draw with one finger. Move, zoom or rotate the map with two fingers.";
 "Drawing mode" = "Drawing mode";
@@ -157,9 +162,12 @@
 "Fixed Location" = "Fixed Location";
 "Fixed activity counts for onboarding, pairing and location sessions" = "Fixed activity counts for onboarding, pairing and location sessions";
 "Fixed failure stage and recovery categories" = "Fixed failure stage and recovery categories";
+"Follow roads" = "Follow roads";
 "Follow simulated location" = "Follow simulated location";
 "Follow the language of this iPhone" = "Follow the language of this iPhone";
+"Following" = "Following";
 "Force Correction" = "Force Correction";
+"Free map" = "Free map";
 "Freehand" = "Freehand";
 "GPX route" = "GPX route";
 "Get LocalDevVPN" = "Get LocalDevVPN";
@@ -183,10 +191,13 @@
 "Install LocalDevVPN" = "Install LocalDevVPN";
 "Install LocalDevVPN and switch it on." = "Install LocalDevVPN and switch it on.";
 "Install LocalDevVPN before starting a location session." = "Install LocalDevVPN before starting a location session.";
+"Install LocalDevVPN, then tap Connect VPN." = "Install LocalDevVPN, then tap Connect VPN.";
 "Interrupted Sessions" = "Interrupted Sessions";
 "Interrupted; restoration not confirmed" = "Interrupted; restoration not confirmed";
 "Joystick" = "Joystick";
 "Joystick Location" = "Joystick Location";
+"Joystick on left" = "Joystick on left";
+"Joystick options" = "Joystick options";
 "Keep Developer Mode enabled on the iPhone." = "Keep Developer Mode enabled on the iPhone.";
 "Keep this code for your support request." = "Keep this code for your support request.";
 "Kilometres" = "Kilometres";
@@ -231,6 +242,8 @@
 "Move North" = "Move North";
 "Move South" = "Move South";
 "Move West" = "Move West";
+"Move map" = "Move map";
+"Move one step" = "Move one step";
 "Movement" = "Movement";
 "Movement & Units" = "Movement & Units";
 "Movement joystick" = "Movement joystick";
@@ -266,6 +279,7 @@
 "Opening LocalDevVPN" = "Opening LocalDevVPN";
 "Opening LocalDevVPN…" = "Opening LocalDevVPN…";
 "Opening the secure location session." = "Opening the secure location session.";
+"Opens LocalDevVPN to connect, then returns to Wayfarer." = "Opens LocalDevVPN to connect, then returns to Wayfarer.";
 "Optional and off by default. Helps estimate activity from participating installations. Locations, searches and pairing data are never included." = "Optional and off by default. Helps estimate activity from participating installations. Locations, searches and pairing data are never included.";
 "Optional usage statistics are off by default." = "Optional usage statistics are off by default.";
 "Optional usage statistics start off and exclude locations, routes and pairing keys. Privacy Details explains install-country counts and support uploads." = "Optional usage statistics start off and exclude locations, routes and pairing keys. Privacy Details explains install-country counts and support uploads.";
@@ -294,6 +308,7 @@
 "Pairing took too long. Please try again." = "Pairing took too long. Please try again.";
 "Pairing verification took too long. Keep LocalDevVPN connected and try again." = "Pairing verification took too long. Keep LocalDevVPN connected and try again.";
 "Pairing was cancelled." = "Pairing was cancelled.";
+"Pan or zoom, then return to Draw." = "Pan or zoom, then return to Draw.";
 "Pause" = "Pause";
 "Paused" = "Paused";
 "Pick any place" = "Pick any place";
@@ -319,6 +334,7 @@
 "Ready in Settings" = "Ready in Settings";
 "Ready to connect" = "Ready to connect";
 "Reconnecting…" = "Reconnecting…";
+"Redo" = "Redo";
 "Relaxed" = "Relaxed";
 "Remove Pairing" = "Remove Pairing";
 "Remove from favourites" = "Remove from favourites";
@@ -438,6 +454,7 @@
 "Tap Pair with Wayfarer." = "Tap Pair with Wayfarer.";
 "Tap the heart on any selected place to save it." = "Tap the heart on any selected place to save it.";
 "Tap the map to add route points." = "Tap the map to add route points.";
+"Tap to add points. Select a pin, then hold and drag to edit." = "Tap to add points. Select a pin, then hold and drag to edit.";
 "Test this iPhone’s location and movement." = "Test this iPhone’s location and movement.";
 "That file is not a valid property list." = "That file is not a valid property list.";
 "That is not a valid RPPairing file." = "That is not a valid RPPairing file.";
@@ -507,6 +524,7 @@
 "This pairing file has no valid device discovery identity. Pair this iPhone again in Device Setup." = "This pairing file has no valid device discovery identity. Pair this iPhone again in Device Setup.";
 "This report excludes coordinates, place names, search text, routes, pairing records, PINs and device identifiers. Upload occurs only when you tap Submit." = "This report excludes coordinates, place names, search text, routes, pairing records, PINs and device identifiers. Upload occurs only when you tap Submit.";
 "This route could not be saved. Check its name, points and speed." = "This route could not be saved. Check its name, points and speed.";
+"This route has too many points. Use a shorter route." = "This route has too many points. Use a shorter route.";
 "This route needs at least two different points." = "This route needs at least two different points.";
 "Time" = "Time";
 "Try Again" = "Try Again";
@@ -523,8 +541,11 @@
 "Updates" = "Updates";
 "Updates & Feedback" = "Updates & Feedback";
 "Updates could not be checked. Try again when connected to the internet." = "Updates could not be checked. Try again when connected to the internet.";
+"Use 2–12 waypoints for a road route, or turn off Follow roads." = "Use 2–12 waypoints for a road route, or turn off Follow roads.";
+"Use Joystick options for direction buttons and speed." = "Use Joystick options for direction buttons and speed.";
 "Use Route" = "Use Route";
 "Use correction only if Apple Maps selections appear offset in mainland China. Automatic corrects map-sourced coordinates only when Apple identifies the country as mainland China. Unknown-country selections remain unchanged. Manually entered and imported coordinates are unchanged. Force also corrects manual and imported coordinates within that region." = "Use correction only if Apple Maps selections appear offset in mainland China. Automatic corrects map-sourced coordinates only when Apple identifies the country as mainland China. Unknown-country selections remain unchanged. Manually entered and imported coordinates are unchanged. Force also corrects manual and imported coordinates within that region.";
+"Use last location" = "Use last location";
 "Use the code shown here when iOS asks for it." = "Use the code shown here when iOS asks for it.";
 "Use the direction buttons to move one step." = "Use the direction buttons to move one step.";
 "Validating the record and its keys." = "Validating the record and its keys.";
@@ -562,6 +583,7 @@
 "Wayfarer uses MIT-licensed code from Roam Control 0.9.0 and idevice. Copyright and license notices are included in the project and app resources." = "Wayfarer uses MIT-licensed code from Roam Control 0.9.0 and idevice. Copyright and license notices are included in the project and app resources.";
 "Wayfarer will need a new RPPairing file before it can connect again." = "Wayfarer will need a new RPPairing file before it can connect again.";
 "Wayfarer will return automatically after the tunnel starts." = "Wayfarer will return automatically after the tunnel starts.";
+"Waypoint %@" = "Waypoint %@";
 "Welcome to Wayfarer" = "Welcome to Wayfarer";
 "West" = "West";
 "What Is Shared" = "What Is Shared";
@@ -571,6 +593,8 @@
 "Your real location is not available yet." = "Your real location is not available yet.";
 "Your route library is full. Remove a saved route before adding another." = "Your route library is full. Remove a saved route before adding another.";
 "You’re using the latest version." = "You’re using the latest version.";
+"Zoom in" = "Zoom in";
+"Zoom out" = "Zoom out";
 "iOS controls background execution. If movement stops, reopen Wayfarer to recover the session." = "iOS controls background execution. If movement stops, reopen Wayfarer to recover the session.";
 "iOS could not keep pairing active in the background. Keep Wayfarer open and try again." = "iOS could not keep pairing active in the background. Keep Wayfarer open and try again.";
 "iOS could not prepare the location session. Close Wayfarer, reopen it, and try again." = "iOS could not prepare the location session. Close Wayfarer, reopen it, and try again.";

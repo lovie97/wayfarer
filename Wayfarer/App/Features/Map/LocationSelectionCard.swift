@@ -207,7 +207,7 @@ struct LocationSelectionCard: View {
     @ViewBuilder
     private func resumeLastControls(_ lastLocation: LocationTarget) -> some View {
         let resumeButton = Button(action: onResumeLast) {
-            Label(String(format: L10n.t("Resume %@"), lastLocation.name), systemImage: "arrow.clockwise")
+            Label("Use last location", systemImage: "location")
                 .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
                 .frame(maxWidth: .infinity)
         }

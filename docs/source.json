@@ -4,7 +4,7 @@
   "identifier": "app.wayfarer.source",
   "sourceURL": "https://lovie97.github.io/wayfarer/source.json",
   "subtitle": "iPhone location simulation · development preview",
-  "description": "Official Wayfarer preview source. Requires a working, signed-in SideStore installation and iOS 27 or later. Build-1 installation is user-confirmed; build-4 update, on-device pairing, location changes and restoration still need physical validation.",
+  "description": "Official Wayfarer preview source. Requires a working, signed-in SideStore installation and iOS 27 or later. Build-4 walking start, expanded ETA and restoration were inspected on iPhone; build-5 device acceptance remains pending.",
   "website": "https://lovie97.github.io/wayfarer/",
   "iconURL": "https://lovie97.github.io/wayfarer/app-icon.png",
   "tintColor": "00847C",
@@ -14,10 +14,20 @@
       "bundleIdentifier": "app.wayfarer.location",
       "developerName": "lovie97",
       "subtitle": "Development preview · iOS 27+",
-      "localizedDescription": "Saved routes, live speed controls and ETA in the system activity. Auto, Light and Dark appearance with a distinct Wayfarer interface. Choose fixed locations, walking/driving/cycling routes, manual or freehand routes, GPX, and joystick movement. Includes favourites, history, backups, recovery and ten languages. Requires LocalDevVPN. Development preview: physical iOS 27 pairing, location changes, restoration, background behavior and signing renewal remain unverified. SideStore sign-in must already work; adding this source does not repair Apple authentication.",
+      "localizedDescription": "Full-screen waypoint/freehand editor, Undo/Redo, road following, free map gestures, compact joystick and Connect VPN handoff to LocalDevVPN. Saved routes, live mode-capped speed, trip progress and ETA. Auto, Light and Dark appearance, favourites, history, GPX, backups and ten languages. Development preview: new build-5 hardware behavior and signing renewal still need validation. SideStore sign-in must already work; adding this source does not repair Apple authentication.",
       "iconURL": "https://lovie97.github.io/wayfarer/app-icon.png",
       "tintColor": "00847C",
       "versions": [
+        {
+          "version": "0.1.3",
+          "buildVersion": "5",
+          "date": "2026-12-05T19:16:04Z",
+          "localizedDescription": "Full-screen route drawing with editable points, Undo/Redo, explicit Draw/Move map and road following. Pinch/zoom releases camera follow. Compact joystick, padded travel modes, confirmed-distance activity progress and Connect VPN handoff. 51 iOS tests plus a live MapKit road check passed. New hardware behavior needs device validation. Update over the existing app with the same SideStore account.",
+          "downloadURL": "https://github.com/lovie97/wayfarer/releases/download/v0.1.3-build5/Wayfarer-0.1.3-unsigned.ipa",
+          "size": 3099875,
+          "sha256": "66537bbf01d07acd3c69961d98268a376dda325ba48f8da39d574e7ae7c41c3c",
+          "minOSVersion": "27.0"
+        },
         {
           "version": "0.1.2",
           "buildVersion": "4",

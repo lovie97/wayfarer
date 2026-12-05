@@ -66,13 +66,28 @@ final class WayfarerUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Cycling"].exists)
         app.buttons["Cycling"].tap()
         XCTAssertTrue(app.buttons["Freehand"].waitForExistence(timeout: 5))
-        let map = app.maps.firstMatch
+        let roads = app.switches["Follow roads"]
+        XCTAssertTrue(roads.exists)
+        roads.tap()
+        XCTAssertEqual(roads.value as? String, "0")
+        let map = app.maps.allElementsBoundByIndex.last!
         XCTAssertTrue(map.exists)
         map.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.43)).tap()
+        XCTAssertTrue(app.staticTexts["1 point"].waitForExistence(timeout: 5))
         map.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.50)).tap()
         let use = app.buttons["Use Route"]
         expectation(for: NSPredicate(format: "enabled == true"), evaluatedWith: use)
         waitForExpectations(timeout: 5)
+        // Select the marker before holding its glyph to drag.
+        map.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.405)).tap()
+        map.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.405)).press(forDuration: 1, thenDragTo: map.coordinate(withNormalizedOffset: CGVector(dx: 0.42, dy: 0.56)))
+        app.buttons["Undo"].tap()
+        XCTAssertTrue(use.isEnabled, "Undoing a point edit must keep both waypoints")
+        capture("Route editor with waypoint history")
+        app.buttons["Undo"].tap()
+        XCTAssertFalse(use.isEnabled)
+        app.buttons["Redo"].tap()
+        XCTAssertTrue(use.isEnabled)
         use.tap()
         XCTAssertTrue(app.staticTexts["Route Preview"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Start Cycling"].exists)
@@ -126,6 +141,17 @@ final class WayfarerUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--skip-onboarding", "--preview-active-route"]
         app.launch()
+        let follow = app.buttons["map.follow"]
+        XCTAssertTrue(follow.waitForExistence(timeout: 15))
+        app.buttons["Collapse route details"].tap()
+        follow.tap()
+        XCTAssertEqual(follow.value as? String, "Following")
+        app.maps.firstMatch.pinch(withScale: 1.8, velocity: 1)
+        XCTAssertEqual(follow.value as? String, "Free map")
+        follow.tap()
+        app.buttons["Zoom out"].tap()
+        XCTAssertEqual(follow.value as? String, "Free map")
+        app.buttons["Expand route details"].tap()
         let speed = app.sliders["Route speed"]
         XCTAssertTrue(speed.waitForExistence(timeout: 15))
         XCTAssertTrue(speed.isEnabled)
@@ -140,6 +166,91 @@ final class WayfarerUITests: XCTestCase {
         XCTAssertTrue(speed.isEnabled)
         app.buttons["Resume"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Pause"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testFreehandCanUndoRedoAndMoveMap() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--skip-onboarding"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Movement"].waitForExistence(timeout: 15))
+        app.buttons["Movement"].tap(); app.buttons["Draw Route"].tap()
+        XCTAssertTrue(app.buttons["Freehand"].waitForExistence(timeout: 5))
+        app.buttons["Freehand"].tap()
+        app.switches["Follow roads"].tap()
+        let map = app.maps.allElementsBoundByIndex.last!
+        map.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.45)).press(forDuration: 0.1, thenDragTo: map.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.55)))
+        let use = app.buttons["Use Route"]
+        expectation(for: NSPredicate(format: "enabled == true"), evaluatedWith: use)
+        waitForExpectations(timeout: 5)
+        app.buttons["Undo"].tap(); XCTAssertFalse(use.isEnabled)
+        app.buttons["Redo"].tap(); XCTAssertTrue(use.isEnabled)
+        app.buttons["Move map"].tap()
+        XCTAssertTrue(app.buttons["Draw"].waitForExistence(timeout: 5))
+        let zoom = app.buttons.matching(identifier: "Zoom out")
+        zoom.element(boundBy: zoom.count - 1).tap()
+        app.buttons["Draw"].tap()
+        XCTAssertTrue(use.isEnabled)
+    }
+
+    @MainActor
+    func testJoystickLeavesMapVisibleAndHasSideAndSpeedOptions() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--skip-onboarding", "--preview-joystick"]
+        app.launch()
+        let pad = app.otherElements["Movement joystick"]
+        XCTAssertTrue(app.buttons["Joystick options"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["Stop & Restore"].firstMatch.isHittable)
+        XCTAssertFalse(app.textFields["Search places or coordinates"].exists)
+        XCTAssertTrue(app.maps.firstMatch.exists)
+        capture("Compact joystick over the map")
+        app.buttons["Joystick options"].tap()
+        XCTAssertTrue(app.switches["Joystick on left"].waitForExistence(timeout: 5))
+        app.switches["Joystick on left"].tap()
+        XCTAssertTrue(app.sliders["Maximum speed"].exists)
+        app.buttons["Done"].tap()
+        XCTAssertTrue(app.buttons["Hold position and close joystick"].isHittable)
+    }
+
+    @MainActor
+    func testVPNConnectActionExplainsMissingCompanionInSimulator() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--skip-onboarding"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Connect VPN"].waitForExistence(timeout: 15))
+        app.buttons["Connect VPN"].tap()
+        XCTAssertTrue(app.staticTexts["Install LocalDevVPN, then tap Connect VPN."].waitForExistence(timeout: 5))
+    }
+
+#if ROAD_SMOKE
+    @MainActor
+    func testLiveRoadPlanningSmoke() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--skip-onboarding"]
+        app.launch()
+        let search = app.textFields["Search places or coordinates"]
+        XCTAssertTrue(search.waitForExistence(timeout: 15))
+        search.tap(); search.typeText("51.5074, -0.1278\n")
+        XCTAssertTrue(app.buttons["Set Location"].waitForExistence(timeout: 20))
+        app.buttons["Movement"].tap(); app.buttons["Draw Route"].tap()
+        XCTAssertTrue(app.switches["Follow roads"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.switches["Follow roads"].value as? String, "1")
+        let map = app.maps.allElementsBoundByIndex.last!
+        map.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.53)).tap()
+        let use = app.buttons["Use Route"]
+        expectation(for: NSPredicate(format: "enabled == true"), evaluatedWith: use)
+        waitForExpectations(timeout: 5)
+        use.tap()
+        XCTAssertTrue(app.staticTexts["Route Preview"].waitForExistence(timeout: 45))
+        XCTAssertTrue(app.buttons["Start Walking"].exists)
+        capture("Live road route preview")
+    }
+#endif
+
+    @MainActor
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIApplication().screenshot())
+        attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
     }
 
     @MainActor

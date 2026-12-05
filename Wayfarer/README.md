@@ -6,7 +6,7 @@ This is a development build. The simulator build and automated checks validate a
 
 ## Features
 
-Build 4 separates Set Location and Plan Route, adds saved routes (including backups), collapsible panels, session status/restore controls, live route-speed adjustment with travel-mode caps, subtle haptics and ETA/status text in the system activity. Choose **Settings → Appearance → Theme → Auto, Light or Dark** with the sliders button. Saved Routes is under the top bookmark. Expand route details to change speed while moving or paused.
+Build 5 adds a full-screen waypoint/freehand editor, Undo/Redo, explicit Draw/Move map tools and optional road/path following. Map touches release follow; zoom buttons and the follow arrow keep camera control explicit. A compact joystick offers left/right placement, speed and direction options. Confirmed trip distance drives the system activity ring, and app-owned session controllers receive background updates independently of SwiftUI. Connect VPN opens LocalDevVPN and returns through its callback; it does not claim a verified connection. Auto/Light/Dark appearance and saved routes remain available.
 
 - On-device PIN pairing, device-only Keychain storage, import/replace/remove pairing, expiry guidance and local connection checks.
 - Place and coordinate search, map selection, map styles, favourites, recent places and last-location suggestions.
@@ -23,7 +23,7 @@ See [IMPLEMENTATION.md](IMPLEMENTATION.md) for the implementation ledger and unv
 
 Read the [complete SideStore installation guide](SIDESTORE.md). It covers a fresh SideStore setup, installing the supplied IPA from Files, on-device pairing, everyday use, seven-day refreshes and troubleshooting.
 
-If SideStore already works, join Wi-Fi, connect LocalDevVPN, then choose **SideStore → My Apps → +** and select `Wayfarer-0.1.2-unsigned.ipa`. SideStore signs and installs it. Complete Wayfarer's introduction and **Pair This iPhone** flow. No Xcode build or Wayfarer server is required.
+If SideStore already works, join Wi-Fi, connect LocalDevVPN, then choose **SideStore → My Apps → +** and select `Wayfarer-0.1.3-unsigned.ipa`. SideStore signs and installs it. Complete Wayfarer's introduction and **Pair This iPhone** flow. No Xcode build or Wayfarer server is required.
 
 The installation kit bundles the IPA, the shared refresh shortcut and an offline guide. The [public install page](https://lovie97.github.io/wayfarer/) uses a-Shell mini → siboot → SideStore 0.7.0-alpha, plus a shortcut for an existing SideStore installation. Fresh phones without Developer Mode remain unverified. SideStore’s official computer-assisted installation and pairing-file repair remain available as fallbacks.
 
@@ -36,7 +36,7 @@ Requires a Mac with Xcode and XcodeGen. The checked-in native XCFramework was re
 ./scripts/build.sh device
 ```
 
-The device command creates `build/Wayfarer.xcarchive`, `build/Wayfarer-0.1.2-unsigned.ipa` and its SHA-256 checksum. Run `python3 scripts/package-source.py` to create a source archive excluding private configuration and build intermediates. Run `python3 scripts/package-install-kit.py --ipa build/Wayfarer-0.1.2-unsigned.ipa` to bundle the IPA, shared refresh shortcut and offline SideStore installation guide. Each build regenerates translations and records a UTC build timestamp. Open `Wayfarer.xcodeproj` in Xcode to select a development team and sign, or sign the IPA using your usual sideloading workflow. Keep the bundle identifier `app.wayfarer.location` stable across updates to preserve app data.
+The device command creates `build/Wayfarer.xcarchive`, `build/Wayfarer-0.1.3-unsigned.ipa` and its SHA-256 checksum. Run `python3 scripts/package-source.py` to create a source archive excluding private configuration and build intermediates. Run `python3 scripts/package-install-kit.py --ipa build/Wayfarer-0.1.3-unsigned.ipa` to bundle the IPA, shared refresh shortcut and offline SideStore installation guide. Each build regenerates translations and records a UTC build timestamp. Open `Wayfarer.xcodeproj` in Xcode to select a development team and sign, or sign the IPA using your usual sideloading workflow. Keep the bundle identifier `app.wayfarer.location` stable across updates to preserve app data.
 
 For local configuration, copy `Configuration/Local.private.xcconfig.example` to `Configuration/Local.private.xcconfig`. This ignored file can set your signing team and optional first-party URLs. The simulator-only entitlements provide an isolated Keychain group for ad-hoc signed tests; do not copy them into a device signing profile.
 
@@ -53,6 +53,8 @@ python3 scripts/build-license-notices.py
 
 ```sh
 ./scripts/test.sh
+# Optional live Apple Maps road-planning check (requires network):
+xcodebuild -project Wayfarer.xcodeproj -scheme Wayfarer -destination 'platform=iOS Simulator,name=Wayfarer QA' -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- SWIFT_ACTIVE_COMPILATION_CONDITIONS='DEBUG ROAD_SMOKE' -only-testing:WayfarerUITests/WayfarerUITests/testLiveRoadPlanningSmoke test
 cargo test --locked --manifest-path Native/RoamPairingFFI/Cargo.toml
 (cd Backend && python3 -m unittest -v test_server.py)
 ```

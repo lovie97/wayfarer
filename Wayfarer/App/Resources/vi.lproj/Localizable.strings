@@ -7,12 +7,14 @@
 "A failed request retries on a later foreground activation. Success is remembered across app reset. Reinstalling can count again; a VPN may be counted in its exit country." = "Yêu cầu thất bại được thử lại khi ứng dụng trở lại phía trước. Trạng thái thành công vẫn giữ sau đặt lại. Cài lại có thể được đếm lần nữa; VPN có thể được tính theo quốc gia đầu ra.";
 "A new version is available" = "Đã có phiên bản mới";
 "A real iPhone is required to start a location session." = "Cần iPhone thật để bắt đầu phiên vị trí.";
+"A road route is unavailable. Move a waypoint or turn off Follow roads." = "Không có lộ trình đường bộ. Di chuyển một điểm hoặc tắt Theo đường.";
 "A support report is uploaded only after you review its exact contents and tap Submit. It has a separate support code and retention period shown before submission." = "Báo cáo hỗ trợ chỉ được tải lên sau khi bạn xem chính xác nội dung và nhấn Gửi. Báo cáo có mã hỗ trợ và thời hạn lưu riêng, hiển thị trước khi gửi.";
 "About" = "Giới thiệu";
 "About Wayfarer" = "Giới thiệu Wayfarer";
 "Accepted writes" = "Lần ghi được chấp nhận";
 "Add at least two different route points." = "Thêm ít nhất hai điểm tuyến khác nhau.";
 "Add to favourites" = "Thêm vào yêu thích";
+"Add waypoint" = "Thêm điểm lộ trình";
 "After a confirmed clear, other apps may briefly show a cached position while iOS obtains a fresh real location." = "Sau khi xác nhận xóa mô phỏng, ứng dụng khác có thể tạm hiển thị vị trí lưu đệm trong khi iOS lấy vị trí thật mới.";
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "Sau khi bị gián đoạn, hãy tiếp tục, khôi phục vị trí thật hoặc xác nhận vị trí thật đã trở lại. Mở Wayfarer không bao giờ tự động tiếp tục phiên.";
 "After pairing, return here to restore your real location or resume the session." = "Sau khi ghép đôi, quay lại đây để khôi phục vị trí thực của bạn hoặc tiếp tục phiên.";
@@ -66,6 +68,7 @@
 "Collapse route details" = "Thu gọn chi tiết tuyến";
 "Confirm Stop & Restore and keep Wayfarer open until the result is known. Other apps may need a fresh location sample to show the real position." = "Xác nhận Dừng và khôi phục, rồi giữ Wayfarer mở cho đến khi có kết quả. Ứng dụng khác có thể cần lấy vị trí mới để hiển thị vị trí thật.";
 "Connect LocalDevVPN" = "Kết nối LocalDevVPN";
+"Connect VPN" = "Kết nối VPN";
 "Connect your physical iPhone to create the pairing, or import an existing file." = "Dùng iPhone thật để tạo ghép đôi hoặc nhập tệp hiện có.";
 "Connected to this iPhone" = "Đã kết nối với iPhone này";
 "Connecting" = "Đang kết nối";
@@ -111,7 +114,9 @@
 "Done" = "Xong";
 "Drag for direction and speed; release to hold position. Movement points are not added to history." = "Kéo để chọn hướng và tốc độ; thả để giữ vị trí. Các điểm trong quá trình di chuyển không được thêm vào lịch sử.";
 "Drag to explore the map. Tap the location control to follow movement again; tap the compass to face north." = "Kéo để khám phá bản đồ. Chạm nút vị trí để theo dõi chuyển động trở lại; chạm la bàn để hướng bản đồ về phía bắc.";
+"Draw" = "Vẽ";
 "Draw Route" = "Vẽ tuyến";
+"Draw one stroke. Continue near End; use Move map to reposition." = "Vẽ một nét. Tiếp tục gần điểm cuối; dùng Di chuyển bản đồ để đổi vị trí.";
 "Draw points or freehand strokes when directions are unavailable. Undo removes the last addition. Import a continuous GPX track or route, or export a prepared route." = "Vẽ điểm hoặc nét tự do khi không có chỉ đường. Hoàn tác xóa phần vừa thêm. Nhập đường đi hoặc tuyến GPX liên tục, hoặc xuất tuyến đã chuẩn bị.";
 "Draw with one finger. Move, zoom or rotate the map with two fingers." = "Vẽ bằng một ngón tay. Di chuyển, thu phóng hoặc xoay bản đồ bằng hai ngón tay.";
 "Drawing mode" = "Chế độ vẽ";
@@ -157,9 +162,12 @@
 "Fixed Location" = "Vị trí cố định";
 "Fixed activity counts for onboarding, pairing and location sessions" = "Số đếm hoạt động cố định cho giới thiệu, ghép đôi và phiên vị trí";
 "Fixed failure stage and recovery categories" = "Giai đoạn lỗi và nhóm khôi phục cố định";
+"Follow roads" = "Theo đường";
 "Follow simulated location" = "Theo dõi vị trí mô phỏng";
 "Follow the language of this iPhone" = "Theo ngôn ngữ của iPhone này";
+"Following" = "Đang theo dõi";
 "Force Correction" = "Buộc hiệu chỉnh";
+"Free map" = "Bản đồ tự do";
 "Freehand" = "Vẽ tự do";
 "GPX route" = "Tuyến GPX";
 "Get LocalDevVPN" = "Tải LocalDevVPN";
@@ -183,10 +191,13 @@
 "Install LocalDevVPN" = "Cài đặt LocalDevVPN";
 "Install LocalDevVPN and switch it on." = "Cài đặt và bật LocalDevVPN.";
 "Install LocalDevVPN before starting a location session." = "Cài LocalDevVPN trước khi bắt đầu phiên vị trí.";
+"Install LocalDevVPN, then tap Connect VPN." = "Cài LocalDevVPN rồi chạm Kết nối VPN.";
 "Interrupted Sessions" = "Phiên bị gián đoạn";
 "Interrupted; restoration not confirmed" = "Đã gián đoạn; chưa xác nhận khôi phục";
 "Joystick" = "Cần điều khiển";
 "Joystick Location" = "Vị trí cần điều khiển";
+"Joystick on left" = "Cần điều khiển bên trái";
+"Joystick options" = "Tùy chọn cần điều khiển";
 "Keep Developer Mode enabled on the iPhone." = "Luôn bật Chế độ nhà phát triển trên iPhone.";
 "Keep this code for your support request." = "Giữ mã này để yêu cầu hỗ trợ.";
 "Kilometres" = "Kilômét";
@@ -231,6 +242,8 @@
 "Move North" = "Di chuyển về bắc";
 "Move South" = "Di chuyển về nam";
 "Move West" = "Di chuyển về tây";
+"Move map" = "Di chuyển bản đồ";
+"Move one step" = "Di chuyển một bước";
 "Movement" = "Di chuyển";
 "Movement & Units" = "Di chuyển và đơn vị";
 "Movement joystick" = "Cần điều khiển di chuyển";
@@ -266,6 +279,7 @@
 "Opening LocalDevVPN" = "Đang mở LocalDevVPN";
 "Opening LocalDevVPN…" = "Đang mở LocalDevVPN…";
 "Opening the secure location session." = "Đang mở phiên vị trí bảo mật.";
+"Opens LocalDevVPN to connect, then returns to Wayfarer." = "Mở LocalDevVPN để kết nối rồi trở lại Wayfarer.";
 "Optional and off by default. Helps estimate activity from participating installations. Locations, searches and pairing data are never included." = "Tùy chọn và mặc định tắt. Giúp ước tính hoạt động của lượt cài tham gia. Không bao giờ gồm vị trí, tìm kiếm hay dữ liệu ghép đôi.";
 "Optional usage statistics are off by default." = "Thống kê sử dụng tùy chọn mặc định tắt.";
 "Optional usage statistics start off and exclude locations, routes and pairing keys. Privacy Details explains install-country counts and support uploads." = "Thống kê sử dụng là tùy chọn, mặc định tắt và không gồm vị trí, tuyến hay khóa ghép đôi. Chi tiết quyền riêng tư giải thích số lượt cài đặt theo quốc gia và dữ liệu tải lên hỗ trợ.";
@@ -294,6 +308,7 @@
 "Pairing took too long. Please try again." = "Ghép đôi mất quá nhiều thời gian. Hãy thử lại.";
 "Pairing verification took too long. Keep LocalDevVPN connected and try again." = "Xác minh ghép đôi mất quá nhiều thời gian. Giữ LocalDevVPN kết nối và thử lại.";
 "Pairing was cancelled." = "Đã hủy ghép đôi.";
+"Pan or zoom, then return to Draw." = "Di chuyển hoặc thu phóng, rồi quay lại Vẽ.";
 "Pause" = "Tạm dừng";
 "Paused" = "Đã tạm dừng";
 "Pick any place" = "Chọn địa điểm";
@@ -319,6 +334,7 @@
 "Ready in Settings" = "Đã sẵn sàng trong Cài đặt";
 "Ready to connect" = "Sẵn sàng kết nối";
 "Reconnecting…" = "Đang kết nối lại…";
+"Redo" = "Làm lại";
 "Relaxed" = "Thong thả";
 "Remove Pairing" = "Xóa ghép đôi";
 "Remove from favourites" = "Xóa khỏi yêu thích";
@@ -438,6 +454,7 @@
 "Tap Pair with Wayfarer." = "Chạm Ghép đôi với Wayfarer.";
 "Tap the heart on any selected place to save it." = "Nhấn trái tim trên địa điểm đã chọn để lưu.";
 "Tap the map to add route points." = "Chạm vào bản đồ để thêm điểm tuyến.";
+"Tap to add points. Select a pin, then hold and drag to edit." = "Chạm để thêm điểm. Chọn ghim, rồi nhấn giữ và kéo để sửa.";
 "Test this iPhone’s location and movement." = "Kiểm thử vị trí và chuyển động của iPhone này.";
 "That file is not a valid property list." = "Tệp này không phải danh sách thuộc tính hợp lệ.";
 "That is not a valid RPPairing file." = "Đây không phải tệp RPPairing hợp lệ.";
@@ -507,6 +524,7 @@
 "This pairing file has no valid device discovery identity. Pair this iPhone again in Device Setup." = "Tệp ghép đôi không có danh tính khám phá thiết bị hợp lệ. Hãy ghép đôi lại iPhone trong Thiết lập thiết bị.";
 "This report excludes coordinates, place names, search text, routes, pairing records, PINs and device identifiers. Upload occurs only when you tap Submit." = "Báo cáo không chứa tọa độ, tên địa điểm, nội dung tìm kiếm, tuyến, bản ghi ghép đôi, PIN hoặc mã thiết bị. Chỉ tải lên khi nhấn Gửi.";
 "This route could not be saved. Check its name, points and speed." = "Không thể lưu lộ trình. Hãy kiểm tra tên, các điểm và tốc độ.";
+"This route has too many points. Use a shorter route." = "Lộ trình có quá nhiều điểm. Hãy dùng lộ trình ngắn hơn.";
 "This route needs at least two different points." = "Tuyến này cần ít nhất hai điểm khác nhau.";
 "Time" = "Thời gian";
 "Try Again" = "Thử lại";
@@ -523,8 +541,11 @@
 "Updates" = "Cập nhật";
 "Updates & Feedback" = "Cập nhật và phản hồi";
 "Updates could not be checked. Try again when connected to the internet." = "Không thể kiểm tra cập nhật. Hãy thử lại khi có kết nối internet.";
+"Use 2–12 waypoints for a road route, or turn off Follow roads." = "Dùng 2–12 điểm cho lộ trình theo đường hoặc tắt Theo đường.";
+"Use Joystick options for direction buttons and speed." = "Dùng tùy chọn cần điều khiển để chọn hướng và tốc độ.";
 "Use Route" = "Dùng tuyến";
 "Use correction only if Apple Maps selections appear offset in mainland China. Automatic corrects map-sourced coordinates only when Apple identifies the country as mainland China. Unknown-country selections remain unchanged. Manually entered and imported coordinates are unchanged. Force also corrects manual and imported coordinates within that region." = "Chỉ hiệu chỉnh khi vị trí Apple Maps bị lệch ở Trung Quốc đại lục. Tự động chỉ sửa tọa độ bản đồ khi Apple xác định quốc gia là Trung Quốc. Quốc gia chưa rõ, tọa độ nhập tay và nhập tệp không đổi. Buộc cũng sửa tọa độ nhập tay và nhập tệp trong vùng đó.";
+"Use last location" = "Dùng vị trí trước";
 "Use the code shown here when iOS asks for it." = "Dùng mã hiển thị ở đây khi iOS yêu cầu.";
 "Use the direction buttons to move one step." = "Dùng các nút hướng để di chuyển một bước.";
 "Validating the record and its keys." = "Đang xác thực bản ghi và các khóa.";
@@ -562,6 +583,7 @@
 "Wayfarer uses MIT-licensed code from Roam Control 0.9.0 and idevice. Copyright and license notices are included in the project and app resources." = "Wayfarer sử dụng mã được cấp phép MIT từ Roam Control 0.9.0 và idevice. Thông báo bản quyền và giấy phép có trong dự án và tài nguyên ứng dụng.";
 "Wayfarer will need a new RPPairing file before it can connect again." = "Wayfarer cần tệp RPPairing mới trước khi kết nối lại.";
 "Wayfarer will return automatically after the tunnel starts." = "Wayfarer sẽ tự động quay lại sau khi đường hầm bắt đầu.";
+"Waypoint %@" = "Điểm lộ trình %@";
 "Welcome to Wayfarer" = "Chào mừng đến với Wayfarer";
 "West" = "Tây";
 "What Is Shared" = "Nội dung được chia sẻ";
@@ -571,6 +593,8 @@
 "Your real location is not available yet." = "Vị trí thực chưa khả dụng.";
 "Your route library is full. Remove a saved route before adding another." = "Thư viện lộ trình đã đầy. Xóa một lộ trình trước khi thêm mới.";
 "You’re using the latest version." = "Bạn đang dùng phiên bản mới nhất.";
+"Zoom in" = "Phóng to";
+"Zoom out" = "Thu nhỏ";
 "iOS controls background execution. If movement stops, reopen Wayfarer to recover the session." = "iOS kiểm soát hoạt động nền. Nếu chuyển động dừng lại, hãy mở lại Wayfarer để khôi phục phiên.";
 "iOS could not keep pairing active in the background. Keep Wayfarer open and try again." = "iOS không thể duy trì ghép đôi trong nền. Giữ Wayfarer mở rồi thử lại.";
 "iOS could not prepare the location session. Close Wayfarer, reopen it, and try again." = "iOS không thể chuẩn bị phiên vị trí. Đóng rồi mở lại Wayfarer và thử lại.";

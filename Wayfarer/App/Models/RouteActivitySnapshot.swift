@@ -6,6 +6,11 @@ struct RouteActivitySnapshot {
     let destination: String
     let state: State
     let remainingSeconds: Double
+    var confirmedProgress: Double = 0
+    var completedUnits: Int64 {
+        guard confirmedProgress.isFinite else { return 0 }
+        return Int64((min(1, max(0, confirmedProgress)) * 10_000).rounded(.down))
+    }
 
     var stateKey: String { "\(mode.rawValue):\(state.rawValue):\(destination)" }
     var stateTitle: String {

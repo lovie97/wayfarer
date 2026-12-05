@@ -35,7 +35,7 @@ Continue once SideStore refreshes successfully. If Developer Mode is missing or 
 
 Open the [installation page](https://lovie97.github.io/wayfarer/#install), tap **Install with SideStore**, confirm in SideStore, then open Wayfarer.
 
-If using this offline kit, extract the ZIP in Files. Open **SideStore → My Apps → +** and select `Wayfarer-0.1.2-unsigned.ipa`. SideStore signs and installs it. This is version 0.1.2, build 4. To update, use the same SideStore account and install over the existing Wayfarer app.
+If using this offline kit, extract the ZIP in Files. Open **SideStore → My Apps → +** and select `Wayfarer-0.1.3-unsigned.ipa`. SideStore signs and installs it. This is version 0.1.3, build 5. To update, use the same SideStore account and install over the existing Wayfarer app.
 
 ## 5. Pair Wayfarer with your iPhone
 
@@ -48,19 +48,27 @@ Wayfarer needs its own one-time pairing, separate from SideStore. Keep LocalDevV
 
 To stay at a place, choose it and tap **Set Location**. To move along a route, tap **Plan Route**, choose **Walking, Driving or Cycling**, preview the route and start it. Keep LocalDevVPN connected. When finished, tap **Stop & Restore** and wait for confirmation.
 
-**Build 4 controls:** tap the **Wayfarer connection status at the top left** for Device Setup. The **top bookmark** opens favourites, history and **Saved Routes**. **Movement** opens Draw Route, Import GPX and Joystick. The **map button** beside the location arrow switches map styles. Use the location or route chevron to give the map more space. Route details collapse automatically when movement starts; session status and Stop & Restore stay available.
+**Build 5 route editor:** open **Movement → Draw Route** for a full-screen map. Choose Walking, Driving or Cycling. Points mode adds numbered pins; tap a pin to select it, then hold and drag it to edit. Undo/Redo revise whole strokes or edits; Clear can be undone. **Move map** enables panning and zooming, then **Draw** returns to editing. Freehand strokes continue near End. The +/− buttons work in either mode.
 
-**Live speed and ETA:** expand route details and adjust the Speed slider while moving or paused. The selected travel mode limits the slider and displays its maximum. Speed changes recalculate ETA; actual movement can slow at bends and arrival. Expand the Dynamic Island activity to read estimated arrival and time remaining. Paused/reconnecting states withhold ETA. iOS controls the activity layout.
+**Follow roads** is on by default. Use Route calculates roads/paths between 2–12 waypoints, including a selected destination. Freehand road matching samples up to 12 anchors. Preview the result before starting. If a road route is unavailable, adjust a point or turn Follow roads off for a direct line. Your draft is kept.
 
-**Saved routes:** tap the small bookmark beside Start in a route preview and enter a name. Load it from **top bookmark → Saved Routes**; the travel mode and speed are restored, and movement starts only when you tap Start. Swipe for Rename or Delete. Backups include routes and supported settings. Older backups can still be restored, replacing the route library with an empty one.
+**Map during movement:** pinch, pan, rotation or any map touch releases camera following. Your zoom stays under your control. The location arrow follows again. Location and route chevrons give the map more space; travel modes are inset and appear only during planning.
 
-For dark mode, open the **sliders button (Settings) → Appearance → Theme → Dark**. Choose **Light** or **Auto** to follow your iPhone’s appearance. Action haptics are suppressed with Reduce Motion. Tap a selected place’s name or copy icon to copy it.
+**Joystick:** the compact corner pad leaves the map ahead visible. Joystick options above it include left/right placement, travel mode, maximum speed and direction-step buttons. Release the pad to stop steering; Stop & Restore stays in the session bar.
+
+**Trip progress:** the system activity ring follows distance confirmed by the iPhone. It freezes without accepted movement while paused or reconnecting. Arrival fills the ring while location remains held until you stop. Expand the Dynamic Island activity for ETA/time remaining. iOS controls this activity layout.
+
+**Connect VPN:** tap the shield at the top before starting. LocalDevVPN opens, requests connection and returns to Wayfarer. Complete any required setup there. The callback alone does not confirm a VPN/device connection; Wayfarer verifies the device handshake when a session starts. The shortcut is disabled during active/pending sessions. Missing LocalDevVPN shows an install link.
+
+**Live speed and saved routes:** expand route details to change speed while moving or paused, within the selected travel mode limits. Save with the small bookmark beside Start, then load/rename/delete under **top bookmark → Saved Routes**. Loading previews a journey without starting it. **Use last location** sets a fixed place rather than resuming a route. Backups include saved routes; restoring an older backup replaces the route library with an empty one.
+
+For appearance, open the **sliders button (Settings) → Appearance → Theme** and choose **Auto, Light or Dark**. The map button changes map style. Haptics respect Reduce Motion. The Wayfarer status header opens Device Setup.
 
 ## 6. Set up automatic refresh
 
 Free Apple Accounts need a refresh before seven days. Keep SideStore’s expiry alerts enabled.
 
-[Add Refresh Shortcut](https://lovie97.github.io/wayfarer/shortcuts/Refresh%20Apps%20with%20VPN.shortcut). The offline kit also includes `Refresh Apps with VPN.shortcut`. **12:00 PM (noon) is already included.** Confirm Daily and enable it once after adding.
+[Add Refresh Shortcut](https://lovie97.github.io/wayfarer/shortcuts/Refresh%20Apps%20with%20VPN.shortcut). The offline kit also includes `Refresh Apps with VPN.shortcut`. **12:00 PM (noon) is already included.** It can initially say **Automation is turned off**. Confirm Daily and enable it once after adding.
 
 The shortcut connects LocalDevVPN, waits 5 seconds, runs SideStore’s **Refresh All Apps**, disconnects the VPN, then shows a success notification.
 
@@ -68,7 +76,7 @@ The shortcut connects LocalDevVPN, waits 5 seconds, runs SideStore’s **Refresh
 
 1. **Add it and select the VPN.** Open the shortcut file, choose **LocalDevVPN for both setup questions**, then confirm **Add Shortcut**. If no questions appear, edit the shortcut and select LocalDevVPN in both **Set VPN** actions.
 2. **Check SideStore.** If the third action is missing or does not find your app, replace it with your installed **SideStore → Refresh All Apps** action. Keep it between **Wait** and **Disconnect VPN**.
-3. **Enable daily refresh.** Return to Shortcuts’ main screen and open **Automation → Refresh Apps with VPN**. Check **12:00 PM** and **Daily**, choose **Run Immediately** if shown, and enable it. If the automation is missing, see Help below.
+3. **Enable daily refresh.** Return to Shortcuts’ main screen and open **Automation → Refresh Apps with VPN**. If the editor says **Automation is turned off**, tap the **blue arrow beside 12:00 PM**, turn the schedule on and confirm **Daily**. Choose **Run Immediately** if offered. Return to the editor and confirm the turned-off banner is gone. If the automation is missing, see Help below.
 
 Finish any active location session, then run the shortcut once with your phone unlocked. Open SideStore if asked. A successful free-account refresh normally returns the expiry counters to about **7 days**.
 
@@ -94,6 +102,8 @@ This refreshes SideStore and all its active apps. Automatic renewal can still ne
 
 **Refresh fails:** the VPN may stay connected; disconnect it manually when finished. Unlock the phone, check Wi-Fi and SideStore sign-in, then retry while Wayfarer is idle.
 
+**Automation is turned off:** the time imported, but the schedule still needs one-time activation. Tap the **blue arrow beside 12:00 PM**, turn it on, confirm **Daily** and choose **Run Immediately** if offered. Return and check the turned-off banner is gone. The download does not enable the schedule for you.
+
 **It did not ask for a time:** noon is already in the file. Check the imported automation is set to **Daily** and enabled. You can change the time if Wayfarer is usually active at noon.
 
 **No automation appeared:** leave the action editor using the back arrow. From Shortcuts’ main screen, open **Automation → +** (or **New Automation**) → **Time of Day**. Set **12:00 PM → Daily → Run Immediately → Next**, then select **Refresh Apps with VPN**. If your version places automation settings inside the shortcut, use **Edit → Automation**.
@@ -108,6 +118,6 @@ This refreshes SideStore and all its active apps. Automatic renewal can still ne
 
 ## Downloads and source
 
-[Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.2-build4/Wayfarer-0.1.2-unsigned.ipa) · [Offline kit, guide 14](https://github.com/lovie97/wayfarer/releases/download/v0.1.2-build4/Wayfarer-install-kit-14.zip) · [Versions and checksums](https://lovie97.github.io/wayfarer/versions.json) · [Validation record](https://github.com/lovie97/wayfarer/blob/main/Wayfarer/VALIDATION.md).
+[Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.3-build5/Wayfarer-0.1.3-unsigned.ipa) · [Offline kit, guide 15](https://github.com/lovie97/wayfarer/releases/download/v0.1.3-build5/Wayfarer-install-kit-15.zip) · [Versions and checksums](https://lovie97.github.io/wayfarer/versions.json) · [Validation record](https://github.com/lovie97/wayfarer/blob/main/Wayfarer/VALIDATION.md).
 
-The setup command uses pinned siboot 2.1.0. [Review its source](https://github.com/FrizzleM/siboot/tree/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell). Guide revision 14, checked 4 December 2026.
+The setup command uses pinned siboot 2.1.0. [Review its source](https://github.com/FrizzleM/siboot/tree/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell). Guide revision 15, checked 5 December 2026.

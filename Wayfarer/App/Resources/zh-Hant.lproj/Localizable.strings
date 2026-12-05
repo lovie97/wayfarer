@@ -7,12 +7,14 @@
 "A failed request retries on a later foreground activation. Success is remembered across app reset. Reinstalling can count again; a VPN may be counted in its exit country." = "失敗的請求會在App之後回到前景時重試。成功狀態在重設後保留。重新安裝可能再次計數；VPN 可能被計入其出口國家。";
 "A new version is available" = "有新版本可用";
 "A real iPhone is required to start a location session." = "啟動位置階段需要實體 iPhone。";
+"A road route is unavailable. Move a waypoint or turn off Follow roads." = "無法規劃道路路線。請移動途經點或關閉沿道路行進。";
 "A support report is uploaded only after you review its exact contents and tap Submit. It has a separate support code and retention period shown before submission." = "只有在你檢查報告的確切內容並點選提交後，支援報告才會上傳。它有獨立的支援代碼與保留期限，提交前會顯示。";
 "About" = "關於";
 "About Wayfarer" = "關於 Wayfarer";
 "Accepted writes" = "已接受的寫入";
 "Add at least two different route points." = "請加入至少兩個不同的路線點。";
 "Add to favourites" = "加入喜好項目";
+"Add waypoint" = "新增途經點";
 "After a confirmed clear, other apps may briefly show a cached position while iOS obtains a fresh real location." = "確認清除後，iOS 取得新的真實位置期間，其他App可能短暫顯示快取位置。";
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "中斷後，您可以繼續階段、還原真實位置，或確認真實位置已經恢復。啟動 Wayfarer 不會自動繼續任何階段。";
 "After pairing, return here to restore your real location or resume the session." = "配對後，請返回此處恢復真實位置或繼續階段。";
@@ -66,6 +68,7 @@
 "Collapse route details" = "收合路線詳細資訊";
 "Confirm Stop & Restore and keep Wayfarer open until the result is known. Other apps may need a fresh location sample to show the real position." = "確認「停止並還原」，並保持 Wayfarer 開啟直到結果確定。其他 App 可能需要新的位置讀數才能顯示真實位置。";
 "Connect LocalDevVPN" = "連接 LocalDevVPN";
+"Connect VPN" = "連線 VPN";
 "Connect your physical iPhone to create the pairing, or import an existing file." = "使用實體 iPhone 建立配對，或匯入現有檔案。";
 "Connected to this iPhone" = "已連線至此 iPhone";
 "Connecting" = "正在連線";
@@ -111,7 +114,9 @@
 "Done" = "完成";
 "Drag for direction and speed; release to hold position. Movement points are not added to history." = "拖曳以選擇方向與速度，放開即可保持位置。移動過程中的位置點不會加入記錄。";
 "Drag to explore the map. Tap the location control to follow movement again; tap the compass to face north." = "拖曳以瀏覽地圖。點一下定位按鈕可重新跟隨移動，點一下指南針可將地圖朝向北方。";
+"Draw" = "繪製";
 "Draw Route" = "繪製路線";
+"Draw one stroke. Continue near End; use Move map to reposition." = "連續繪製。請在終點附近繼續；使用移動地圖調整視野。";
 "Draw points or freehand strokes when directions are unavailable. Undo removes the last addition. Import a continuous GPX track or route, or export a prepared route." = "無法取得導航路線時，可逐點或徒手繪製。「復原」會移除最後新增的內容。您可以匯入連續的 GPX 軌跡或路線，也可匯出已準備好的路線。";
 "Draw with one finger. Move, zoom or rotate the map with two fingers." = "使用單指繪製，使用雙指移動、縮放或旋轉地圖。";
 "Drawing mode" = "繪製模式";
@@ -157,9 +162,12 @@
 "Fixed Location" = "固定位置";
 "Fixed activity counts for onboarding, pairing and location sessions" = "介紹、配對與位置工作階段的固定活動計數";
 "Fixed failure stage and recovery categories" = "固定的失敗階段與復原類別";
+"Follow roads" = "沿道路行進";
 "Follow simulated location" = "跟隨模擬位置";
 "Follow the language of this iPhone" = "跟隨此 iPhone 的語言";
+"Following" = "跟隨中";
 "Force Correction" = "強制校正";
+"Free map" = "自由瀏覽地圖";
 "Freehand" = "自由繪製";
 "GPX route" = "GPX 路線";
 "Get LocalDevVPN" = "取得 LocalDevVPN";
@@ -183,10 +191,13 @@
 "Install LocalDevVPN" = "安裝 LocalDevVPN";
 "Install LocalDevVPN and switch it on." = "安裝並開啟 LocalDevVPN。";
 "Install LocalDevVPN before starting a location session." = "請先安裝 LocalDevVPN，再啟動位置階段。";
+"Install LocalDevVPN, then tap Connect VPN." = "安裝 LocalDevVPN，然後點選連線 VPN。";
 "Interrupted Sessions" = "中斷的工作階段";
 "Interrupted; restoration not confirmed" = "已中斷；還原尚未確認";
 "Joystick" = "搖桿";
 "Joystick Location" = "搖桿位置";
+"Joystick on left" = "搖桿放在左側";
+"Joystick options" = "搖桿選項";
 "Keep Developer Mode enabled on the iPhone." = "請保持 iPhone 的「開發者模式」開啟。";
 "Keep this code for your support request." = "請保留此代碼，以便聯絡支援。";
 "Kilometres" = "公里";
@@ -231,6 +242,8 @@
 "Move North" = "向北移動";
 "Move South" = "向南移動";
 "Move West" = "向西移動";
+"Move map" = "移動地圖";
+"Move one step" = "移動一步";
 "Movement" = "移動";
 "Movement & Units" = "移動與單位";
 "Movement joystick" = "移動搖桿";
@@ -266,6 +279,7 @@
 "Opening LocalDevVPN" = "正在開啟 LocalDevVPN";
 "Opening LocalDevVPN…" = "正在開啟 LocalDevVPN…";
 "Opening the secure location session." = "正在開啟安全位置工作階段。";
+"Opens LocalDevVPN to connect, then returns to Wayfarer." = "開啟 LocalDevVPN 連線，然後返回 Wayfarer。";
 "Optional and off by default. Helps estimate activity from participating installations. Locations, searches and pairing data are never included." = "選用且預設關閉。用於估算參與安裝的活動，絕不包含位置、搜尋或配對資料。";
 "Optional usage statistics are off by default." = "選用使用統計預設為關閉。";
 "Optional usage statistics start off and exclude locations, routes and pairing keys. Privacy Details explains install-country counts and support uploads." = "可選用量統計預設關閉，且不包含位置、路線與配對金鑰。「隱私詳細資訊」說明了依安裝國家統計的數量及支援上傳內容。";
@@ -294,6 +308,7 @@
 "Pairing took too long. Please try again." = "配對耗時過長。請重試。";
 "Pairing verification took too long. Keep LocalDevVPN connected and try again." = "配對驗證逾時。請保持 LocalDevVPN 連線並重試。";
 "Pairing was cancelled." = "配對已取消。";
+"Pan or zoom, then return to Draw." = "平移或縮放，然後返回繪製。";
 "Pause" = "暫停";
 "Paused" = "已暫停";
 "Pick any place" = "選擇任意地點";
@@ -319,6 +334,7 @@
 "Ready in Settings" = "已在「設定」中就緒";
 "Ready to connect" = "已準備好連線";
 "Reconnecting…" = "正在重新連線…";
+"Redo" = "重做";
 "Relaxed" = "悠閒";
 "Remove Pairing" = "移除配對";
 "Remove from favourites" = "從喜好項目移除";
@@ -438,6 +454,7 @@
 "Tap Pair with Wayfarer." = "點一下「與 Wayfarer 配對」。";
 "Tap the heart on any selected place to save it." = "點選所選地點上的愛心即可儲存。";
 "Tap the map to add route points." = "點一下地圖以加入路線點。";
+"Tap to add points. Select a pin, then hold and drag to edit." = "點一下新增點。選取圖釘，再長按拖移以編輯。";
 "Test this iPhone’s location and movement." = "測試此 iPhone 的位置與移動。";
 "That file is not a valid property list." = "該檔案不是有效的屬性列表。";
 "That is not a valid RPPairing file." = "這不是有效的 RPPairing 檔案。";
@@ -507,6 +524,7 @@
 "This pairing file has no valid device discovery identity. Pair this iPhone again in Device Setup." = "此配對檔案缺少有效的裝置探索身分。請在「裝置設定」中重新配對此 iPhone。";
 "This report excludes coordinates, place names, search text, routes, pairing records, PINs and device identifiers. Upload occurs only when you tap Submit." = "此報告不包含座標、地點名稱、搜尋文字、路線、配對紀錄、PIN 或裝置識別碼。只有點選提交時才會上傳。";
 "This route could not be saved. Check its name, points and speed." = "無法儲存此路線。請檢查名稱、路線點和速度。";
+"This route has too many points. Use a shorter route." = "此路線的點過多，請使用較短路線。";
 "This route needs at least two different points." = "此路線至少需要兩個不同的點。";
 "Time" = "時間";
 "Try Again" = "重試";
@@ -523,8 +541,11 @@
 "Updates" = "更新";
 "Updates & Feedback" = "更新與意見回饋";
 "Updates could not be checked. Try again when connected to the internet." = "無法檢查更新。請連接網際網路後重試。";
+"Use 2–12 waypoints for a road route, or turn off Follow roads." = "沿道路行進的路線需使用 2–12 個途經點，或關閉沿道路行進。";
+"Use Joystick options for direction buttons and speed." = "在搖桿選項中使用方向按鈕並設定速度。";
 "Use Route" = "使用路線";
 "Use correction only if Apple Maps selections appear offset in mainland China. Automatic corrects map-sourced coordinates only when Apple identifies the country as mainland China. Unknown-country selections remain unchanged. Manually entered and imported coordinates are unchanged. Force also corrects manual and imported coordinates within that region." = "僅當 Apple 地圖在中國大陸的選點出現偏移時使用校正。自動模式僅在 Apple 將國家識別為中國大陸時校正地圖座標。國家未知的選點、手動輸入與匯入座標保持不變。強制模式也會校正該區域內的手動與匯入座標。";
+"Use last location" = "使用上次位置";
 "Use the code shown here when iOS asks for it." = "當 iOS 提示時，使用此處顯示的代碼。";
 "Use the direction buttons to move one step." = "使用方向按鈕移動一步。";
 "Validating the record and its keys." = "正在驗證記錄及其金鑰。";
@@ -562,6 +583,7 @@
 "Wayfarer uses MIT-licensed code from Roam Control 0.9.0 and idevice. Copyright and license notices are included in the project and app resources." = "Wayfarer 使用來自 Roam Control 0.9.0 和 idevice 的 MIT 授權程式碼。著作權與授權聲明包含在專案及 App 資源中。";
 "Wayfarer will need a new RPPairing file before it can connect again." = "Wayfarer 需要新的 RPPairing 檔案才能再次連線。";
 "Wayfarer will return automatically after the tunnel starts." = "通道啟動後將自動返回 Wayfarer。";
+"Waypoint %@" = "途經點 %@";
 "Welcome to Wayfarer" = "歡迎使用 Wayfarer";
 "West" = "西";
 "What Is Shared" = "分享的內容";
@@ -571,6 +593,8 @@
 "Your real location is not available yet." = "真實位置尚無法使用。";
 "Your route library is full. Remove a saved route before adding another." = "路線庫已滿。請先移除一條已儲存路線。";
 "You’re using the latest version." = "你正在使用最新版本。";
+"Zoom in" = "放大";
+"Zoom out" = "縮小";
 "iOS controls background execution. If movement stops, reopen Wayfarer to recover the session." = "iOS 控制背景執行。如果移動停止，請重新開啟 Wayfarer 以恢復階段。";
 "iOS could not keep pairing active in the background. Keep Wayfarer open and try again." = "iOS 無法在背景維持配對。請保持 Wayfarer 開啟後重試。";
 "iOS could not prepare the location session. Close Wayfarer, reopen it, and try again." = "iOS 無法準備位置階段。請關閉並重新開啟 Wayfarer 後重試。";

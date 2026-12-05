@@ -1,6 +1,14 @@
 # Install-page verification
 
-Updated 4 December 2026 for guide revision 14 and Wayfarer 0.1.2 (build 4). The application is a development preview.
+Updated 5 December 2026 for guide revision 15 and Wayfarer 0.1.3 (build 5). The application is a development preview.
+
+## Guide 15: map tools and one-time shortcut activation
+
+Guide 15 targets version 0.1.3, build 5. It documents the full-screen waypoint/freehand editor, selecting and dragging pins, Undo/Redo/Clear, Draw/Move map, explicit zoom, optional road following, camera-follow release, compact left/right joystick, mode-capped speed, confirmed-distance system activity progress and Connect VPN handoff to LocalDevVPN. Auto/Light/Dark appearance is retained.
+
+The user's screenshot confirms the signed noon trigger imports with its configured actions, but displays **Automation is turned off**. The required refresh step now tells users to open the blue arrow beside 12:00 PM, enable the schedule, confirm Daily, choose Run Immediately if offered, and check the turned-off banner is gone. The same warning appears beside the download and in Help. This is a documented one-time recipient action; the download does not claim automatic activation. Activation and successful scheduled execution have not been observed. The guide-12 signed shortcut remains byte-identical.
+
+Local Chrome checks passed at 375 and 1440 pixels, plus the offline guide at 375 pixels. They cover build-5 install/source links, guide revision, both starting paths, new map/VPN/joystick instructions, retained dark mode, all refresh steps, the turned-off message/activation path, Help expansion, local resources, JavaScript errors, raw Markdown and horizontal overflow. Screenshots were inspected. Evidence: `Wayfarer/build/site-checks/guide15/`. No native install links, bootstrap commands or shortcuts were executed by these browser checks. App results: 51 standard iOS tests plus the opt-in live-road check; focused pin selection/drag passed separately. New build-5 phone acceptance is pending.
 
 ## Guide 14 and route/session controls
 
@@ -66,6 +74,6 @@ Technical references: [Apple sharing guide](https://support.apple.com/guide/shor
 
 ## Outstanding device acceptance
 
-Build-1 installation through SideStore is user-confirmed. Build-2 update installation, on-device pairing, location updates, Stop & Restore, reconnection, background/lock behavior and renewal remain unverified on physical iOS 27 hardware. A fresh phone without a Developer Mode toggle is not claimed to work through the phone-only setup; the guide links official computer-assisted setup and repair as fallbacks.
+Build-1 installation through SideStore is user-confirmed. A later build-4 iPhone session was observed starting a walking route, showing ETA in the expanded Dynamic Island and returning to the real-location marker after Stop & Restore. Build-5 installation, updated progress rendering, VPN handoff, speed changes, reconnection, background/lock behavior and signing renewal still need physical iOS 27 acceptance. A fresh phone without a Developer Mode toggle is not claimed to work through the phone-only setup; the guide links official computer-assisted setup and repair as fallbacks.
 
 SideStore controls signing and renewal. Refresh both apps before expiry; background refresh is not guaranteed. Automated application and website checks do not establish the outstanding device outcomes.

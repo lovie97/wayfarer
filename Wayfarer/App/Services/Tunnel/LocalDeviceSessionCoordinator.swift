@@ -56,7 +56,7 @@ final class LocalDeviceSessionCoordinator: NSObject {
     }
 
     private static let localDevVPNPeerAddress = "10.7.0.1"
-    private static let enableURL = URL(string: "localdevvpn://enable?scheme=wayfarer")!
+    static let enableURL = URL(string: "localdevvpn://enable?scheme=wayfarer")!
 
     private(set) var phase: DeviceSessionPhase = .idle {
         didSet { onPhaseChange?(phase); refreshBackgroundActivity() }
@@ -91,6 +91,14 @@ final class LocalDeviceSessionCoordinator: NSObject {
     }
     private func refreshBackgroundActivity(force: Bool = false) {
         guard let backgroundTask, !backgroundTaskFinished else { return }
+        if let routeActivity {
+            backgroundTask.progress.totalUnitCount = 10_000
+            let completed = routeActivity.completedUnits
+            if backgroundTask.progress.completedUnitCount != completed { backgroundTask.progress.completedUnitCount = completed }
+        } else {
+            backgroundTask.progress.totalUnitCount = -1
+            backgroundTask.progress.completedUnitCount = 0
+        }
         let state: String
         switch phase {
         case .idle: state = "idle"
@@ -630,8 +638,8 @@ final class LocalDeviceSessionCoordinator: NSObject {
 
         backgroundTask = task
         backgroundTaskFinished = false
-        task.progress.totalUnitCount = 5_760
-        task.progress.completedUnitCount = 1
+        task.progress.totalUnitCount = routeActivity == nil ? -1 : 10_000
+        task.progress.completedUnitCount = routeActivity?.completedUnits ?? 0
         let taskIdentifier = task.identifier
         task.expirationHandler = { [weak self] in
             Task { @MainActor in
@@ -657,10 +665,8 @@ final class LocalDeviceSessionCoordinator: NSObject {
                 else { return }
 
                 self.refreshBackgroundActivity()
-                task.progress.completedUnitCount = min(
-                    task.progress.completedUnitCount + 1,
-                    task.progress.totalUnitCount - 1
-                )
+                // Open-ended location holding has no pretend trip percentage.
+                // Route progress changes only when the phone accepts a coordinate.
             }
         }
     }

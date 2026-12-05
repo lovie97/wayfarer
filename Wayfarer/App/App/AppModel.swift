@@ -13,6 +13,7 @@ final class AppModel {
     private static let activeSessionRecoveryKey = "activeSessionRecovery"
     private static let anonymousUsageStatisticsKey = "sharesAnonymousUsageStatistics"
 
+    @ObservationIgnored var onMovementPhase: ((DeviceSessionPhase) -> Void)?
     private let preferences: UserDefaults
 
     private(set) var hasCompletedOnboarding: Bool
@@ -46,6 +47,8 @@ final class AppModel {
     let pairingService: any PairingService
     let onDevicePairing: OnDevicePairingCoordinator
     let deviceSession: LocalDeviceSessionCoordinator
+    let movementSimulation = WalkingSimulationController()
+    let joystickController = JoystickController()
     let updateService = UpdateService()
     private let usageAnalytics: UsageAnalyticsService
     let localDevVPNInstallURL = URL(string: "https://apps.apple.com/app/localdevvpn/id6755608044")!
@@ -99,7 +102,11 @@ final class AppModel {
             }
         }
         deviceSession.onPhaseChange = { [weak self] phase in
-            self?.applyDeviceSessionPhase(phase)
+            guard let self else { return }
+            self.applyDeviceSessionPhase(phase)
+            self.movementSimulation.handleDeviceSessionPhase(phase, deviceSession: self.deviceSession)
+            self.joystickController.handle(phase, session: self.deviceSession)
+            self.onMovementPhase?(phase)
         }
 
         if hasCompletedOnboarding {
@@ -324,6 +331,7 @@ final class AppModel {
         let installCountReported = preferences.bool(forKey: UsageAnalyticsService.installReportedKey)
         onDevicePairing.reset()
         deviceSession.reset()
+        movementSimulation.reset(); joystickController.close()
         try await pairingService.removeRecord()
 
         if let bundleIdentifier = Bundle.main.bundleIdentifier {
