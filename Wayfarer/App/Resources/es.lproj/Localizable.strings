@@ -14,6 +14,7 @@
 "Add to favourites" = "Añadir a favoritos";
 "After a confirmed clear, other apps may briefly show a cached position while iOS obtains a fresh real location." = "Tras confirmar el borrado, otras apps pueden mostrar brevemente una posición guardada mientras iOS obtiene la ubicación real.";
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "Tras una interrupción, reanuda, restaura la ubicación real o confirma que ya ha vuelto. Abrir Wayfarer nunca reanuda una sesión automáticamente.";
+"After pairing, return here to restore your real location or resume the session." = "Después del enlace, vuelve aquí para restaurar tu ubicación real o reanudar la sesión.";
 "Allow Location access in Settings to show your real position." = "Permite el acceso a la ubicación en Ajustes para mostrar tu posición real.";
 "Appearance" = "Apariencia";
 "Area" = "Zona";
@@ -35,6 +36,7 @@
 "Check for Updates" = "Buscar actualizaciones";
 "Check the connection without changing location. Inspect accepted updates and restoration status. Review diagnostics before sharing." = "Comprueba la conexión sin cambiar la ubicación. Consulta las actualizaciones aceptadas y el estado de restauración. Revisa los diagnósticos antes de compartirlos.";
 "Checking pairing file" = "Comprobando archivo de enlace";
+"Checking the saved pairing with this iPhone." = "Comprobando el enlace guardado con este iPhone.";
 "Checking this iPhone" = "Comprobando este iPhone";
 "Checks stable releases by version. Drafts and prereleases are ignored. Automatic checks run at most once a day when a release feed is configured." = "Comprueba versiones estables e ignora borradores y versiones preliminares. Si hay fuente configurada, comprueba automáticamente como máximo una vez al día.";
 "Choose Pair with Wayfarer in Settings" = "Elige Enlazar con Wayfarer en Ajustes";
@@ -61,15 +63,18 @@
 "Confirm Stop & Restore and keep Wayfarer open until the result is known. Other apps may need a fresh location sample to show the real position." = "Confirma Detener y restaurar y mantén Wayfarer abierto hasta conocer el resultado. Otras apps pueden necesitar una nueva lectura de ubicación para mostrar la posición real.";
 "Connect LocalDevVPN" = "Conectar LocalDevVPN";
 "Connect your physical iPhone to create the pairing, or import an existing file." = "Usa tu iPhone físico para crear el enlace o importa un archivo existente.";
+"Connected to this iPhone" = "Conectado a este iPhone";
 "Connecting" = "Conectando";
 "Connecting to %@…" = "Conectando con %@…";
 "Connecting to restore real location" = "Conectando para restaurar la ubicación real";
+"Connecting to this iPhone" = "Conectando con este iPhone";
 "Connecting…" = "Conectando…";
 "Connection Check" = "Comprobación de conexión";
 "Connection Health" = "Estado de conexión";
 "Connection error" = "Error de conexión";
 "Connection interrupted; retrying from the last accepted location" = "Conexión interrumpida; reintentando desde la última ubicación aceptada";
 "Connection is ready" = "Conexión lista";
+"Connection needs attention" = "La conexión requiere atención";
 "Connection recovery stopped; restoration not confirmed" = "Recuperación de conexión detenida; restauración sin confirmar";
 "Connection status: %@" = "Estado de conexión: %@";
 "Continue" = "Continuar";
@@ -136,6 +141,7 @@
 "Finding this iPhone" = "Buscando este iPhone";
 "Finish in Settings" = "Completar en Ajustes";
 "Finishing pairing" = "Finalizando enlace";
+"First-time pairing needs your confirmation in iPhone Settings. Installing Wayfarer or SideStore does not complete that step." = "El primer enlace requiere tu confirmación en Ajustes del iPhone. Instalar Wayfarer o SideStore no completa ese paso.";
 "Fixed Location" = "Ubicación fija";
 "Fixed activity counts for onboarding, pairing and location sessions" = "Recuentos predefinidos de introducción, enlace y sesiones";
 "Fixed failure stage and recovery categories" = "Etapas de fallo y categorías de recuperación predefinidas";
@@ -233,6 +239,7 @@
 "Off by default. Never includes locations, searches, routes, pairing data or personal information." = "Desactivado de forma predeterminada. Nunca incluye ubicaciones, búsquedas, rutas, datos de enlace ni información personal.";
 "On-device pairing requires a physical iPhone running iOS 27 or later." = "El enlace en el dispositivo requiere un iPhone físico con iOS 27 o posterior.";
 "Online feedback is not configured for this build. You can save a report in Connection Health." = "Los comentarios en línea no están configurados. Puedes guardar un informe en Estado de conexión.";
+"Open Device Setup" = "Abrir Configuración del dispositivo";
 "Open LocalDevVPN" = "Abrir LocalDevVPN";
 "Open LocalDevVPN in App Store" = "Abrir LocalDevVPN en App Store";
 "Open Settings › Privacy & Security › Developer Mode and leave that screen ready. Then return here to begin pairing." = "Abre Ajustes › Privacidad y seguridad › Modo de desarrollador y deja esa pantalla preparada. Vuelve aquí para iniciar el enlace.";
@@ -248,6 +255,7 @@
 "Other VPNs" = "Otras VPN";
 "Page %lld of %lld" = "Página %lld de %lld";
 "Pair This iPhone" = "Enlazar este iPhone";
+"Pair This iPhone Again" = "Volver a enlazar este iPhone";
 "Pair this iPhone before restoring its real location." = "Enlaza este iPhone antes de restaurar su ubicación real.";
 "Pair this iPhone before resuming or restoring the session." = "Enlaza este iPhone antes de reanudar o restaurar la sesión.";
 "Pair this iPhone before starting a route." = "Enlaza este iPhone antes de iniciar una ruta.";
@@ -265,7 +273,9 @@
 "Pairing file ready" = "Archivo de enlace listo";
 "Pairing problem" = "Problema de enlace";
 "Pairing required" = "Enlace necesario";
+"Pairing saved" = "Enlace guardado";
 "Pairing took too long. Please try again." = "El enlace tardó demasiado. Inténtalo de nuevo.";
+"Pairing verification took too long. Keep LocalDevVPN connected and try again." = "La verificación del enlace tardó demasiado. Mantén LocalDevVPN conectado e inténtalo de nuevo.";
 "Pairing was cancelled." = "Se canceló el enlace.";
 "Pause" = "Pausar";
 "Paused" = "En pausa";
@@ -289,6 +299,7 @@
 "Private by design" = "Privacidad desde el diseño";
 "Ready" = "Listo";
 "Ready in Settings" = "Listo en Ajustes";
+"Ready to connect" = "Listo para conectar";
 "Reconnecting…" = "Reconectando…";
 "Relaxed" = "Tranquilo";
 "Remove Pairing" = "Eliminar enlace";
@@ -409,6 +420,7 @@
 "The code was not accepted. Start pairing again and enter the new code." = "El código no se aceptó. Reinicia el enlace e introduce el nuevo código.";
 "The configured service retains reports for the period below. The supplied backend does not persist connection IP addresses." = "El servicio conserva los informes durante el período indicado. El backend no guarda direcciones IP de conexión.";
 "The connection could not be recovered. Resume the session or restore the real location." = "No se pudo recuperar la conexión. Reanuda la sesión o restaura la ubicación real.";
+"The connection ended during pairing verification. Keep LocalDevVPN connected and try again." = "La conexión se interrumpió durante la verificación del enlace. Mantén LocalDevVPN conectado e inténtalo de nuevo.";
 "The connection was interrupted. Reopen the app to recover the route." = "Se interrumpió la conexión. Vuelve a abrir la app para recuperar la ruta.";
 "The developer service replied recently. The active session was not changed by this check." = "El servicio de desarrollo respondió recientemente. Esta comprobación no modificó la sesión activa.";
 "The discovered device did not match the paired iPhone." = "El dispositivo detectado no coincide con el iPhone enlazado.";
@@ -419,6 +431,8 @@
 "The iPhone could not finish pairing. Please try again." = "El iPhone no pudo completar el enlace. Reintenta.";
 "The iPhone ended the active location session. Reconnect to restore the real location." = "El iPhone terminó la sesión activa. Reconecta para restaurar la ubicación real.";
 "The iPhone ended the pairing connection. Start pairing again when you are ready." = "El iPhone terminó la conexión de enlace. Reinicia el enlace cuando estés listo.";
+"The iPhone rejected the saved pairing. Open Device Setup and pair this iPhone again." = "El iPhone rechazó el enlace guardado. Abre Configuración del dispositivo y vuelve a enlazar este iPhone.";
+"The iPhone returned an unexpected pairing response. The existing pairing was kept. Reconnect LocalDevVPN and try again." = "El iPhone devolvió una respuesta de enlace inesperada. Se conservó el enlace existente. Vuelve a conectar LocalDevVPN e inténtalo de nuevo.";
 "The iPhone returned an unrecognized location response; the result is not confirmed." = "El iPhone devolvió una respuesta de ubicación desconocida; resultado sin confirmar.";
 "The local developer connection is not reachable yet." = "La conexión local de desarrollo aún no está disponible.";
 "The location session was stopped." = "La sesión de ubicación se detuvo.";
@@ -430,6 +444,7 @@
 "The pairing file's public and private keys do not match." = "Las claves pública y privada del archivo no coinciden.";
 "The pairing record could not be stored securely (Keychain error %d)." = "No se pudo guardar el enlace de forma segura (error del llavero %d).";
 "The pairing record is generated or checked on this iPhone, then stored only in its Keychain. Wayfarer does not upload it." = "El registro se genera o verifica en este iPhone y se guarda solo en su llavero. Wayfarer no lo sube.";
+"The pairing record is saved. Start a connection to check whether this iPhone still accepts it." = "El registro de enlace está guardado. Inicia una conexión para comprobar si este iPhone todavía lo acepta.";
 "The pairing task expired. Keep Wayfarer open and try pairing again." = "La tarea de enlace caducó. Mantén Wayfarer abierto y vuelve a intentarlo.";
 "The pairing timer starts only when you tap Begin Pairing. Choose Pair with Wayfarer in Settings and enter the six-digit code shown by Wayfarer." = "El temporizador comienza al tocar Iniciar enlace. Elige Enlazar con Wayfarer en Ajustes e introduce el código de seis dígitos que muestra Wayfarer.";
 "The remaining route could not be prepared." = "No se pudo preparar el resto de la ruta.";
@@ -468,9 +483,11 @@
 "Try Pairing Again" = "Reintentar enlace";
 "Turn Mobile Data Back On" = "Vuelve a activar los datos móviles";
 "Turn Mobile Data Off" = "Desactiva los datos móviles";
+"Turn on Developer Mode in iPhone Settings, then try connecting again." = "Activa el Modo de desarrollador en Ajustes del iPhone y vuelve a intentar conectarte.";
 "Turning sharing off stops new reports, cancels pending usage requests and deletes the local random identity. Enabling it again creates a new identity. It cannot withdraw anonymous events already received." = "Desactivar detiene nuevos informes, cancela solicitudes pendientes y elimina la identidad local. Reactivar crea otra. No se pueden retirar eventos ya recibidos.";
 "Undo" = "Deshacer";
 "Units" = "Unidades";
+"Unlock this iPhone, keep Wayfarer open, and try connecting again." = "Desbloquea este iPhone, mantén Wayfarer abierto e intenta conectarte de nuevo.";
 "Update Location" = "Actualizar ubicación";
 "Update checks are not configured for this build." = "Las comprobaciones de actualización no están configuradas en esta compilación.";
 "Updates" = "Actualizaciones";
@@ -503,6 +520,7 @@
 "Wayfarer found an outdated device announcement. Toggle LocalDevVPN off and on, then try again." = "Wayfarer encontró un anuncio obsoleto. Desactiva y reactiva LocalDevVPN y reintenta.";
 "Wayfarer has not found LocalDevVPN's device connection yet." = "Wayfarer aún no ha encontrado la conexión de LocalDevVPN al dispositivo.";
 "Wayfarer is already changing the connection. Let it finish, then run the check again." = "Wayfarer ya está cambiando la conexión. Espera a que termine y repite la comprobación.";
+"Wayfarer is connected to this iPhone." = "Wayfarer está conectado a este iPhone.";
 "Wayfarer is controlling the session." = "Wayfarer está controlando la sesión.";
 "Wayfarer is preparing the secure device session." = "Wayfarer está preparando la sesión segura del dispositivo.";
 "Wayfarer is visible to the iOS pairing screen." = "Wayfarer aparece en la pantalla de enlace de iOS.";
@@ -518,6 +536,7 @@
 "West" = "Oeste";
 "What Is Shared" = "Qué se comparte";
 "When a first-party service is configured, one bodyless request after onboarding estimates aggregate installs by country. This is separate from the optional usage toggle. No installation identifier or location is sent. The server derives approximate country from the connection IP and stores only aggregate totals." = "Si el servicio está configurado, una solicitud sin cuerpo tras la introducción estima instalaciones por país, independientemente de las estadísticas opcionales. No envía identificador ni ubicación. El servidor deduce el país de la IP y solo guarda totales.";
+"Your existing pairing is replaced only after the new pairing succeeds. Interrupted sessions are kept." = "El enlace existente solo se reemplaza cuando el nuevo enlace se completa correctamente. Se conservan las sesiones interrumpidas.";
 "Your pairing record and local choices will be removed. You will return to the welcome screen." = "Se eliminarán el enlace y las preferencias locales. Volverás a la pantalla de bienvenida.";
 "Your real location is not available yet." = "Tu ubicación real aún no está disponible.";
 "You’re using the latest version." = "Estás usando la última versión.";

@@ -4,7 +4,7 @@
   "identifier": "app.wayfarer.source",
   "sourceURL": "https://lovie97.github.io/wayfarer/source.json",
   "subtitle": "iPhone location simulation · development preview",
-  "description": "Official Wayfarer preview source. Requires a working, signed-in SideStore installation and iOS 27 or later. Physical iPhone installation, pairing, location changes and restoration are still awaiting validation.",
+  "description": "Official Wayfarer preview source. Requires a working, signed-in SideStore installation and iOS 27 or later. Build-1 installation is user-confirmed; build-2 update, on-device pairing, location changes and restoration still need physical validation.",
   "website": "https://lovie97.github.io/wayfarer/",
   "iconURL": "https://lovie97.github.io/wayfarer/app-icon.png",
   "tintColor": "00847C",
@@ -18,6 +18,16 @@
       "iconURL": "https://lovie97.github.io/wayfarer/app-icon.png",
       "tintColor": "00847C",
       "versions": [
+        {
+          "version": "0.1.1",
+          "buildVersion": "2",
+          "date": "2026-12-05T02:02:50Z",
+          "localizedDescription": "Pairing repair preview: saved versus connected status, accurate verification errors, Pair This iPhone Again and Device Setup from interrupted-session recovery. 33 iOS tests and nine Rust tests passed. Physical iOS 27 pairing, location changes and restoration remain unverified. Update over the existing app using the same SideStore account.",
+          "downloadURL": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-0.1.1-unsigned.ipa",
+          "size": 2976083,
+          "sha256": "83c89c87034ee48a9754ed6bb1e87e8e7d18baa547b347894e191a562b7976da",
+          "minOSVersion": "27.0"
+        },
         {
           "version": "0.1.0",
           "buildVersion": "1",

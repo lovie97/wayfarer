@@ -17,6 +17,12 @@ struct ConnectionHealthView: View {
                     color: pairingColor
                 )
 
+                if let message = appModel.pairingConnectionFailure {
+                    Text(L10n.t(message))
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                }
+
                 healthRow(
                     title: "LocalDevVPN",
                     value: localDevVPNValue,
@@ -138,30 +144,39 @@ struct ConnectionHealthView: View {
     }
 
     private var pairingValue: String {
+        if appModel.pairingConnectionFailure != nil { return "Connection error" }
         switch appModel.pairingStatus {
-        case .checking: "Checking"
-        case .importing: "Importing"
-        case .notPaired: "Not paired"
-        case .paired: "Ready"
-        case .failed: "Problem"
+        case .checking: return "Checking"
+        case .importing: return "Importing"
+        case .notPaired: return "Not paired"
+        case .paired:
+            if case .active = appModel.connectionState { return "Connected" }
+            return "Pairing saved"
+        case .failed: return "Problem"
         }
     }
 
     private var pairingSymbol: String {
+        if appModel.pairingConnectionFailure != nil { return "exclamationmark.triangle.fill" }
         switch appModel.pairingStatus {
-        case .checking, .importing: "arrow.triangle.2.circlepath"
-        case .notPaired: "exclamationmark.circle"
-        case .paired: "checkmark.circle.fill"
-        case .failed: "xmark.circle.fill"
+        case .checking, .importing: return "arrow.triangle.2.circlepath"
+        case .notPaired: return "exclamationmark.circle"
+        case .paired:
+            if case .active = appModel.connectionState { return "checkmark.circle.fill" }
+            return "doc.badge.clock"
+        case .failed: return "xmark.circle.fill"
         }
     }
 
     private var pairingColor: Color {
+        if appModel.pairingConnectionFailure != nil { return .red }
         switch appModel.pairingStatus {
-        case .checking, .importing: .blue
-        case .notPaired: .orange
-        case .paired: .green
-        case .failed: .red
+        case .checking, .importing: return .blue
+        case .notPaired: return .orange
+        case .paired:
+            if case .active = appModel.connectionState { return .green }
+            return .blue
+        case .failed: return .red
         }
     }
 

@@ -14,6 +14,7 @@
 "Add to favourites" = "お気に入りに追加";
 "After a confirmed clear, other apps may briefly show a cached position while iOS obtains a fresh real location." = "解除確認後、iOSが新しい実際の位置を取得するまで、他のアプリにキャッシュされた位置が一時的に表示されることがあります。";
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "中断後は、再開、実際の位置の復元、またはすでに実際の位置に戻ったことの確認を選べます。Wayfarerを起動してもセッションが自動再開することはありません。";
+"After pairing, return here to restore your real location or resume the session." = "ペアリング後、ここに戻って実際の位置を復元するか、セッションを再開してください。";
 "Allow Location access in Settings to show your real position." = "設定で位置情報へのアクセスを許可すると実際の位置を表示できます。";
 "Appearance" = "外観";
 "Area" = "地域";
@@ -35,6 +36,7 @@
 "Check for Updates" = "アップデートを確認";
 "Check the connection without changing location. Inspect accepted updates and restoration status. Review diagnostics before sharing." = "位置を変更せずに接続を確認できます。受理された更新と復元状況を確認し、共有前に診断内容を確認してください。";
 "Checking pairing file" = "ペアリングファイルを確認中";
+"Checking the saved pairing with this iPhone." = "このiPhoneで保存済みのペアリングを確認しています。";
 "Checking this iPhone" = "このiPhoneを確認中";
 "Checks stable releases by version. Drafts and prereleases are ignored. Automatic checks run at most once a day when a release feed is configured." = "安定版をバージョン順で確認し、下書きやプレリリースを除外します。フィード設定時、自動確認は1日1回までです。";
 "Choose Pair with Wayfarer in Settings" = "設定で「Wayfarerとペアリング」を選択";
@@ -61,15 +63,18 @@
 "Confirm Stop & Restore and keep Wayfarer open until the result is known. Other apps may need a fresh location sample to show the real position." = "「停止して復元」を確定し、結果がわかるまでWayfarerを開いたままにしてください。他のアプリが実際の位置を表示するには、新しい位置情報の取得が必要な場合があります。";
 "Connect LocalDevVPN" = "LocalDevVPNに接続";
 "Connect your physical iPhone to create the pairing, or import an existing file." = "実機のiPhoneでペアリングを作成するか、既存のファイルを読み込んでください。";
+"Connected to this iPhone" = "このiPhoneに接続済み";
 "Connecting" = "接続中";
 "Connecting to %@…" = "%@に接続中…";
 "Connecting to restore real location" = "実際の位置を復元するために接続中";
+"Connecting to this iPhone" = "このiPhoneに接続中";
 "Connecting…" = "接続中…";
 "Connection Check" = "接続確認";
 "Connection Health" = "接続の状態";
 "Connection error" = "接続エラー";
 "Connection interrupted; retrying from the last accepted location" = "接続が中断されました。最後に受け付けられた位置から再試行中";
 "Connection is ready" = "接続の準備完了";
+"Connection needs attention" = "接続を確認してください";
 "Connection recovery stopped; restoration not confirmed" = "接続の復旧を停止しました。位置の復元は未確認です";
 "Connection status: %@" = "接続状況：%@";
 "Continue" = "続ける";
@@ -136,6 +141,7 @@
 "Finding this iPhone" = "このiPhoneを検索中";
 "Finish in Settings" = "設定で完了する";
 "Finishing pairing" = "ペアリングを完了中";
+"First-time pairing needs your confirmation in iPhone Settings. Installing Wayfarer or SideStore does not complete that step." = "初回のペアリングにはiPhoneの設定での確認が必要です。WayfarerやSideStoreをインストールしただけでは、この手順は完了しません。";
 "Fixed Location" = "固定位置";
 "Fixed activity counts for onboarding, pairing and location sessions" = "初期設定、ペアリング、位置セッションの定義済み活動数";
 "Fixed failure stage and recovery categories" = "定義済みの失敗段階と復旧区分";
@@ -233,6 +239,7 @@
 "Off by default. Never includes locations, searches, routes, pairing data or personal information." = "初期設定はオフです。位置、検索、ルート、ペアリングデータ、個人情報は含まれません。";
 "On-device pairing requires a physical iPhone running iOS 27 or later." = "デバイス上でのペアリングにはiOS 27以降を搭載した実機のiPhoneが必要です。";
 "Online feedback is not configured for this build. You can save a report in Connection Health." = "このビルドではオンラインフィードバックが未設定です。「接続の状態」でレポートを保存できます。";
+"Open Device Setup" = "デバイス設定を開く";
 "Open LocalDevVPN" = "LocalDevVPNを開く";
 "Open LocalDevVPN in App Store" = "App StoreでLocalDevVPNを開く";
 "Open Settings › Privacy & Security › Developer Mode and leave that screen ready. Then return here to begin pairing." = "設定 › プライバシーとセキュリティ › デベロッパモードを開いて準備します。その後ここに戻り、ペアリングを開始してください。";
@@ -248,6 +255,7 @@
 "Other VPNs" = "ほかのVPN";
 "Page %lld of %lld" = "%lld / %lld ページ";
 "Pair This iPhone" = "このiPhoneをペアリング";
+"Pair This iPhone Again" = "このiPhoneを再ペアリング";
 "Pair this iPhone before restoring its real location." = "実際の位置を復元する前にiPhoneをペアリングしてください。";
 "Pair this iPhone before resuming or restoring the session." = "再開または復元の前に、このiPhoneをペアリングしてください。";
 "Pair this iPhone before starting a route." = "ルートを開始する前に、このiPhoneをペアリングしてください。";
@@ -265,7 +273,9 @@
 "Pairing file ready" = "ペアリングファイルの準備完了";
 "Pairing problem" = "ペアリングの問題";
 "Pairing required" = "ペアリングが必要";
+"Pairing saved" = "ペアリングを保存済み";
 "Pairing took too long. Please try again." = "ペアリングに時間がかかりすぎました。再試行してください。";
+"Pairing verification took too long. Keep LocalDevVPN connected and try again." = "ペアリングの確認がタイムアウトしました。LocalDevVPNを接続したまま、もう一度お試しください。";
 "Pairing was cancelled." = "ペアリングはキャンセルされました。";
 "Pause" = "一時停止";
 "Paused" = "一時停止中";
@@ -289,6 +299,7 @@
 "Private by design" = "プライバシーを重視";
 "Ready" = "準備完了";
 "Ready in Settings" = "設定で準備完了";
+"Ready to connect" = "接続の準備完了";
 "Reconnecting…" = "再接続中…";
 "Relaxed" = "ゆっくり";
 "Remove Pairing" = "ペアリングを削除";
@@ -409,6 +420,7 @@
 "The code was not accepted. Start pairing again and enter the new code." = "コードが受け付けられませんでした。ペアリングを再開し、新しいコードを入力してください。";
 "The configured service retains reports for the period below. The supplied backend does not persist connection IP addresses." = "設定されたサービスは以下の期間レポートを保管します。付属バックエンドは接続IPアドレスを保存しません。";
 "The connection could not be recovered. Resume the session or restore the real location." = "接続を復旧できませんでした。セッションを再開するか、実際の位置を復元してください。";
+"The connection ended during pairing verification. Keep LocalDevVPN connected and try again." = "ペアリングの確認中に接続が切れました。LocalDevVPNを接続したまま、もう一度お試しください。";
 "The connection was interrupted. Reopen the app to recover the route." = "接続が中断されました。アプリを開き直してルートを復旧してください。";
 "The developer service replied recently. The active session was not changed by this check." = "開発者サービスから最近応答がありました。この確認でアクティブなセッションは変更されていません。";
 "The discovered device did not match the paired iPhone." = "検出されたデバイスがペアリング済みiPhoneと一致しません。";
@@ -419,6 +431,8 @@
 "The iPhone could not finish pairing. Please try again." = "ペアリングを完了できませんでした。再試行してください。";
 "The iPhone ended the active location session. Reconnect to restore the real location." = "iPhoneが位置セッションを終了しました。再接続して実際の位置を復元してください。";
 "The iPhone ended the pairing connection. Start pairing again when you are ready." = "iPhoneがペアリング接続を終了しました。準備ができたら再試行してください。";
+"The iPhone rejected the saved pairing. Open Device Setup and pair this iPhone again." = "iPhoneが保存済みのペアリングを拒否しました。「デバイス設定」を開き、このiPhoneをもう一度ペアリングしてください。";
+"The iPhone returned an unexpected pairing response. The existing pairing was kept. Reconnect LocalDevVPN and try again." = "iPhoneから予期しないペアリング応答が返されました。既存のペアリングは保持されています。LocalDevVPNに再接続して、もう一度お試しください。";
 "The iPhone returned an unrecognized location response; the result is not confirmed." = "iPhoneが不明な位置応答を返しました。結果は未確認です。";
 "The local developer connection is not reachable yet." = "ローカルの開発者接続にまだ到達できません。";
 "The location session was stopped." = "位置セッションが停止されました。";
@@ -430,6 +444,7 @@
 "The pairing file's public and private keys do not match." = "ペアリングファイルの公開鍵と秘密鍵が一致しません。";
 "The pairing record could not be stored securely (Keychain error %d)." = "ペアリング記録を安全に保存できませんでした（キーチェーンエラー%d）。";
 "The pairing record is generated or checked on this iPhone, then stored only in its Keychain. Wayfarer does not upload it." = "ペアリング記録はこのiPhoneで生成または確認され、キーチェーンにのみ保存されます。Wayfarerがアップロードすることはありません。";
+"The pairing record is saved. Start a connection to check whether this iPhone still accepts it." = "ペアリング記録は保存されています。接続を開始して、このiPhoneが引き続きその記録を受け入れるか確認してください。";
 "The pairing task expired. Keep Wayfarer open and try pairing again." = "ペアリング処理の期限が切れました。Wayfarerを開いたまま再試行してください。";
 "The pairing timer starts only when you tap Begin Pairing. Choose Pair with Wayfarer in Settings and enter the six-digit code shown by Wayfarer." = "「ペアリングを開始」をタップしてから制限時間が始まります。設定で「Wayfarerとペアリング」を選び、Wayfarerに表示された6桁のコードを入力してください。";
 "The remaining route could not be prepared." = "残りのルートを準備できませんでした。";
@@ -468,9 +483,11 @@
 "Try Pairing Again" = "ペアリングを再試行";
 "Turn Mobile Data Back On" = "モバイルデータをオンに戻す";
 "Turn Mobile Data Off" = "モバイルデータをオフにする";
+"Turn on Developer Mode in iPhone Settings, then try connecting again." = "iPhoneの設定でデベロッパモードを有効にしてから、もう一度接続してください。";
 "Turning sharing off stops new reports, cancels pending usage requests and deletes the local random identity. Enabling it again creates a new identity. It cannot withdraw anonymous events already received." = "共有をオフにすると新規送信を停止し、保留中のリクエストを取り消してローカルのランダムIDを削除します。再度オンにすると新しいIDになります。受信済みの匿名イベントは撤回できません。";
 "Undo" = "取り消す";
 "Units" = "単位";
+"Unlock this iPhone, keep Wayfarer open, and try connecting again." = "このiPhoneのロックを解除し、Wayfarerを開いたまま、もう一度接続してください。";
 "Update Location" = "位置を更新";
 "Update checks are not configured for this build." = "このビルドでは更新確認が未設定です。";
 "Updates" = "アップデート";
@@ -503,6 +520,7 @@
 "Wayfarer found an outdated device announcement. Toggle LocalDevVPN off and on, then try again." = "古いデバイス通知が見つかりました。LocalDevVPNをオフにして再度オンにし、再試行してください。";
 "Wayfarer has not found LocalDevVPN's device connection yet." = "WayfarerはLocalDevVPNのデバイス接続をまだ検出していません。";
 "Wayfarer is already changing the connection. Let it finish, then run the check again." = "Wayfarerが接続を変更しています。完了を待って再確認してください。";
+"Wayfarer is connected to this iPhone." = "WayfarerはこのiPhoneに接続されています。";
 "Wayfarer is controlling the session." = "Wayfarerがセッションを制御しています。";
 "Wayfarer is preparing the secure device session." = "Wayfarerは安全なデバイスセッションを準備中です。";
 "Wayfarer is visible to the iOS pairing screen." = "iOSのペアリング画面にWayfarerが表示されています。";
@@ -518,6 +536,7 @@
 "West" = "西";
 "What Is Shared" = "共有される内容";
 "When a first-party service is configured, one bodyless request after onboarding estimates aggregate installs by country. This is separate from the optional usage toggle. No installation identifier or location is sent. The server derives approximate country from the connection IP and stores only aggregate totals." = "自社サービス設定時、初期設定後に本文のないリクエストを1回送り、国別のインストール数を集計します。任意の使用統計とは別です。IDや位置は送らず、サーバーは接続IPから国を推定し合計のみ保存します。";
+"Your existing pairing is replaced only after the new pairing succeeds. Interrupted sessions are kept." = "新しいペアリングが成功した後にのみ、既存のペアリングが置き換えられます。中断されたセッションは保持されます。";
 "Your pairing record and local choices will be removed. You will return to the welcome screen." = "ペアリング記録とローカル設定が削除され、ようこそ画面に戻ります。";
 "Your real location is not available yet." = "実際の位置はまだ取得できません。";
 "You’re using the latest version." = "最新バージョンを使用しています。";

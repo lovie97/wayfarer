@@ -18,9 +18,11 @@ case "$DESTINATION" in
     mkdir -p "$STAGING_DIR/Payload"
     ditto "$BUILD_ROOT/Wayfarer.xcarchive/Products/Applications/Wayfarer.app" "$STAGING_DIR/Payload/Wayfarer.app"
     /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$STAGING_DIR/Payload/Wayfarer.app/Info.plist"
-    ditto -c -k --sequesterRsrc --keepParent "$STAGING_DIR/Payload" "$BUILD_ROOT/Wayfarer-0.1.0-unsigned.ipa"
-    shasum -a 256 "$BUILD_ROOT/Wayfarer-0.1.0-unsigned.ipa" > "$BUILD_ROOT/Wayfarer-0.1.0-unsigned.ipa.sha256"
-    print "Unsigned package: $BUILD_ROOT/Wayfarer-0.1.0-unsigned.ipa"
+    WAYFARER_APP_VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$STAGING_DIR/Payload/Wayfarer.app/Info.plist")"
+    WAYFARER_IPA_PATH="$BUILD_ROOT/Wayfarer-${WAYFARER_APP_VERSION}-unsigned.ipa"
+    ditto -c -k --sequesterRsrc --keepParent "$STAGING_DIR/Payload" "$WAYFARER_IPA_PATH"
+    shasum -a 256 "$WAYFARER_IPA_PATH" > "$WAYFARER_IPA_PATH.sha256"
+    print "Unsigned package: $WAYFARER_IPA_PATH"
     ;;
   *) print -u2 'Usage: scripts/build.sh simulator|device'; exit 2 ;;
 esac

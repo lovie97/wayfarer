@@ -1,0 +1,211 @@
+{
+  "Ready to connect": {
+    "de": "Bereit zum Verbinden",
+    "fr": "Prêt à se connecter",
+    "es": "Listo para conectar",
+    "he": "מוכן להתחברות",
+    "ar": "جاهز للاتصال",
+    "zh-Hans": "已准备好连接",
+    "zh-Hant": "已準備好連線",
+    "ja": "接続の準備完了",
+    "vi": "Sẵn sàng kết nối"
+  },
+  "The iPhone rejected the saved pairing. Open Device Setup and pair this iPhone again.": {
+    "de": "Das iPhone hat die gespeicherte Kopplung abgelehnt. Öffne die Geräteeinrichtung und kopple dieses iPhone erneut.",
+    "fr": "L’iPhone a rejeté le jumelage enregistré. Ouvrez Configuration de l’appareil et jumelez à nouveau cet iPhone.",
+    "es": "El iPhone rechazó el enlace guardado. Abre Configuración del dispositivo y vuelve a enlazar este iPhone.",
+    "he": "ה-iPhone דחה את הקישור השמור. פתחו את הגדרת המכשיר וקשרו את ה-iPhone הזה שוב.",
+    "ar": "رفض iPhone الاقتران المحفوظ. افتح إعداد الجهاز وأقرن هذا الـ iPhone من جديد.",
+    "zh-Hans": "iPhone 拒绝了已保存的配对。请打开“设备设置”，重新配对此 iPhone。",
+    "zh-Hant": "iPhone 拒絕了已儲存的配對。請開啟「裝置設定」，重新配對此 iPhone。",
+    "ja": "iPhoneが保存済みのペアリングを拒否しました。「デバイス設定」を開き、このiPhoneをもう一度ペアリングしてください。",
+    "vi": "iPhone đã từ chối bản ghi ghép đôi đã lưu. Mở Thiết lập thiết bị và ghép đôi lại iPhone này."
+  },
+  "The connection ended during pairing verification. Keep LocalDevVPN connected and try again.": {
+    "de": "Die Verbindung wurde während der Kopplungsprüfung beendet. Lass LocalDevVPN verbunden und versuche es erneut.",
+    "fr": "La connexion a été interrompue pendant la vérification du jumelage. Gardez LocalDevVPN connecté et réessayez.",
+    "es": "La conexión se interrumpió durante la verificación del enlace. Mantén LocalDevVPN conectado e inténtalo de nuevo.",
+    "he": "החיבור הסתיים במהלך אימות הקישור. השאירו את LocalDevVPN מחובר ונסו שוב.",
+    "ar": "انقطع الاتصال أثناء التحقق من الاقتران. أبقِ LocalDevVPN متصلًا وحاول مرة أخرى.",
+    "zh-Hans": "连接在配对验证期间中断。请保持 LocalDevVPN 连接并重试。",
+    "zh-Hant": "連線在配對驗證期間中斷。請保持 LocalDevVPN 連線並重試。",
+    "ja": "ペアリングの確認中に接続が切れました。LocalDevVPNを接続したまま、もう一度お試しください。",
+    "vi": "Kết nối đã ngắt trong khi xác minh ghép đôi. Giữ LocalDevVPN kết nối và thử lại."
+  },
+  "Pairing verification took too long. Keep LocalDevVPN connected and try again.": {
+    "de": "Die Kopplungsprüfung hat zu lange gedauert. Lass LocalDevVPN verbunden und versuche es erneut.",
+    "fr": "La vérification du jumelage a pris trop de temps. Gardez LocalDevVPN connecté et réessayez.",
+    "es": "La verificación del enlace tardó demasiado. Mantén LocalDevVPN conectado e inténtalo de nuevo.",
+    "he": "אימות הקישור ארך זמן רב מדי. השאירו את LocalDevVPN מחובר ונסו שוב.",
+    "ar": "استغرق التحقق من الاقتران وقتًا طويلًا. أبقِ LocalDevVPN متصلًا وحاول مرة أخرى.",
+    "zh-Hans": "配对验证超时。请保持 LocalDevVPN 连接并重试。",
+    "zh-Hant": "配對驗證逾時。請保持 LocalDevVPN 連線並重試。",
+    "ja": "ペアリングの確認がタイムアウトしました。LocalDevVPNを接続したまま、もう一度お試しください。",
+    "vi": "Xác minh ghép đôi mất quá nhiều thời gian. Giữ LocalDevVPN kết nối và thử lại."
+  },
+  "Unlock this iPhone, keep Wayfarer open, and try connecting again.": {
+    "de": "Entsperre dieses iPhone, lass Wayfarer geöffnet und versuche erneut, eine Verbindung herzustellen.",
+    "fr": "Déverrouillez cet iPhone, gardez Wayfarer ouvert et réessayez de vous connecter.",
+    "es": "Desbloquea este iPhone, mantén Wayfarer abierto e intenta conectarte de nuevo.",
+    "he": "בטלו את הנעילה של ה-iPhone הזה, השאירו את Wayfarer פתוח ונסו להתחבר שוב.",
+    "ar": "افتح قفل هذا الـ iPhone، وأبقِ Wayfarer مفتوحًا، ثم حاول الاتصال من جديد.",
+    "zh-Hans": "请解锁此 iPhone，保持 Wayfarer 打开，然后重新连接。",
+    "zh-Hant": "請解鎖此 iPhone，保持 Wayfarer 開啟，然後重新連線。",
+    "ja": "このiPhoneのロックを解除し、Wayfarerを開いたまま、もう一度接続してください。",
+    "vi": "Mở khóa iPhone này, giữ Wayfarer mở và thử kết nối lại."
+  },
+  "Turn on Developer Mode in iPhone Settings, then try connecting again.": {
+    "de": "Aktiviere den Entwicklermodus in den iPhone-Einstellungen und versuche erneut, eine Verbindung herzustellen.",
+    "fr": "Activez le Mode développeur dans les Réglages de l’iPhone, puis réessayez de vous connecter.",
+    "es": "Activa el Modo de desarrollador en Ajustes del iPhone y vuelve a intentar conectarte.",
+    "he": "הפעילו מצב מפתח בהגדרות ה-iPhone, ואז נסו להתחבר שוב.",
+    "ar": "فعّل نمط المطور في إعدادات iPhone، ثم حاول الاتصال من جديد.",
+    "zh-Hans": "请在 iPhone 的“设置”中开启“开发者模式”，然后重新连接。",
+    "zh-Hant": "請在 iPhone 的「設定」中開啟「開發者模式」，然後重新連線。",
+    "ja": "iPhoneの設定でデベロッパモードを有効にしてから、もう一度接続してください。",
+    "vi": "Bật Chế độ nhà phát triển trong Cài đặt của iPhone, rồi thử kết nối lại."
+  },
+  "The iPhone returned an unexpected pairing response. The existing pairing was kept. Reconnect LocalDevVPN and try again.": {
+    "de": "Das iPhone hat eine unerwartete Kopplungsantwort gesendet. Die bestehende Kopplung wurde beibehalten. Verbinde LocalDevVPN erneut und versuche es noch einmal.",
+    "fr": "L’iPhone a renvoyé une réponse de jumelage inattendue. Le jumelage existant a été conservé. Reconnectez LocalDevVPN et réessayez.",
+    "es": "El iPhone devolvió una respuesta de enlace inesperada. Se conservó el enlace existente. Vuelve a conectar LocalDevVPN e inténtalo de nuevo.",
+    "he": "ה-iPhone החזיר תגובת קישור לא צפויה. הקישור הקיים נשמר. חברו מחדש את LocalDevVPN ונסו שוב.",
+    "ar": "أرسل iPhone استجابة غير متوقعة للاقتران. تم الاحتفاظ بالاقتران الحالي. أعد توصيل LocalDevVPN وحاول مرة أخرى.",
+    "zh-Hans": "iPhone 返回了意外的配对响应。现有配对已保留。请重新连接 LocalDevVPN 后重试。",
+    "zh-Hant": "iPhone 傳回了非預期的配對回應。現有配對已保留。請重新連接 LocalDevVPN 後重試。",
+    "ja": "iPhoneから予期しないペアリング応答が返されました。既存のペアリングは保持されています。LocalDevVPNに再接続して、もう一度お試しください。",
+    "vi": "iPhone trả về phản hồi ghép đôi không mong đợi. Bản ghi ghép đôi hiện có đã được giữ lại. Kết nối lại LocalDevVPN và thử lại."
+  },
+  "Pairing saved": {
+    "de": "Kopplung gespeichert",
+    "fr": "Jumelage enregistré",
+    "es": "Enlace guardado",
+    "he": "הקישור נשמר",
+    "ar": "تم حفظ الاقتران",
+    "zh-Hans": "配对已保存",
+    "zh-Hant": "配對已儲存",
+    "ja": "ペアリングを保存済み",
+    "vi": "Đã lưu ghép đôi"
+  },
+  "Connection needs attention": {
+    "de": "Verbindung erfordert Aufmerksamkeit",
+    "fr": "La connexion nécessite votre attention",
+    "es": "La conexión requiere atención",
+    "he": "החיבור דורש טיפול",
+    "ar": "الاتصال يحتاج إلى اهتمام",
+    "zh-Hans": "连接需要检查",
+    "zh-Hant": "連線需要檢查",
+    "ja": "接続を確認してください",
+    "vi": "Cần kiểm tra kết nối"
+  },
+  "Connected to this iPhone": {
+    "de": "Mit diesem iPhone verbunden",
+    "fr": "Connecté à cet iPhone",
+    "es": "Conectado a este iPhone",
+    "he": "מחובר ל-iPhone הזה",
+    "ar": "متصل بهذا الـ iPhone",
+    "zh-Hans": "已连接此 iPhone",
+    "zh-Hant": "已連線至此 iPhone",
+    "ja": "このiPhoneに接続済み",
+    "vi": "Đã kết nối với iPhone này"
+  },
+  "Connecting to this iPhone": {
+    "de": "Verbindung mit diesem iPhone wird hergestellt",
+    "fr": "Connexion à cet iPhone",
+    "es": "Conectando con este iPhone",
+    "he": "מתחבר ל-iPhone הזה",
+    "ar": "جارٍ الاتصال بهذا الـ iPhone",
+    "zh-Hans": "正在连接此 iPhone",
+    "zh-Hant": "正在連線至此 iPhone",
+    "ja": "このiPhoneに接続中",
+    "vi": "Đang kết nối với iPhone này"
+  },
+  "The pairing record is saved. Start a connection to check whether this iPhone still accepts it.": {
+    "de": "Der Kopplungsdatensatz ist gespeichert. Stelle eine Verbindung her, um zu prüfen, ob dieses iPhone ihn noch akzeptiert.",
+    "fr": "L’enregistrement de jumelage est sauvegardé. Lancez une connexion pour vérifier si cet iPhone l’accepte toujours.",
+    "es": "El registro de enlace está guardado. Inicia una conexión para comprobar si este iPhone todavía lo acepta.",
+    "he": "רשומת הקישור נשמרה. התחילו חיבור כדי לבדוק אם ה-iPhone הזה עדיין מקבל אותה.",
+    "ar": "تم حفظ سجل الاقتران. ابدأ الاتصال للتحقق مما إذا كان هذا الـ iPhone لا يزال يقبله.",
+    "zh-Hans": "配对记录已保存。请发起连接，以检查此 iPhone 是否仍接受该记录。",
+    "zh-Hant": "配對紀錄已儲存。請開始連線，以檢查此 iPhone 是否仍接受該紀錄。",
+    "ja": "ペアリング記録は保存されています。接続を開始して、このiPhoneが引き続きその記録を受け入れるか確認してください。",
+    "vi": "Bản ghi ghép đôi đã được lưu. Bắt đầu kết nối để kiểm tra xem iPhone này còn chấp nhận bản ghi đó hay không."
+  },
+  "Wayfarer is connected to this iPhone.": {
+    "de": "Wayfarer ist mit diesem iPhone verbunden.",
+    "fr": "Wayfarer est connecté à cet iPhone.",
+    "es": "Wayfarer está conectado a este iPhone.",
+    "he": "Wayfarer מחובר ל-iPhone הזה.",
+    "ar": "Wayfarer متصل بهذا الـ iPhone.",
+    "zh-Hans": "Wayfarer 已连接此 iPhone。",
+    "zh-Hant": "Wayfarer 已連線至此 iPhone。",
+    "ja": "WayfarerはこのiPhoneに接続されています。",
+    "vi": "Wayfarer đã kết nối với iPhone này."
+  },
+  "Checking the saved pairing with this iPhone.": {
+    "de": "Die gespeicherte Kopplung wird mit diesem iPhone geprüft.",
+    "fr": "Vérification du jumelage enregistré auprès de cet iPhone.",
+    "es": "Comprobando el enlace guardado con este iPhone.",
+    "he": "בודק את הקישור השמור מול ה-iPhone הזה.",
+    "ar": "جارٍ التحقق من الاقتران المحفوظ مع هذا الـ iPhone.",
+    "zh-Hans": "正在向此 iPhone 验证已保存的配对。",
+    "zh-Hant": "正在向此 iPhone 驗證已儲存的配對。",
+    "ja": "このiPhoneで保存済みのペアリングを確認しています。",
+    "vi": "Đang kiểm tra bản ghi ghép đôi đã lưu với iPhone này."
+  },
+  "Pair This iPhone Again": {
+    "de": "Dieses iPhone erneut koppeln",
+    "fr": "Jumeler à nouveau cet iPhone",
+    "es": "Volver a enlazar este iPhone",
+    "he": "קישור ה-iPhone הזה מחדש",
+    "ar": "إقران هذا الـ iPhone من جديد",
+    "zh-Hans": "重新配对此 iPhone",
+    "zh-Hant": "重新配對此 iPhone",
+    "ja": "このiPhoneを再ペアリング",
+    "vi": "Ghép đôi lại iPhone này"
+  },
+  "Your existing pairing is replaced only after the new pairing succeeds. Interrupted sessions are kept.": {
+    "de": "Die bestehende Kopplung wird erst ersetzt, wenn die neue Kopplung erfolgreich ist. Unterbrochene Sitzungen bleiben erhalten.",
+    "fr": "Votre jumelage existant n’est remplacé qu’une fois le nouveau jumelage réussi. Les sessions interrompues sont conservées.",
+    "es": "El enlace existente solo se reemplaza cuando el nuevo enlace se completa correctamente. Se conservan las sesiones interrumpidas.",
+    "he": "הקישור הקיים יוחלף רק לאחר שהקישור החדש יצליח. הפעלות שנקטעו נשמרות.",
+    "ar": "لن يُستبدل الاقتران الحالي إلا بعد نجاح الاقتران الجديد. يتم الاحتفاظ بالجلسات المنقطعة.",
+    "zh-Hans": "只有新配对成功后，才会替换现有配对。已中断的会话将会保留。",
+    "zh-Hant": "只有新配對成功後，才會取代現有配對。已中斷的階段將會保留。",
+    "ja": "新しいペアリングが成功した後にのみ、既存のペアリングが置き換えられます。中断されたセッションは保持されます。",
+    "vi": "Bản ghi ghép đôi hiện có chỉ được thay thế sau khi ghép đôi mới thành công. Các phiên bị gián đoạn được giữ lại."
+  },
+  "First-time pairing needs your confirmation in iPhone Settings. Installing Wayfarer or SideStore does not complete that step.": {
+    "de": "Die erste Kopplung erfordert deine Bestätigung in den iPhone-Einstellungen. Durch die Installation von Wayfarer oder SideStore wird dieser Schritt nicht abgeschlossen.",
+    "fr": "Le premier jumelage nécessite votre confirmation dans les Réglages de l’iPhone. L’installation de Wayfarer ou de SideStore ne remplace pas cette étape.",
+    "es": "El primer enlace requiere tu confirmación en Ajustes del iPhone. Instalar Wayfarer o SideStore no completa ese paso.",
+    "he": "הקישור הראשון דורש אישור בהגדרות ה-iPhone. התקנת Wayfarer או SideStore אינה משלימה את השלב הזה.",
+    "ar": "يتطلب الاقتران لأول مرة تأكيدك في إعدادات iPhone. تثبيت Wayfarer أو SideStore لا يُكمل هذه الخطوة.",
+    "zh-Hans": "首次配对需要你在 iPhone 的“设置”中确认。安装 Wayfarer 或 SideStore 并不意味着已完成此步骤。",
+    "zh-Hant": "首次配對需要你在 iPhone 的「設定」中確認。安裝 Wayfarer 或 SideStore 並不表示已完成此步驟。",
+    "ja": "初回のペアリングにはiPhoneの設定での確認が必要です。WayfarerやSideStoreをインストールしただけでは、この手順は完了しません。",
+    "vi": "Lần ghép đôi đầu tiên cần bạn xác nhận trong Cài đặt của iPhone. Cài đặt Wayfarer hoặc SideStore không hoàn tất bước này."
+  },
+  "Open Device Setup": {
+    "de": "Geräteeinrichtung öffnen",
+    "fr": "Ouvrir Configuration de l’appareil",
+    "es": "Abrir Configuración del dispositivo",
+    "he": "פתיחת הגדרת המכשיר",
+    "ar": "فتح إعداد الجهاز",
+    "zh-Hans": "打开设备设置",
+    "zh-Hant": "開啟裝置設定",
+    "ja": "デバイス設定を開く",
+    "vi": "Mở Thiết lập thiết bị"
+  },
+  "After pairing, return here to restore your real location or resume the session.": {
+    "de": "Kehre nach der Kopplung hierher zurück, um deinen tatsächlichen Standort wiederherzustellen oder die Sitzung fortzusetzen.",
+    "fr": "Après le jumelage, revenez ici pour rétablir votre position réelle ou reprendre la session.",
+    "es": "Después del enlace, vuelve aquí para restaurar tu ubicación real o reanudar la sesión.",
+    "he": "לאחר הקישור, חזרו לכאן כדי לשחזר את המיקום האמיתי או להמשיך את ההפעלה.",
+    "ar": "بعد الاقتران، عُد إلى هنا لاستعادة موقعك الحقيقي أو استئناف الجلسة.",
+    "zh-Hans": "配对后，请返回此处恢复真实位置或继续会话。",
+    "zh-Hant": "配對後，請返回此處恢復真實位置或繼續階段。",
+    "ja": "ペアリング後、ここに戻って実際の位置を復元するか、セッションを再開してください。",
+    "vi": "Sau khi ghép đôi, quay lại đây để khôi phục vị trí thực của bạn hoặc tiếp tục phiên."
+  }
+}

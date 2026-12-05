@@ -14,6 +14,7 @@
 "Add to favourites" = "加入喜好項目";
 "After a confirmed clear, other apps may briefly show a cached position while iOS obtains a fresh real location." = "確認清除後，iOS 取得新的真實位置期間，其他App可能短暫顯示快取位置。";
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "中斷後，您可以繼續階段、還原真實位置，或確認真實位置已經恢復。啟動 Wayfarer 不會自動繼續任何階段。";
+"After pairing, return here to restore your real location or resume the session." = "配對後，請返回此處恢復真實位置或繼續階段。";
 "Allow Location access in Settings to show your real position." = "請在設定中允許位置存取，以顯示真實位置。";
 "Appearance" = "外觀";
 "Area" = "區域";
@@ -35,6 +36,7 @@
 "Check for Updates" = "檢查更新";
 "Check the connection without changing location. Inspect accepted updates and restoration status. Review diagnostics before sharing." = "檢查連線而不改變位置。查看已接受的更新與還原狀態，並在分享前檢查診斷資訊。";
 "Checking pairing file" = "正在檢查配對檔案";
+"Checking the saved pairing with this iPhone." = "正在向此 iPhone 驗證已儲存的配對。";
 "Checking this iPhone" = "正在檢查此 iPhone";
 "Checks stable releases by version. Drafts and prereleases are ignored. Automatic checks run at most once a day when a release feed is configured." = "依版本檢查穩定發佈，忽略草稿與預先發佈版本。設定發佈來源後，自動檢查最多每天一次。";
 "Choose Pair with Wayfarer in Settings" = "在「設定」中選擇「與 Wayfarer 配對」";
@@ -61,15 +63,18 @@
 "Confirm Stop & Restore and keep Wayfarer open until the result is known. Other apps may need a fresh location sample to show the real position." = "確認「停止並還原」，並保持 Wayfarer 開啟直到結果確定。其他 App 可能需要新的位置讀數才能顯示真實位置。";
 "Connect LocalDevVPN" = "連接 LocalDevVPN";
 "Connect your physical iPhone to create the pairing, or import an existing file." = "使用實體 iPhone 建立配對，或匯入現有檔案。";
+"Connected to this iPhone" = "已連線至此 iPhone";
 "Connecting" = "正在連線";
 "Connecting to %@…" = "正在連線到 %@…";
 "Connecting to restore real location" = "正在連線以還原真實位置";
+"Connecting to this iPhone" = "正在連線至此 iPhone";
 "Connecting…" = "正在連線…";
 "Connection Check" = "連線檢查";
 "Connection Health" = "連線狀況";
 "Connection error" = "連線錯誤";
 "Connection interrupted; retrying from the last accepted location" = "連線已中斷；正在從最後確認的位置重試";
 "Connection is ready" = "連線已就緒";
+"Connection needs attention" = "連線需要檢查";
 "Connection recovery stopped; restoration not confirmed" = "連線復原已停止；位置還原尚未確認";
 "Connection status: %@" = "連線狀態：%@";
 "Continue" = "繼續";
@@ -136,6 +141,7 @@
 "Finding this iPhone" = "正在尋找此 iPhone";
 "Finish in Settings" = "在「設定」中完成";
 "Finishing pairing" = "正在完成配對";
+"First-time pairing needs your confirmation in iPhone Settings. Installing Wayfarer or SideStore does not complete that step." = "首次配對需要你在 iPhone 的「設定」中確認。安裝 Wayfarer 或 SideStore 並不表示已完成此步驟。";
 "Fixed Location" = "固定位置";
 "Fixed activity counts for onboarding, pairing and location sessions" = "介紹、配對與位置工作階段的固定活動計數";
 "Fixed failure stage and recovery categories" = "固定的失敗階段與復原類別";
@@ -233,6 +239,7 @@
 "Off by default. Never includes locations, searches, routes, pairing data or personal information." = "預設關閉。絕不包含位置、搜尋、路線、配對資料或個人資訊。";
 "On-device pairing requires a physical iPhone running iOS 27 or later." = "裝置端配對需要執行 iOS 27 或更新版本的實體 iPhone。";
 "Online feedback is not configured for this build. You can save a report in Connection Health." = "此組建未設定線上意見回饋。你可以在「連線狀況」中儲存報告。";
+"Open Device Setup" = "開啟裝置設定";
 "Open LocalDevVPN" = "開啟 LocalDevVPN";
 "Open LocalDevVPN in App Store" = "在 App Store 開啟 LocalDevVPN";
 "Open Settings › Privacy & Security › Developer Mode and leave that screen ready. Then return here to begin pairing." = "開啟「設定」›「隱私權與安全性」›「開發者模式」，並讓該頁面保持就緒。然後返回此處開始配對。";
@@ -248,6 +255,7 @@
 "Other VPNs" = "其他 VPN";
 "Page %lld of %lld" = "第 %lld 頁，共 %lld 頁";
 "Pair This iPhone" = "配對此 iPhone";
+"Pair This iPhone Again" = "重新配對此 iPhone";
 "Pair this iPhone before restoring its real location." = "請先配對此 iPhone，再還原真實位置。";
 "Pair this iPhone before resuming or restoring the session." = "請先配對此 iPhone，再繼續或恢復工作階段。";
 "Pair this iPhone before starting a route." = "開始路線前請先配對此 iPhone。";
@@ -265,7 +273,9 @@
 "Pairing file ready" = "配對檔案已就緒";
 "Pairing problem" = "配對問題";
 "Pairing required" = "需要配對";
+"Pairing saved" = "配對已儲存";
 "Pairing took too long. Please try again." = "配對耗時過長。請重試。";
+"Pairing verification took too long. Keep LocalDevVPN connected and try again." = "配對驗證逾時。請保持 LocalDevVPN 連線並重試。";
 "Pairing was cancelled." = "配對已取消。";
 "Pause" = "暫停";
 "Paused" = "已暫停";
@@ -289,6 +299,7 @@
 "Private by design" = "注重隱私";
 "Ready" = "就緒";
 "Ready in Settings" = "已在「設定」中就緒";
+"Ready to connect" = "已準備好連線";
 "Reconnecting…" = "正在重新連線…";
 "Relaxed" = "悠閒";
 "Remove Pairing" = "移除配對";
@@ -409,6 +420,7 @@
 "The code was not accepted. Start pairing again and enter the new code." = "代碼未被接受。請重新開始配對並輸入新代碼。";
 "The configured service retains reports for the period below. The supplied backend does not persist connection IP addresses." = "設定的服務會在以下期限內保留報告。提供的後端不會持續儲存連線 IP 位址。";
 "The connection could not be recovered. Resume the session or restore the real location." = "無法復原連線。請繼續階段或還原真實位置。";
+"The connection ended during pairing verification. Keep LocalDevVPN connected and try again." = "連線在配對驗證期間中斷。請保持 LocalDevVPN 連線並重試。";
 "The connection was interrupted. Reopen the app to recover the route." = "連線已中斷，請重新開啟 App 以恢復路線。";
 "The developer service replied recently. The active session was not changed by this check." = "開發者服務最近已回應。本次檢查未變更作用中的階段。";
 "The discovered device did not match the paired iPhone." = "發現的裝置與已配對的 iPhone 不符。";
@@ -419,6 +431,8 @@
 "The iPhone could not finish pairing. Please try again." = "iPhone 無法完成配對。請重試。";
 "The iPhone ended the active location session. Reconnect to restore the real location." = "iPhone 已結束作用中的位置階段。請重新連線以還原真實位置。";
 "The iPhone ended the pairing connection. Start pairing again when you are ready." = "iPhone 已結束配對連線。準備好後請重新配對。";
+"The iPhone rejected the saved pairing. Open Device Setup and pair this iPhone again." = "iPhone 拒絕了已儲存的配對。請開啟「裝置設定」，重新配對此 iPhone。";
+"The iPhone returned an unexpected pairing response. The existing pairing was kept. Reconnect LocalDevVPN and try again." = "iPhone 傳回了非預期的配對回應。現有配對已保留。請重新連接 LocalDevVPN 後重試。";
 "The iPhone returned an unrecognized location response; the result is not confirmed." = "iPhone 傳回了無法識別的位置回應；結果尚未確認。";
 "The local developer connection is not reachable yet." = "本機開發者連線暫時無法連上。";
 "The location session was stopped." = "位置階段已停止。";
@@ -430,6 +444,7 @@
 "The pairing file's public and private keys do not match." = "配對檔案的公鑰與私鑰不符。";
 "The pairing record could not be stored securely (Keychain error %d)." = "無法安全儲存配對記錄（鑰匙圈錯誤 %d）。";
 "The pairing record is generated or checked on this iPhone, then stored only in its Keychain. Wayfarer does not upload it." = "配對記錄在此 iPhone 上產生或檢查，然後僅儲存在其鑰匙圈中。Wayfarer 不會上傳該記錄。";
+"The pairing record is saved. Start a connection to check whether this iPhone still accepts it." = "配對紀錄已儲存。請開始連線，以檢查此 iPhone 是否仍接受該紀錄。";
 "The pairing task expired. Keep Wayfarer open and try pairing again." = "配對工作已逾時。請保持 Wayfarer 開啟並重新配對。";
 "The pairing timer starts only when you tap Begin Pairing. Choose Pair with Wayfarer in Settings and enter the six-digit code shown by Wayfarer." = "只有點一下「開始配對」後才會啟動計時。在「設定」中選擇「與 Wayfarer 配對」，然後輸入 Wayfarer 顯示的六位代碼。";
 "The remaining route could not be prepared." = "無法準備剩餘路線。";
@@ -468,9 +483,11 @@
 "Try Pairing Again" = "重新配對";
 "Turn Mobile Data Back On" = "重新開啟行動數據";
 "Turn Mobile Data Off" = "關閉行動數據";
+"Turn on Developer Mode in iPhone Settings, then try connecting again." = "請在 iPhone 的「設定」中開啟「開發者模式」，然後重新連線。";
 "Turning sharing off stops new reports, cancels pending usage requests and deletes the local random identity. Enabling it again creates a new identity. It cannot withdraw anonymous events already received." = "關閉分享會停止新報告、取消待處理的使用請求，並刪除本機隨機識別碼。重新啟用會產生新識別碼。無法撤回已收到的匿名事件。";
 "Undo" = "復原";
 "Units" = "單位";
+"Unlock this iPhone, keep Wayfarer open, and try connecting again." = "請解鎖此 iPhone，保持 Wayfarer 開啟，然後重新連線。";
 "Update Location" = "更新位置";
 "Update checks are not configured for this build." = "此組建未設定更新檢查。";
 "Updates" = "更新";
@@ -503,6 +520,7 @@
 "Wayfarer found an outdated device announcement. Toggle LocalDevVPN off and on, then try again." = "Wayfarer 發現了過期的裝置廣播。請關閉並重新開啟 LocalDevVPN 後重試。";
 "Wayfarer has not found LocalDevVPN's device connection yet." = "Wayfarer 尚未找到 LocalDevVPN 的裝置連線。";
 "Wayfarer is already changing the connection. Let it finish, then run the check again." = "Wayfarer 正在變更連線。請等待完成後重新檢查。";
+"Wayfarer is connected to this iPhone." = "Wayfarer 已連線至此 iPhone。";
 "Wayfarer is controlling the session." = "Wayfarer 正在控制工作階段。";
 "Wayfarer is preparing the secure device session." = "Wayfarer 正在準備安全的裝置工作階段。";
 "Wayfarer is visible to the iOS pairing screen." = "Wayfarer 已顯示在 iOS 配對頁面中。";
@@ -518,6 +536,7 @@
 "West" = "西";
 "What Is Shared" = "分享的內容";
 "When a first-party service is configured, one bodyless request after onboarding estimates aggregate installs by country. This is separate from the optional usage toggle. No installation identifier or location is sent. The server derives approximate country from the connection IP and stores only aggregate totals." = "設定自有服務後，介紹完成時會傳送一次空請求以估算各國安裝總數。它獨立於選用使用統計開關。不傳送安裝識別碼或位置。伺服器根據連線 IP 推測國家，僅儲存彙總計數。";
+"Your existing pairing is replaced only after the new pairing succeeds. Interrupted sessions are kept." = "只有新配對成功後，才會取代現有配對。已中斷的階段將會保留。";
 "Your pairing record and local choices will be removed. You will return to the welcome screen." = "你的配對紀錄與本機選項將被刪除，並返回歡迎畫面。";
 "Your real location is not available yet." = "真實位置尚無法使用。";
 "You’re using the latest version." = "你正在使用最新版本。";

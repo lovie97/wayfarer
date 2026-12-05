@@ -107,17 +107,36 @@ struct PairingSetupView: View {
                     value: summary.importedAt.formatted(date: .abbreviated, time: .shortened)
                 )
 
+                if appModel.onDevicePairing.isAvailableOnThisDevice {
+                    pairingProgress
+                    if appModel.onDevicePairing.isRunning {
+                        Button("Cancel Pairing", role: .cancel) { appModel.cancelOnDevicePairing() }
+                            .buttonStyle(.bordered)
+                            .disabled(appModel.onDevicePairing.phase == .storing)
+                            .frame(maxWidth: .infinity)
+                    } else {
+                        Button("Pair This iPhone Again") { isPreparingPairing = true }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.large)
+                            .disabled(!appModel.canModifyPairing)
+                            .frame(maxWidth: .infinity)
+                        Text("Your existing pairing is replaced only after the new pairing succeeds. Interrupted sessions are kept.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
                 Button("Replace Pairing File") {
                     isImporting = true
                 }
-                .disabled(isBusy || isSessionActive)
+                .disabled(!appModel.canModifyPairing)
                 .buttonStyle(.bordered)
                 .frame(maxWidth: .infinity)
 
                 Button("Remove Pairing", role: .destructive) {
                     isConfirmingRemoval = true
                 }
-                .disabled(isBusy || isSessionActive)
+                .disabled(!appModel.canModifyPairing || appModel.hasActiveOrPendingSession)
                 .frame(maxWidth: .infinity)
             } else {
                 pairingProgress
@@ -139,7 +158,7 @@ struct PairingSetupView: View {
                         }
                         .buttonStyle(.borderedProminent)
                         .controlSize(.large)
-                        .disabled(isBusy)
+                        .disabled(!appModel.canModifyPairing)
                     }
                 } else {
                     Label("On-device pairing requires a physical iPhone running iOS 27 or later.", systemImage: "iphone")
@@ -154,7 +173,7 @@ struct PairingSetupView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
-                .disabled(isBusy)
+                .disabled(!appModel.canModifyPairing)
             }
         }
     }
@@ -228,6 +247,9 @@ struct PairingSetupView: View {
                 .font(.headline)
 
             requirementRow(number: "1", text: "Pair this iPhone here, or import its existing RPPairing file.")
+            Text("First-time pairing needs your confirmation in iPhone Settings. Installing Wayfarer or SideStore does not complete that step.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
             requirementRow(number: "2", text: "Install LocalDevVPN and switch it on.")
             requirementRow(number: "3", text: "Keep Developer Mode enabled on the iPhone.")
 
@@ -337,19 +359,6 @@ struct PairingSetupView: View {
         return "Pair This iPhone"
     }
 
-    private var isSessionActive: Bool {
-        switch appModel.deviceSession.phase {
-        case .idle, .failed: false
-        default: true
-        }
-    }
-
-    private var isBusy: Bool {
-        appModel.pairingStatus == .checking
-            || appModel.pairingStatus == .importing
-            || appModel.onDevicePairing.isRunning
-    }
-
     private var statusSymbol: String {
         switch appModel.onDevicePairing.phase {
         case .preparing, .waitingForSettings, .showingPIN, .storing, .cancelling:
@@ -363,7 +372,10 @@ struct PairingSetupView: View {
         switch appModel.pairingStatus {
         case .checking, .importing: return "arrow.triangle.2.circlepath"
         case .notPaired: return "iphone.badge.exclamationmark"
-        case .paired: return "checkmark.shield.fill"
+        case .paired:
+            if appModel.pairingConnectionFailure != nil { return "exclamationmark.triangle.fill" }
+            if case .active = appModel.connectionState { return "checkmark.shield.fill" }
+            return "doc.badge.clock"
         case .failed: return "exclamationmark.triangle.fill"
         }
     }
@@ -381,7 +393,10 @@ struct PairingSetupView: View {
         switch appModel.pairingStatus {
         case .checking, .importing: return .blue
         case .notPaired: return .orange
-        case .paired: return .green
+        case .paired:
+            if appModel.pairingConnectionFailure != nil { return .orange }
+            if case .active = appModel.connectionState { return .green }
+            return .blue
         case .failed: return .red
         }
     }
@@ -401,7 +416,13 @@ struct PairingSetupView: View {
         case .checking: return "Checking this iPhone"
         case .importing: return "Checking pairing file"
         case .notPaired: return "Pairing required"
-        case .paired: return "Pairing file ready"
+        case .paired:
+            if appModel.pairingConnectionFailure != nil { return "Connection needs attention" }
+            switch appModel.connectionState {
+            case .active: return "Connected to this iPhone"
+            case .connecting: return "Connecting to this iPhone"
+            default: return "Pairing saved"
+            }
         case .failed: return "Pairing problem"
         }
     }
@@ -434,7 +455,12 @@ struct PairingSetupView: View {
                 ? "Create the pairing securely on this iPhone, or import an existing file."
                 : "Connect your physical iPhone to create the pairing, or import an existing file."
         case .paired:
-            return "Wayfarer can use this record when the LocalDevVPN session layer is connected."
+            if let message = appModel.pairingConnectionFailure { return message }
+            switch appModel.connectionState {
+            case .active: return "Wayfarer is connected to this iPhone."
+            case .connecting: return "Checking the saved pairing with this iPhone."
+            default: return "The pairing record is saved. Start a connection to check whether this iPhone still accepts it."
+            }
         case .failed(let message):
             return message
         }

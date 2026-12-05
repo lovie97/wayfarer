@@ -14,6 +14,7 @@
 "Add to favourites" = "Thêm vào yêu thích";
 "After a confirmed clear, other apps may briefly show a cached position while iOS obtains a fresh real location." = "Sau khi xác nhận xóa mô phỏng, ứng dụng khác có thể tạm hiển thị vị trí lưu đệm trong khi iOS lấy vị trí thật mới.";
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "Sau khi bị gián đoạn, hãy tiếp tục, khôi phục vị trí thật hoặc xác nhận vị trí thật đã trở lại. Mở Wayfarer không bao giờ tự động tiếp tục phiên.";
+"After pairing, return here to restore your real location or resume the session." = "Sau khi ghép đôi, quay lại đây để khôi phục vị trí thực của bạn hoặc tiếp tục phiên.";
 "Allow Location access in Settings to show your real position." = "Cho phép truy cập vị trí trong Cài đặt để hiển thị vị trí thực.";
 "Appearance" = "Giao diện";
 "Area" = "Khu vực";
@@ -35,6 +36,7 @@
 "Check for Updates" = "Kiểm tra cập nhật";
 "Check the connection without changing location. Inspect accepted updates and restoration status. Review diagnostics before sharing." = "Kiểm tra kết nối mà không đổi vị trí. Xem các cập nhật đã được chấp nhận và trạng thái khôi phục. Xem lại chẩn đoán trước khi chia sẻ.";
 "Checking pairing file" = "Đang kiểm tra tệp ghép đôi";
+"Checking the saved pairing with this iPhone." = "Đang kiểm tra bản ghi ghép đôi đã lưu với iPhone này.";
 "Checking this iPhone" = "Đang kiểm tra iPhone này";
 "Checks stable releases by version. Drafts and prereleases are ignored. Automatic checks run at most once a day when a release feed is configured." = "Kiểm tra bản ổn định theo phiên bản, bỏ qua bản nháp và thử nghiệm. Khi cấu hình nguồn, tự động kiểm tra tối đa một lần mỗi ngày.";
 "Choose Pair with Wayfarer in Settings" = "Chọn Ghép đôi với Wayfarer trong Cài đặt";
@@ -61,15 +63,18 @@
 "Confirm Stop & Restore and keep Wayfarer open until the result is known. Other apps may need a fresh location sample to show the real position." = "Xác nhận Dừng và khôi phục, rồi giữ Wayfarer mở cho đến khi có kết quả. Ứng dụng khác có thể cần lấy vị trí mới để hiển thị vị trí thật.";
 "Connect LocalDevVPN" = "Kết nối LocalDevVPN";
 "Connect your physical iPhone to create the pairing, or import an existing file." = "Dùng iPhone thật để tạo ghép đôi hoặc nhập tệp hiện có.";
+"Connected to this iPhone" = "Đã kết nối với iPhone này";
 "Connecting" = "Đang kết nối";
 "Connecting to %@…" = "Đang kết nối tới %@…";
 "Connecting to restore real location" = "Đang kết nối để khôi phục vị trí thật";
+"Connecting to this iPhone" = "Đang kết nối với iPhone này";
 "Connecting…" = "Đang kết nối…";
 "Connection Check" = "Kiểm tra kết nối";
 "Connection Health" = "Tình trạng kết nối";
 "Connection error" = "Lỗi kết nối";
 "Connection interrupted; retrying from the last accepted location" = "Kết nối gián đoạn; thử lại từ vị trí được chấp nhận gần nhất";
 "Connection is ready" = "Kết nối đã sẵn sàng";
+"Connection needs attention" = "Cần kiểm tra kết nối";
 "Connection recovery stopped; restoration not confirmed" = "Đã dừng phục hồi kết nối; chưa xác nhận khôi phục vị trí";
 "Connection status: %@" = "Trạng thái kết nối: %@";
 "Continue" = "Tiếp tục";
@@ -136,6 +141,7 @@
 "Finding this iPhone" = "Đang tìm iPhone này";
 "Finish in Settings" = "Hoàn tất trong Cài đặt";
 "Finishing pairing" = "Đang hoàn tất ghép đôi";
+"First-time pairing needs your confirmation in iPhone Settings. Installing Wayfarer or SideStore does not complete that step." = "Lần ghép đôi đầu tiên cần bạn xác nhận trong Cài đặt của iPhone. Cài đặt Wayfarer hoặc SideStore không hoàn tất bước này.";
 "Fixed Location" = "Vị trí cố định";
 "Fixed activity counts for onboarding, pairing and location sessions" = "Số đếm hoạt động cố định cho giới thiệu, ghép đôi và phiên vị trí";
 "Fixed failure stage and recovery categories" = "Giai đoạn lỗi và nhóm khôi phục cố định";
@@ -233,6 +239,7 @@
 "Off by default. Never includes locations, searches, routes, pairing data or personal information." = "Mặc định tắt. Không bao gồm vị trí, tìm kiếm, tuyến đường, dữ liệu ghép đôi hay thông tin cá nhân.";
 "On-device pairing requires a physical iPhone running iOS 27 or later." = "Ghép đôi trên thiết bị cần iPhone thật chạy iOS 27 trở lên.";
 "Online feedback is not configured for this build. You can save a report in Connection Health." = "Bản dựng này chưa cấu hình phản hồi trực tuyến. Bạn có thể lưu báo cáo trong Tình trạng kết nối.";
+"Open Device Setup" = "Mở Thiết lập thiết bị";
 "Open LocalDevVPN" = "Mở LocalDevVPN";
 "Open LocalDevVPN in App Store" = "Mở LocalDevVPN trong App Store";
 "Open Settings › Privacy & Security › Developer Mode and leave that screen ready. Then return here to begin pairing." = "Mở Cài đặt › Quyền riêng tư & Bảo mật › Chế độ nhà phát triển và để sẵn màn hình đó. Sau đó quay lại đây để bắt đầu ghép đôi.";
@@ -248,6 +255,7 @@
 "Other VPNs" = "VPN khác";
 "Page %lld of %lld" = "Trang %lld trên %lld";
 "Pair This iPhone" = "Ghép đôi iPhone này";
+"Pair This iPhone Again" = "Ghép đôi lại iPhone này";
 "Pair this iPhone before restoring its real location." = "Ghép đôi iPhone trước khi khôi phục vị trí thật.";
 "Pair this iPhone before resuming or restoring the session." = "Ghép đôi iPhone này trước khi tiếp tục hoặc khôi phục phiên.";
 "Pair this iPhone before starting a route." = "Ghép đôi iPhone này trước khi bắt đầu tuyến.";
@@ -265,7 +273,9 @@
 "Pairing file ready" = "Tệp ghép đôi đã sẵn sàng";
 "Pairing problem" = "Sự cố ghép đôi";
 "Pairing required" = "Cần ghép đôi";
+"Pairing saved" = "Đã lưu ghép đôi";
 "Pairing took too long. Please try again." = "Ghép đôi mất quá nhiều thời gian. Hãy thử lại.";
+"Pairing verification took too long. Keep LocalDevVPN connected and try again." = "Xác minh ghép đôi mất quá nhiều thời gian. Giữ LocalDevVPN kết nối và thử lại.";
 "Pairing was cancelled." = "Đã hủy ghép đôi.";
 "Pause" = "Tạm dừng";
 "Paused" = "Đã tạm dừng";
@@ -289,6 +299,7 @@
 "Private by design" = "Thiết kế bảo vệ quyền riêng tư";
 "Ready" = "Sẵn sàng";
 "Ready in Settings" = "Đã sẵn sàng trong Cài đặt";
+"Ready to connect" = "Sẵn sàng kết nối";
 "Reconnecting…" = "Đang kết nối lại…";
 "Relaxed" = "Thong thả";
 "Remove Pairing" = "Xóa ghép đôi";
@@ -409,6 +420,7 @@
 "The code was not accepted. Start pairing again and enter the new code." = "Mã không được chấp nhận. Bắt đầu ghép đôi lại và nhập mã mới.";
 "The configured service retains reports for the period below. The supplied backend does not persist connection IP addresses." = "Dịch vụ đã cấu hình giữ báo cáo trong thời hạn bên dưới. Backend đi kèm không lưu IP kết nối lâu dài.";
 "The connection could not be recovered. Resume the session or restore the real location." = "Không thể phục hồi kết nối. Tiếp tục phiên hoặc khôi phục vị trí thật.";
+"The connection ended during pairing verification. Keep LocalDevVPN connected and try again." = "Kết nối đã ngắt trong khi xác minh ghép đôi. Giữ LocalDevVPN kết nối và thử lại.";
 "The connection was interrupted. Reopen the app to recover the route." = "Kết nối bị gián đoạn. Mở lại ứng dụng để khôi phục tuyến.";
 "The developer service replied recently. The active session was not changed by this check." = "Dịch vụ nhà phát triển đã phản hồi gần đây. Kiểm tra này không thay đổi phiên đang hoạt động.";
 "The discovered device did not match the paired iPhone." = "Thiết bị tìm thấy không khớp iPhone đã ghép đôi.";
@@ -419,6 +431,8 @@
 "The iPhone could not finish pairing. Please try again." = "iPhone không thể hoàn tất ghép đôi. Hãy thử lại.";
 "The iPhone ended the active location session. Reconnect to restore the real location." = "iPhone đã kết thúc phiên vị trí. Kết nối lại để khôi phục vị trí thật.";
 "The iPhone ended the pairing connection. Start pairing again when you are ready." = "iPhone đã kết thúc kết nối ghép đôi. Bắt đầu lại khi bạn sẵn sàng.";
+"The iPhone rejected the saved pairing. Open Device Setup and pair this iPhone again." = "iPhone đã từ chối bản ghi ghép đôi đã lưu. Mở Thiết lập thiết bị và ghép đôi lại iPhone này.";
+"The iPhone returned an unexpected pairing response. The existing pairing was kept. Reconnect LocalDevVPN and try again." = "iPhone trả về phản hồi ghép đôi không mong đợi. Bản ghi ghép đôi hiện có đã được giữ lại. Kết nối lại LocalDevVPN và thử lại.";
 "The iPhone returned an unrecognized location response; the result is not confirmed." = "iPhone trả về phản hồi vị trí không nhận dạng được; chưa xác nhận kết quả.";
 "The local developer connection is not reachable yet." = "Chưa thể truy cập kết nối nhà phát triển cục bộ.";
 "The location session was stopped." = "Phiên vị trí đã dừng.";
@@ -430,6 +444,7 @@
 "The pairing file's public and private keys do not match." = "Khóa công khai và khóa riêng trong tệp không khớp.";
 "The pairing record could not be stored securely (Keychain error %d)." = "Không thể lưu bản ghi ghép đôi an toàn (lỗi Chuỗi khóa %d).";
 "The pairing record is generated or checked on this iPhone, then stored only in its Keychain. Wayfarer does not upload it." = "Bản ghi ghép đôi được tạo hoặc kiểm tra trên iPhone này, rồi chỉ lưu trong Chuỗi khóa. Wayfarer không tải bản ghi lên.";
+"The pairing record is saved. Start a connection to check whether this iPhone still accepts it." = "Bản ghi ghép đôi đã được lưu. Bắt đầu kết nối để kiểm tra xem iPhone này còn chấp nhận bản ghi đó hay không.";
 "The pairing task expired. Keep Wayfarer open and try pairing again." = "Tác vụ ghép đôi hết hạn. Giữ Wayfarer mở rồi thử lại.";
 "The pairing timer starts only when you tap Begin Pairing. Choose Pair with Wayfarer in Settings and enter the six-digit code shown by Wayfarer." = "Bộ đếm chỉ bắt đầu khi bạn chạm Bắt đầu ghép đôi. Chọn Ghép đôi với Wayfarer trong Cài đặt rồi nhập mã sáu chữ số do Wayfarer hiển thị.";
 "The remaining route could not be prepared." = "Không thể chuẩn bị phần tuyến còn lại.";
@@ -468,9 +483,11 @@
 "Try Pairing Again" = "Thử ghép đôi lại";
 "Turn Mobile Data Back On" = "Bật lại dữ liệu di động";
 "Turn Mobile Data Off" = "Tắt dữ liệu di động";
+"Turn on Developer Mode in iPhone Settings, then try connecting again." = "Bật Chế độ nhà phát triển trong Cài đặt của iPhone, rồi thử kết nối lại.";
 "Turning sharing off stops new reports, cancels pending usage requests and deletes the local random identity. Enabling it again creates a new identity. It cannot withdraw anonymous events already received." = "Tắt chia sẻ sẽ dừng báo cáo mới, hủy yêu cầu đang chờ và xóa định danh ngẫu nhiên cục bộ. Bật lại tạo định danh mới. Không thể thu hồi sự kiện ẩn danh đã nhận.";
 "Undo" = "Hoàn tác";
 "Units" = "Đơn vị";
+"Unlock this iPhone, keep Wayfarer open, and try connecting again." = "Mở khóa iPhone này, giữ Wayfarer mở và thử kết nối lại.";
 "Update Location" = "Cập nhật vị trí";
 "Update checks are not configured for this build." = "Bản dựng này chưa cấu hình kiểm tra cập nhật.";
 "Updates" = "Cập nhật";
@@ -503,6 +520,7 @@
 "Wayfarer found an outdated device announcement. Toggle LocalDevVPN off and on, then try again." = "Wayfarer tìm thấy thông báo thiết bị cũ. Tắt rồi bật LocalDevVPN và thử lại.";
 "Wayfarer has not found LocalDevVPN's device connection yet." = "Wayfarer chưa tìm thấy kết nối thiết bị của LocalDevVPN.";
 "Wayfarer is already changing the connection. Let it finish, then run the check again." = "Wayfarer đang thay đổi kết nối. Chờ hoàn tất rồi kiểm tra lại.";
+"Wayfarer is connected to this iPhone." = "Wayfarer đã kết nối với iPhone này.";
 "Wayfarer is controlling the session." = "Wayfarer đang điều khiển phiên.";
 "Wayfarer is preparing the secure device session." = "Wayfarer đang chuẩn bị phiên thiết bị an toàn.";
 "Wayfarer is visible to the iOS pairing screen." = "Wayfarer đã xuất hiện trên màn hình ghép đôi của iOS.";
@@ -518,6 +536,7 @@
 "West" = "Tây";
 "What Is Shared" = "Nội dung được chia sẻ";
 "When a first-party service is configured, one bodyless request after onboarding estimates aggregate installs by country. This is separate from the optional usage toggle. No installation identifier or location is sent. The server derives approximate country from the connection IP and stores only aggregate totals." = "Khi dịch vụ được cấu hình, một yêu cầu không có nội dung sau giới thiệu ước tính tổng lượt cài theo quốc gia, tách biệt với tùy chọn thống kê. Không gửi mã cài đặt hay vị trí. Máy chủ suy ra quốc gia gần đúng từ IP và chỉ lưu tổng số.";
+"Your existing pairing is replaced only after the new pairing succeeds. Interrupted sessions are kept." = "Bản ghi ghép đôi hiện có chỉ được thay thế sau khi ghép đôi mới thành công. Các phiên bị gián đoạn được giữ lại.";
 "Your pairing record and local choices will be removed. You will return to the welcome screen." = "Bản ghi ghép đôi và tùy chọn cục bộ sẽ bị xóa. Bạn sẽ trở lại màn hình chào mừng.";
 "Your real location is not available yet." = "Vị trí thực chưa khả dụng.";
 "You’re using the latest version." = "Bạn đang dùng phiên bản mới nhất.";

@@ -1,23 +1,23 @@
 {
   "app": "Wayfarer",
-  "version": "0.1.0",
-  "build": 1,
-  "releaseTag": "v0.1.0-build1",
+  "version": "0.1.1",
+  "build": 2,
+  "releaseTag": "v0.1.1-build2",
   "prerelease": true,
   "runtimeRequirement": "iOS 27 or later",
-  "physicalDeviceValidation": "Pending",
+  "physicalDeviceValidation": "Build-1 installation user-confirmed on iOS 27; build-2 update, pairing, location changes and restoration pending.",
   "downloads": [
     {
-      "file": "Wayfarer-0.1.0-unsigned.ipa",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-0.1.0-unsigned.ipa",
-      "sha256": "ab569a7516316ffbe9a34471518c568dd08f5a0a0265426de83adca9b2226ccc",
-      "bytes": 2958995
+      "file": "Wayfarer-0.1.1-unsigned.ipa",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-0.1.1-unsigned.ipa",
+      "sha256": "83c89c87034ee48a9754ed6bb1e87e8e7d18baa547b347894e191a562b7976da",
+      "bytes": 2976083
     },
     {
-      "file": "Wayfarer-install-kit-7.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit-7.zip",
-      "sha256": "57d172d2e77b3413f088303c895274f977b80760cde2873bb652f199c450ed6e",
-      "bytes": 2939602
+      "file": "Wayfarer-install-kit-0.1.1.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-0.1.1.zip",
+      "sha256": "11e5de811c71e81a48917f9439c609bcf65b696ebc36772b5cec25f65db4d9f9",
+      "bytes": 2957041
     }
   ],
   "upstreamDownloads": [
@@ -38,12 +38,14 @@
       "route": "default-ashell-mini"
     }
   ],
-  "installationGuideRevision": 7,
+  "installationGuideRevision": 8,
   "recommendedSideStore": {
     "version": "0.7.0-alpha",
     "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
-    "evidence": "User-reported sign-in success. Full a-Shell mini bootstrap and Wayfarer device acceptance remain unverified.",
-    "guideSelection": "Custom .ipa \u2192 Paste a download link \u2192 fixed 0.7.0-alpha IPA \u2192 Get \u2192 Set up as SideStore"
+    "evidence": "User confirmed SideStore 0.7.0-alpha via Stable → Advanced and installed Wayfarer build 1 on iOS 27. Pairing, location changes, restoration and renewal remain unverified.",
+    "guideSelection": "SideStore → Stable → Advanced → 0.7.0-alpha",
+    "sha256": "e334f86e6ceeab2e0d886c07611246533f474bb18838cf13ebc09ed1f0d622b5",
+    "bytes": 27770821
   },
   "bootstrapCompatibility": "a-Shell mini with siboot 2.1.0, installing SideStore directly.",
   "defaultBootstrap": {
@@ -53,6 +55,6 @@
     "sourceCommit": "8ef2e212193fe3d20e79e58c0f7a73be93ce2b32",
     "installCommand": "curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell/install.sh | SIBOOT_BASE=https://raw.githubusercontent.com/FrizzleM/siboot/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32 sh",
     "installs": "SideStore 0.7.0-alpha directly",
-    "physicalDeviceValidation": "Pending"
+    "physicalDeviceValidation": "User-reported successful SideStore and Wayfarer build-1 installation. Fresh Developer Mode activation and renewal remain unverified."
   }
 }

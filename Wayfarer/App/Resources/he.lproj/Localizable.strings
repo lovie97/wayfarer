@@ -14,6 +14,7 @@
 "Add to favourites" = "הוספה למועדפים";
 "After a confirmed clear, other apps may briefly show a cached position while iOS obtains a fresh real location." = "לאחר אישור הניקוי, יישומים אחרים עשויים להציג זמנית מיקום שמור בזמן ש-iOS משיג מיקום אמיתי עדכני.";
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "לאחר הפרעה, אפשר לחדש, לשחזר את המיקום האמיתי או לאשר שהוא כבר חזר. פתיחת Wayfarer לעולם אינה מחדשת הפעלה באופן אוטומטי.";
+"After pairing, return here to restore your real location or resume the session." = "לאחר הקישור, חזרו לכאן כדי לשחזר את המיקום האמיתי או להמשיך את ההפעלה.";
 "Allow Location access in Settings to show your real position." = "אפשרו גישה למיקום בהגדרות כדי להציג את מיקומכם האמיתי.";
 "Appearance" = "מראה";
 "Area" = "אזור";
@@ -35,6 +36,7 @@
 "Check for Updates" = "בדיקת עדכונים";
 "Check the connection without changing location. Inspect accepted updates and restoration status. Review diagnostics before sharing." = "אפשר לבדוק את החיבור בלי לשנות מיקום, לעיין בעדכונים שאושרו ובמצב השחזור, ולבדוק את נתוני האבחון לפני שיתוף.";
 "Checking pairing file" = "בודקים את קובץ הקישור";
+"Checking the saved pairing with this iPhone." = "בודק את הקישור השמור מול ה-iPhone הזה.";
 "Checking this iPhone" = "בודקים את ה-iPhone הזה";
 "Checks stable releases by version. Drafts and prereleases are ignored. Automatic checks run at most once a day when a release feed is configured." = "בודק גרסאות יציבות ומתעלם מטיוטות ומגרסאות מקדימות. כשמוגדר מקור גרסאות, בדיקה אוטומטית מתבצעת לכל היותר פעם ביום.";
 "Choose Pair with Wayfarer in Settings" = "בחרו קישור עם Wayfarer בהגדרות";
@@ -61,15 +63,18 @@
 "Confirm Stop & Restore and keep Wayfarer open until the result is known. Other apps may need a fresh location sample to show the real position." = "יש לאשר עצירה ושחזור ולהשאיר את Wayfarer פתוח עד שתתקבל תוצאה. ייתכן שאפליקציות אחרות יצטרכו קריאת מיקום חדשה כדי להציג את המיקום האמיתי.";
 "Connect LocalDevVPN" = "חיבור LocalDevVPN";
 "Connect your physical iPhone to create the pairing, or import an existing file." = "השתמשו ב-iPhone הפיזי כדי ליצור את הקישור, או ייבאו קובץ קיים.";
+"Connected to this iPhone" = "מחובר ל-iPhone הזה";
 "Connecting" = "מתחבר";
 "Connecting to %@…" = "מתחברים אל %@…";
 "Connecting to restore real location" = "מתחברים לשחזור המיקום האמיתי";
+"Connecting to this iPhone" = "מתחבר ל-iPhone הזה";
 "Connecting…" = "מתחבר…";
 "Connection Check" = "בדיקת חיבור";
 "Connection Health" = "תקינות החיבור";
 "Connection error" = "שגיאת חיבור";
 "Connection interrupted; retrying from the last accepted location" = "החיבור הופסק; מנסים מהמיקום האחרון שאושר";
 "Connection is ready" = "החיבור מוכן";
+"Connection needs attention" = "החיבור דורש טיפול";
 "Connection recovery stopped; restoration not confirmed" = "שחזור החיבור נעצר; שחזור המיקום לא אושר";
 "Connection status: %@" = "מצב חיבור: %@";
 "Continue" = "המשך";
@@ -136,6 +141,7 @@
 "Finding this iPhone" = "מחפש את ה־iPhone הזה";
 "Finish in Settings" = "סיום בהגדרות";
 "Finishing pairing" = "מסיימים את הקישור";
+"First-time pairing needs your confirmation in iPhone Settings. Installing Wayfarer or SideStore does not complete that step." = "הקישור הראשון דורש אישור בהגדרות ה-iPhone. התקנת Wayfarer או SideStore אינה משלימה את השלב הזה.";
 "Fixed Location" = "מיקום קבוע";
 "Fixed activity counts for onboarding, pairing and location sessions" = "ספירות פעילות קבועות למבוא, לשיוך ולהפעלות מיקום";
 "Fixed failure stage and recovery categories" = "שלבי כשל וקטגוריות שחזור קבועים";
@@ -233,6 +239,7 @@
 "Off by default. Never includes locations, searches, routes, pairing data or personal information." = "כבוי כברירת מחדל. לעולם אינו כולל מיקומים, חיפושים, מסלולים, נתוני צימוד או מידע אישי.";
 "On-device pairing requires a physical iPhone running iOS 27 or later." = "קישור במכשיר דורש iPhone פיזי עם iOS 27 ואילך.";
 "Online feedback is not configured for this build. You can save a report in Connection Health." = "משוב מקוון אינו מוגדר בבנייה זו. אפשר לשמור דוח בתקינות החיבור.";
+"Open Device Setup" = "פתיחת הגדרת המכשיר";
 "Open LocalDevVPN" = "פתיחת LocalDevVPN";
 "Open LocalDevVPN in App Store" = "פתיחת LocalDevVPN ב-App Store";
 "Open Settings › Privacy & Security › Developer Mode and leave that screen ready. Then return here to begin pairing." = "פתחו הגדרות › פרטיות ואבטחה › מצב מפתח והשאירו את המסך מוכן. לאחר מכן חזרו לכאן כדי להתחיל בקישור.";
@@ -248,6 +255,7 @@
 "Other VPNs" = "רשתות VPN אחרות";
 "Page %lld of %lld" = "עמוד %lld מתוך %lld";
 "Pair This iPhone" = "קישור ה-iPhone הזה";
+"Pair This iPhone Again" = "קישור ה-iPhone הזה מחדש";
 "Pair this iPhone before restoring its real location." = "שייכו את ה-iPhone לפני שחזור מיקומו האמיתי.";
 "Pair this iPhone before resuming or restoring the session." = "יש לקשר את ה-iPhone לפני המשך ההפעלה או שחזורה.";
 "Pair this iPhone before starting a route." = "יש לקשר את ה-iPhone לפני התחלת מסלול.";
@@ -265,7 +273,9 @@
 "Pairing file ready" = "קובץ הקישור מוכן";
 "Pairing problem" = "בעיה בקישור";
 "Pairing required" = "נדרש קישור";
+"Pairing saved" = "הקישור נשמר";
 "Pairing took too long. Please try again." = "הקישור ארך זמן רב מדי. נסו שוב.";
+"Pairing verification took too long. Keep LocalDevVPN connected and try again." = "אימות הקישור ארך זמן רב מדי. השאירו את LocalDevVPN מחובר ונסו שוב.";
 "Pairing was cancelled." = "הקישור בוטל.";
 "Pause" = "השהיה";
 "Paused" = "מושהה";
@@ -289,6 +299,7 @@
 "Private by design" = "פרטיות מובנית";
 "Ready" = "מוכן";
 "Ready in Settings" = "מוכן בהגדרות";
+"Ready to connect" = "מוכן להתחברות";
 "Reconnecting…" = "מתחבר מחדש…";
 "Relaxed" = "נינוח";
 "Remove Pairing" = "הסרת הקישור";
@@ -409,6 +420,7 @@
 "The code was not accepted. Start pairing again and enter the new code." = "הקוד לא אושר. התחילו קישור מחדש והזינו את הקוד החדש.";
 "The configured service retains reports for the period below. The supplied backend does not persist connection IP addresses." = "השירות המוגדר שומר דוחות למשך התקופה שלהלן. השרת המסופק אינו שומר כתובות IP של חיבורים.";
 "The connection could not be recovered. Resume the session or restore the real location." = "לא ניתן לשחזר את החיבור. המשיכו בהפעלה או שחזרו את המיקום האמיתי.";
+"The connection ended during pairing verification. Keep LocalDevVPN connected and try again." = "החיבור הסתיים במהלך אימות הקישור. השאירו את LocalDevVPN מחובר ונסו שוב.";
 "The connection was interrupted. Reopen the app to recover the route." = "החיבור נקטע. פתחו מחדש את היישום כדי לשחזר את המסלול.";
 "The developer service replied recently. The active session was not changed by this check." = "שירות המפתח השיב לאחרונה. הבדיקה לא שינתה את ההפעלה הפעילה.";
 "The discovered device did not match the paired iPhone." = "המכשיר שהתגלה אינו תואם ל-iPhone המקושר.";
@@ -419,6 +431,8 @@
 "The iPhone could not finish pairing. Please try again." = "ה-iPhone לא הצליח להשלים את הקישור. נסו שוב.";
 "The iPhone ended the active location session. Reconnect to restore the real location." = "ה-iPhone סיים את הפעלת המיקום הפעילה. התחברו מחדש לשחזור המיקום האמיתי.";
 "The iPhone ended the pairing connection. Start pairing again when you are ready." = "ה-iPhone סיים את חיבור הקישור. התחילו מחדש כשתהיו מוכנים.";
+"The iPhone rejected the saved pairing. Open Device Setup and pair this iPhone again." = "ה-iPhone דחה את הקישור השמור. פתחו את הגדרת המכשיר וקשרו את ה-iPhone הזה שוב.";
+"The iPhone returned an unexpected pairing response. The existing pairing was kept. Reconnect LocalDevVPN and try again." = "ה-iPhone החזיר תגובת קישור לא צפויה. הקישור הקיים נשמר. חברו מחדש את LocalDevVPN ונסו שוב.";
 "The iPhone returned an unrecognized location response; the result is not confirmed." = "ה-iPhone החזיר תשובת מיקום לא מוכרת; התוצאה לא אושרה.";
 "The local developer connection is not reachable yet." = "חיבור המפתח המקומי עדיין אינו זמין.";
 "The location session was stopped." = "הפעלת המיקום הופסקה.";
@@ -430,6 +444,7 @@
 "The pairing file's public and private keys do not match." = "המפתח הציבורי והמפתח הפרטי בקובץ אינם תואמים.";
 "The pairing record could not be stored securely (Keychain error %d)." = "לא ניתן לשמור את רשומת הקישור באופן מאובטח (שגיאת צרור מפתחות %d).";
 "The pairing record is generated or checked on this iPhone, then stored only in its Keychain. Wayfarer does not upload it." = "רשומת הקישור נוצרת או נבדקת ב-iPhone הזה ונשמרת רק בצרור המפתחות שלו. Wayfarer לא מעלה אותה.";
+"The pairing record is saved. Start a connection to check whether this iPhone still accepts it." = "רשומת הקישור נשמרה. התחילו חיבור כדי לבדוק אם ה-iPhone הזה עדיין מקבל אותה.";
 "The pairing task expired. Keep Wayfarer open and try pairing again." = "משימת הקישור פגה. השאירו את Wayfarer פתוח ונסו שוב.";
 "The pairing timer starts only when you tap Begin Pairing. Choose Pair with Wayfarer in Settings and enter the six-digit code shown by Wayfarer." = "הטיימר מתחיל רק בהקשה על התחלת קישור. בחרו קישור עם Wayfarer בהגדרות והזינו את הקוד בן שש הספרות שמוצג ב-Wayfarer.";
 "The remaining route could not be prepared." = "לא ניתן להכין את יתרת המסלול.";
@@ -468,9 +483,11 @@
 "Try Pairing Again" = "ניסיון קישור נוסף";
 "Turn Mobile Data Back On" = "הפעלה מחדש של נתונים סלולריים";
 "Turn Mobile Data Off" = "כיבוי נתונים סלולריים";
+"Turn on Developer Mode in iPhone Settings, then try connecting again." = "הפעילו מצב מפתח בהגדרות ה-iPhone, ואז נסו להתחבר שוב.";
 "Turning sharing off stops new reports, cancels pending usage requests and deletes the local random identity. Enabling it again creates a new identity. It cannot withdraw anonymous events already received." = "כיבוי השיתוף עוצר דוחות חדשים, מבטל בקשות ממתינות ומוחק את הזהות האקראית המקומית. הפעלה מחדש יוצרת זהות חדשה. אי אפשר לבטל אירועים שכבר התקבלו.";
 "Undo" = "ביטול פעולה";
 "Units" = "יחידות";
+"Unlock this iPhone, keep Wayfarer open, and try connecting again." = "בטלו את הנעילה של ה-iPhone הזה, השאירו את Wayfarer פתוח ונסו להתחבר שוב.";
 "Update Location" = "עדכון מיקום";
 "Update checks are not configured for this build." = "בדיקת עדכונים אינה מוגדרת בבנייה זו.";
 "Updates" = "עדכונים";
@@ -503,6 +520,7 @@
 "Wayfarer found an outdated device announcement. Toggle LocalDevVPN off and on, then try again." = "Wayfarer מצא פרסום מכשיר לא מעודכן. כבו והפעילו את LocalDevVPN ונסו שוב.";
 "Wayfarer has not found LocalDevVPN's device connection yet." = "Wayfarer עדיין לא מצא את חיבור המכשיר של LocalDevVPN.";
 "Wayfarer is already changing the connection. Let it finish, then run the check again." = "Wayfarer כבר משנה את החיבור. המתינו לסיום ובדקו שוב.";
+"Wayfarer is connected to this iPhone." = "Wayfarer מחובר ל-iPhone הזה.";
 "Wayfarer is controlling the session." = "Wayfarer שולט בהפעלה.";
 "Wayfarer is preparing the secure device session." = "Wayfarer מכין את החיבור המאובטח למכשיר.";
 "Wayfarer is visible to the iOS pairing screen." = "Wayfarer מופיע במסך הקישור של iOS.";
@@ -518,6 +536,7 @@
 "West" = "מערב";
 "What Is Shared" = "מה משותף";
 "When a first-party service is configured, one bodyless request after onboarding estimates aggregate installs by country. This is separate from the optional usage toggle. No installation identifier or location is sent. The server derives approximate country from the connection IP and stores only aggregate totals." = "כאשר מוגדר שירות, בקשה ללא גוף לאחר המבוא מעריכה התקנות לפי מדינה בנפרד ממתג השימוש האופציונלי. לא נשלח מזהה התקנה או מיקום. השרת מסיק מדינה משוערת מכתובת ה-IP ושומר רק סיכומים.";
+"Your existing pairing is replaced only after the new pairing succeeds. Interrupted sessions are kept." = "הקישור הקיים יוחלף רק לאחר שהקישור החדש יצליח. הפעלות שנקטעו נשמרות.";
 "Your pairing record and local choices will be removed. You will return to the welcome screen." = "רשומת השיוך והבחירות המקומיות יוסרו. תחזרו למסך הפתיחה.";
 "Your real location is not available yet." = "המיקום האמיתי שלך עדיין אינו זמין.";
 "You’re using the latest version." = "אתם משתמשים בגרסה העדכנית ביותר.";

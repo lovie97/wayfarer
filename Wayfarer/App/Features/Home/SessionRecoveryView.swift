@@ -4,6 +4,7 @@ struct SessionRecoveryView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     let recovery: SessionRecoveryRecord
+    let maximumHeight: CGFloat
     let isPaired: Bool
     let isResuming: Bool
     let isRestoring: Bool
@@ -12,18 +13,14 @@ struct SessionRecoveryView: View {
     let onRestore: () -> Void
     let onAlreadyRestored: () -> Void
     let onCancel: () -> Void
+    let onOpenDeviceSetup: () -> Void
 
     var body: some View {
-        Group {
-            if dynamicTypeSize.isAccessibilitySize {
-                ScrollView(.vertical, showsIndicators: false) {
-                    content
-                }
-                .frame(maxHeight: 540)
-            } else {
-                content
-            }
+        ScrollView(.vertical) {
+            content
         }
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(maxHeight: max(1, maximumHeight - 36))
         .padding(.horizontal, dynamicTypeSize.isAccessibilitySize ? 20 : 26)
         .padding(.top, 12)
         .padding(.bottom, 24)
@@ -39,7 +36,7 @@ struct SessionRecoveryView: View {
     private var content: some View {
         VStack(spacing: 20) {
             Capsule()
-                .fill(.secondary.opacity(0.45))
+                .fill(Color(uiColor: .secondaryLabel).opacity(0.45))
                 .frame(width: 38, height: 5)
 
             ZStack {
@@ -67,7 +64,7 @@ struct SessionRecoveryView: View {
 
                 Text(summaryText)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color(uiColor: .secondaryLabel))
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -105,7 +102,7 @@ struct SessionRecoveryView: View {
                 .frame(maxWidth: .infinity)
 
                 Button("Cancel", role: .cancel, action: onCancel)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color(uiColor: .secondaryLabel))
             } else {
                 Button(action: onResume) {
                     Label(L10n.t(resumeTitle), systemImage: recovery.isWalkingRoute ? recovery.movementMode.symbol : "arrow.clockwise")
@@ -123,15 +120,25 @@ struct SessionRecoveryView: View {
                 .controlSize(.large)
                 .disabled(!isPaired)
 
+                Button(action: onOpenDeviceSetup) {
+                    Label("Open Device Setup", systemImage: "iphone.and.arrow.forward")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                Text("After pairing, return here to restore your real location or resume the session.")
+                    .font(.caption)
+                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .multilineTextAlignment(.center)
+
                 Button("My Real Location Is Already Back", action: onAlreadyRestored)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color(uiColor: .secondaryLabel))
             }
 
             if !isPaired {
                 Label("Pair this iPhone before resuming or restoring the session.", systemImage: "iphone.and.arrow.forward")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color(uiColor: .secondaryLabel))
                     .multilineTextAlignment(.center)
             }
 
@@ -145,7 +152,7 @@ struct SessionRecoveryView: View {
 
             Text("Restoring reconnects only long enough to clear the simulated location. Nothing starts automatically.")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Color(uiColor: .secondaryLabel))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -174,7 +181,7 @@ struct SessionRecoveryView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(L10n.t(title))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color(uiColor: .secondaryLabel))
                         Text(value)
                             .font(.caption.weight(.semibold))
                             .fixedSize(horizontal: false, vertical: true)
@@ -189,7 +196,7 @@ struct SessionRecoveryView: View {
 
                     Text(L10n.t(title))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color(uiColor: .secondaryLabel))
 
                     Spacer(minLength: 8)
 

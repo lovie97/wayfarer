@@ -28,7 +28,7 @@ struct ConnectionBadge: View {
     private var label: String {
         switch state {
         case .notConfigured: "Set up iPhone"
-        case .ready: "Ready"
+        case .ready: "Ready to connect"
         case .connecting: "Connecting…"
         case .active: "Session active"
         case .failed: "Connection error"
@@ -38,7 +38,7 @@ struct ConnectionBadge: View {
     private var color: Color {
         switch state {
         case .notConfigured: .orange
-        case .ready: .green
+        case .ready: .blue
         case .connecting: .blue
         case .active: .blue
         case .failed: .red

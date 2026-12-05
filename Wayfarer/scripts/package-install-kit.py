@@ -8,7 +8,11 @@ import html
 import re
 
 root = Path(__file__).resolve().parent.parent
-ipa = root / 'build/Wayfarer-0.1.0-unsigned.ipa'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output', type=Path, help='Optional ZIP destination; defaults to build/Wayfarer-install-kit.zip')
+parser.add_argument('--ipa', type=Path, required=True, help='Path to the prebuilt IPA to bundle')
+args = parser.parse_args()
+ipa = args.ipa
 guide = (root / 'SIDESTORE.md').read_text()
 if not ipa.is_file():
     raise SystemExit('Run scripts/build.sh device first.')
@@ -59,9 +63,6 @@ a{color:var(--accent);text-underline-offset:3px}code{font-size:.91em;background:
 @media print{body{font-size:11pt}main{max-width:none;padding:0}h2{break-after:avoid}a{color:inherit}}
 </style></head><body><main>''' + '\n'.join(body) + '</main></body></html>\n'
 
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--output', type=Path, help='Optional ZIP destination; defaults to build/Wayfarer-install-kit.zip')
-args = parser.parse_args()
 destination = args.output if args.output is not None else root / 'build/Wayfarer-install-kit.zip'
 destination.parent.mkdir(parents=True, exist_ok=True)
 checksum = hashlib.sha256(ipa.read_bytes()).hexdigest()

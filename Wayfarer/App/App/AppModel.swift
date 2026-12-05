@@ -19,6 +19,7 @@ final class AppModel {
     private(set) var shouldPresentDeviceSetup = false
     private(set) var connectionState: ConnectionState = .notConfigured
     private(set) var pairingStatus: PairingStatus = .checking
+    private(set) var pairingOperationError: String?
     private(set) var selectedTarget: LocationTarget?
     private(set) var favouriteLocations: [LocationTarget]
     private(set) var locationHistory: [LocationTarget]
@@ -39,6 +40,7 @@ final class AppModel {
     private var lastRecoverySaveDate: Date?
     private var restorationReachedActiveSession = false
     private var pendingSessionAnalyticsEvent: UsageAnalyticsEvent?
+    private var isPreparingLocationSession = false
 
     let pairingService: any PairingService
     let onDevicePairing: OnDevicePairingCoordinator
@@ -224,12 +226,32 @@ final class AppModel {
     }
 
     var hasActiveOrPendingSession: Bool {
-        if interruptedSession != nil { return true }
+        if interruptedSession != nil || isPreparingLocationSession || isRestoringInterruptedSession { return true }
         switch deviceSession.phase {
         case .idle: return false
         case .failed: return activeSessionRecovery != nil || interruptedSession != nil
         default: return true
         }
+    }
+
+    /// A new pairing may repair an interrupted session without deleting its recovery record.
+    var canModifyPairing: Bool {
+        guard !isPreparingLocationSession,
+              !isRestoringInterruptedSession,
+              !onDevicePairing.isRunning,
+              pairingStatus != .checking,
+              pairingStatus != .importing,
+              deviceSession.canBeginSession else { return false }
+        switch deviceSession.phase {
+        case .idle, .failed: return true
+        default: return false
+        }
+    }
+
+    var pairingConnectionFailure: String? {
+        if let pairingOperationError { return pairingOperationError }
+        if case .failed(let message) = connectionState { return message }
+        return nil
     }
 
     private static func storedSpeed(_ key: String, in preferences: UserDefaults, fallback: Double, range: ClosedRange<Double>) -> Double {
@@ -300,6 +322,7 @@ final class AppModel {
         isRestoringInterruptedSession = false
         interruptedSessionError = nil
         pairingStatus = .notPaired
+        pairingOperationError = nil
         connectionState = .notConfigured
         shouldPresentDeviceSetup = false
         hasCompletedOnboarding = false
@@ -326,6 +349,10 @@ final class AppModel {
     }
 
     func importPairingRecord(from url: URL) async {
+        guard canModifyPairing else { return }
+        onDevicePairing.reset()
+        let previousStatus = pairingStatus
+        pairingOperationError = nil
         pairingStatus = .importing
 
         do {
@@ -333,29 +360,34 @@ final class AppModel {
             pairingStatus = .paired(summary)
             connectionState = .ready
         } catch {
-            pairingStatus = .failed(message: error.localizedDescription)
-            connectionState = .failed(message: error.localizedDescription)
+            pairingOperationError = error.localizedDescription
+            if case .paired = previousStatus {
+                pairingStatus = previousStatus
+            } else {
+                pairingStatus = .failed(message: error.localizedDescription)
+            }
         }
     }
 
     func startOnDevicePairing() {
+        guard canModifyPairing else { return }
+        pairingOperationError = nil
         onDevicePairing.start { [weak self] record, hostAltIRK in
             guard let self else {
                 throw PairingServiceError.corruptStoredRecord
             }
-
-            let summary = try await self.pairingService.storeGeneratedRecord(
-                record,
-                hostAltIRK: hostAltIRK
-            )
-            self.pairingStatus = .paired(summary)
-            self.connectionState = .ready
-            self.usageAnalytics.record(
-                .pairingCompleted,
-                enabled: self.sharesAnonymousUsageStatistics
-            )
-            return summary
+            return try await self.commitGeneratedPairingRecord(record, hostAltIRK: hostAltIRK)
         }
+    }
+
+    /// Called after the native handshake. Failed saves leave the existing identity and recovery intact.
+    func commitGeneratedPairingRecord(_ record: Data, hostAltIRK: Data?) async throws -> PairingRecordSummary {
+        let summary = try await pairingService.storeGeneratedRecord(record, hostAltIRK: hostAltIRK)
+        pairingOperationError = nil
+        pairingStatus = .paired(summary)
+        connectionState = .ready
+        usageAnalytics.record(.pairingCompleted, enabled: sharesAnonymousUsageStatistics)
+        return summary
     }
 
     func cancelOnDevicePairing() {
@@ -445,6 +477,10 @@ final class AppModel {
         historyTarget: LocationTarget,
         recovery: SessionRecoveryRecord
     ) async {
+        guard !isPreparingLocationSession, !isRestoringInterruptedSession, !onDevicePairing.isRunning else {
+            connectionState = .failed(message: "Wait for the current connection operation to finish, then try again.")
+            return
+        }
         guard case .paired = pairingStatus else {
             connectionState = .notConfigured
             return
@@ -466,6 +502,9 @@ final class AppModel {
             case .unavailable: break
             }
         }
+        // Reserve the start before loading keys so pairing cannot change during the await.
+        isPreparingLocationSession = true
+        defer { isPreparingLocationSession = false }
         do {
             guard let pairingRecord = try await pairingService.pairingRecordData() else {
                 pairingStatus = .notPaired
@@ -510,6 +549,10 @@ final class AppModel {
 
     func restoreRealLocationFromInterruptedSession() async {
         guard let recovery = interruptedSession else { return }
+        guard !isPreparingLocationSession, !isRestoringInterruptedSession, !onDevicePairing.isRunning else {
+            interruptedSessionError = "Wait for the current connection operation to finish, then try again."
+            return
+        }
         guard case .paired = pairingStatus else {
             interruptedSessionError = "Pair this iPhone before restoring its real location."
             return
@@ -576,11 +619,13 @@ final class AppModel {
             connectionState = .failed(message: "Stop and restore the location before removing pairing.")
             return
         }
+        guard canModifyPairing else { return }
         onDevicePairing.reset()
         deviceSession.reset()
         do {
             try await pairingService.removeRecord()
             pairingStatus = .notPaired
+            pairingOperationError = nil
             connectionState = .notConfigured
         } catch {
             pairingStatus = .failed(message: error.localizedDescription)
@@ -620,6 +665,10 @@ final class AppModel {
         case .openingLocalDevVPN, .discovering, .connecting, .stopping:
             connectionState = .connecting
         case .active(let target):
+            pairingOperationError = nil
+            if case .failed = onDevicePairing.phase, !onDevicePairing.isRunning {
+                onDevicePairing.reset()
+            }
             connectionState = .active
             if let event = pendingSessionAnalyticsEvent {
                 usageAnalytics.record(event, enabled: sharesAnonymousUsageStatistics)

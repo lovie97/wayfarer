@@ -29,7 +29,7 @@ struct ConnectionRetryPolicy {
     }
 
     static func isTransient(_ message: String) -> Bool {
-        let terminal = ["saved pairing", "pairing record", "device did not match", "outside the valid", "invalid", "rejected", "unrecognized", "Local Network access"]
+        let terminal = ["saved pairing", "pairing record", "device did not match", "outside the valid", "invalid", "rejected", "unrecognized", "Local Network access", "Unlock this iPhone", "Turn on Developer Mode"]
         return !terminal.contains { message.localizedCaseInsensitiveContains($0) }
     }
 }

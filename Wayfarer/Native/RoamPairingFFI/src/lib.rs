@@ -10,12 +10,13 @@ use idevice::dvt::{
     message::AuxValue,
     remote_server::{Channel, RemoteServerClient},
 };
+use idevice::remote_pairing::errors::RemotePairingError;
 use idevice::remote_pairing::{
     PairableHost, PairableHostInfo, PeerDevice, RemotePairingClient, RpPairingFile,
     RpPairingSocket, connect_tls_psk_tunnel_native,
 };
 use idevice::rsd::RsdHandshake;
-use idevice::{RsdService, tcp};
+use idevice::{IdeviceError, RsdService, tcp};
 use plist::Value;
 use tokio::net::{TcpListener, TcpSocket, TcpStream};
 use tokio::time::{Instant, sleep, timeout};
@@ -568,16 +569,14 @@ async fn run_location_session(
     timeout(SESSION_TIMEOUT, remote_pairing.attempt_pair_verify())
         .await
         .map_err(|_| "The paired iPhone did not respond in time.".to_string())?
-        .map_err(|_| "The iPhone rejected the saved pairing session.".to_string())?;
+        .map_err(|error| friendly_pairing_verification_error(&error))?;
     timeout(
         SESSION_TIMEOUT,
         remote_pairing.validate_pairing(&mut pairing_file),
     )
     .await
     .map_err(|_| "Pairing verification took too long.".to_string())?
-    .map_err(|_| {
-        "The saved pairing is no longer valid. Reset Device Setup and pair again.".to_string()
-    })?;
+    .map_err(|error| friendly_pairing_verification_error(&error))?;
     check_location_cancellation(&cancellation)?;
 
     let tunnel_port = timeout(SESSION_TIMEOUT, remote_pairing.create_tcp_listener())
@@ -911,6 +910,37 @@ fn publish_ready_callback(
     );
 }
 
+/// A failed verification can be a dropped connection or an unsupported reply,
+/// not necessarily a rejected pairing identity. Preserve that distinction so
+/// callers do not tell users to discard a record after a transport failure.
+/// Do not include raw upstream errors: protocol fields can contain identifiers.
+fn friendly_pairing_verification_error(error: &IdeviceError) -> String {
+    match error {
+        IdeviceError::RemotePairing(RemotePairingError::PairVerifyFailed)
+        | IdeviceError::InvalidHostID => {
+            "The iPhone rejected the saved pairing. Open Device Setup and pair this iPhone again."
+        }
+        IdeviceError::Socket(_)
+        | IdeviceError::NoEstablishedConnection
+        | IdeviceError::SessionInactive => {
+            "The connection ended during pairing verification. Keep LocalDevVPN connected and try again."
+        }
+        IdeviceError::Timeout => {
+            "Pairing verification took too long. Keep LocalDevVPN connected and try again."
+        }
+        IdeviceError::DeviceLocked => {
+            "Unlock this iPhone, keep Wayfarer open, and try connecting again."
+        }
+        IdeviceError::DeveloperModeNotEnabled => {
+            "Turn on Developer Mode in iPhone Settings, then try connecting again."
+        }
+        _ => {
+            "The iPhone returned an unexpected pairing response. The existing pairing was kept. Reconnect LocalDevVPN and try again."
+        }
+    }
+    .to_string()
+}
+
 fn friendly_pairing_error(raw: &str) -> String {
     let lowercased = raw.to_lowercase();
     if lowercased.contains("srp") || lowercased.contains("auth") {
@@ -977,6 +1007,50 @@ unsafe fn destroy_byte_buffer(pointer: *mut u8, length: usize) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_explicit_pairing_rejection_requests_pairing_again() {
+        for error in [
+            IdeviceError::RemotePairing(RemotePairingError::PairVerifyFailed),
+            IdeviceError::InvalidHostID,
+        ] {
+            let message = friendly_pairing_verification_error(&error);
+            assert!(message.contains("rejected the saved pairing"));
+            assert!(message.contains("pair this iPhone again"));
+        }
+    }
+
+    #[test]
+    fn interrupted_or_malformed_verification_does_not_invalidate_pairing() {
+        for error in [
+            IdeviceError::Socket(std::io::Error::from(std::io::ErrorKind::UnexpectedEof)),
+            IdeviceError::Socket(std::io::Error::from(std::io::ErrorKind::ConnectionReset)),
+            IdeviceError::NoEstablishedConnection,
+            IdeviceError::SessionInactive,
+            IdeviceError::Timeout,
+            IdeviceError::NotEnoughBytes(32, 0),
+            IdeviceError::RemotePairing(RemotePairingError::MalformedTlv),
+            IdeviceError::UnexpectedResponse("private-device-identifier".into()),
+        ] {
+            let message = friendly_pairing_verification_error(&error);
+            assert!(!message.contains("rejected"));
+            assert!(!message.contains("no longer valid"));
+            assert!(!message.contains("pair this iPhone again"));
+            assert!(!message.contains("private-device-identifier"));
+            assert!(message.contains("try again"));
+        }
+    }
+
+    #[test]
+    fn device_state_failures_request_the_relevant_setting() {
+        let locked = friendly_pairing_verification_error(&IdeviceError::DeviceLocked);
+        assert!(locked.contains("Unlock this iPhone"));
+        let developer_mode =
+            friendly_pairing_verification_error(&IdeviceError::DeveloperModeNotEnabled);
+        assert!(developer_mode.contains("Turn on Developer Mode"));
+        assert!(!locked.contains("pair this iPhone again"));
+        assert!(!developer_mode.contains("pair this iPhone again"));
+    }
 
     #[test]
     fn negative_and_unexpected_replies_never_confirm_location() {

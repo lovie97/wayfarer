@@ -32,4 +32,13 @@ final class ConnectionRetryPolicyTests: XCTestCase {
         XCTAssertTrue(ConnectionRetryPolicy.isTransient("The paired iPhone did not respond in time."))
         XCTAssertTrue(ConnectionRetryPolicy.isTransient("The local developer connection is not reachable yet."))
     }
+
+    func testPairingTransportFailuresRemainRetryableButRequiredUserActionsDoNot() {
+        XCTAssertFalse(ConnectionRetryPolicy.isTransient("The iPhone rejected the saved pairing. Open Device Setup and pair this iPhone again."))
+        XCTAssertFalse(ConnectionRetryPolicy.isTransient("Unlock this iPhone, keep Wayfarer open, and try connecting again."))
+        XCTAssertFalse(ConnectionRetryPolicy.isTransient("Turn on Developer Mode in iPhone Settings, then try connecting again."))
+        XCTAssertTrue(ConnectionRetryPolicy.isTransient("The connection ended during pairing verification. Keep LocalDevVPN connected and try again."))
+        XCTAssertTrue(ConnectionRetryPolicy.isTransient("The iPhone returned an unexpected pairing response. The existing pairing was kept. Reconnect LocalDevVPN and try again."))
+    }
+
 }

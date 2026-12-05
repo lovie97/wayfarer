@@ -234,16 +234,22 @@ struct HomeView: View {
     }
     @ViewBuilder private var recoveryOverlay: some View {
         if let recovery = appModel.interruptedSession, appModel.deviceSession.mobileDataGuidance == nil {
-            Color.black.opacity(0.34).ignoresSafeArea()
-            VStack {
-                Spacer()
-                SessionRecoveryView(recovery: recovery, isPaired: isPaired, isResuming: isRecovering,
-                    isRestoring: appModel.isRestoringInterruptedSession, errorMessage: operationError ?? appModel.interruptedSessionError,
-                    onResume: { resume(recovery) },
-                    onRestore: { simulation.reset(); planner.clear(); joystick.close(); Task { await appModel.restoreRealLocationFromInterruptedSession() } },
-                    onAlreadyRestored: { appModel.dismissInterruptedSessionRecovery(); mapModel.showRealLocationAfterSession() },
-                    onCancel: appModel.cancelInterruptedSessionRestoration)
-            }.padding(12)
+            GeometryReader { geometry in
+                ZStack {
+                    Color.black.opacity(0.34).ignoresSafeArea()
+                    VStack {
+                        Spacer(minLength: 0)
+                        SessionRecoveryView(recovery: recovery, maximumHeight: max(1, geometry.size.height - 24),
+                            isPaired: isPaired, isResuming: isRecovering,
+                            isRestoring: appModel.isRestoringInterruptedSession, errorMessage: operationError ?? appModel.interruptedSessionError,
+                            onResume: { resume(recovery) },
+                            onRestore: { simulation.reset(); planner.clear(); joystick.close(); Task { await appModel.restoreRealLocationFromInterruptedSession() } },
+                            onAlreadyRestored: { appModel.dismissInterruptedSessionRecovery(); mapModel.showRealLocationAfterSession() },
+                            onCancel: appModel.cancelInterruptedSessionRestoration,
+                            onOpenDeviceSetup: { isShowingDeviceSetup = true })
+                    }.padding(12)
+                }
+            }
         }
     }
     @ViewBuilder private var mobileDataOverlay: some View {
