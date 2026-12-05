@@ -33,4 +33,13 @@ SideStore controls signing and renewal. Refresh both apps before expiry; backgro
 
 The user later reported SideInstaller failing at its initial Apple GrandSlam request with HTTP 503. The guide had pinned SideInstaller 2.1.0; upstream 2.1.1 explicitly fixed that compatibility failure. The corrected existing-Minis route now pins siboot 0.22.1 at `8e13dd2e13ad888de45bb866d65c200538d106d1` and official SideInstaller 2.4.1. Downloads and IPA metadata were verified without executing the installer. Source review confirms `--ipa` forwarding and reuse of the existing Minis signing-key store. Physical recovery remains unverified.
 
-Open Minis has been discontinued according to its maintainer. Fresh phones without it are directed to the current upstream a-Shell bootstrap. The Minis recovery command is only for phones where Minis is already installed; this guide does not claim the new a-Shell route has been tested here.
+## Default a-Shell mini guide, revision 4
+
+The default is now a-Shell mini → siboot 2.1.0 → SideStore 0.7.0-alpha → Wayfarer. No separate SideInstaller installation is required. The older Open Minis commands remain under existing-installation recovery, including the preserved `#recover-sideinstaller` bookmark. Signing stores are separate; the guide does not imply automatic migration.
+
+Read-only review of siboot commit `8ef2e212193fe3d20e79e58c0f7a73be93ce2b32` verified the app selector, Stable → Advanced version picker, custom SideStore IPA detection, pairing prompts and SideStore handoff. The upstream installer and ZIP were downloaded, hash-checked and inspected without execution. Shell syntax was checked. The command pins both the installer URL and its `SIBOOT_BASE` package source; downloading only the installer from a commit would otherwise leave its `BRANCH=main` ZIP source moving.
+
+Upstream's a-Shell 2.1.0 documentation does not claim a completed end-to-end iPhone acceptance run. The guide's missing-Developer-Mode instructions follow upstream, and remain physically unverified here. Browser checks verify the guide's presentation and interactions only, not Apple authentication, pairing, installation or SideStore self-refresh.
+
+
+Revision 4 browser checks passed at 375, 390 and 1440 pixels for the default a-Shell path, exact clipboard command, terminal-specific copy feedback, tabs and keyboard navigation, existing-SideStore shortcut, and legacy recovery deep links. Six native install/source links were decoded without invoking them. Screenshot inspection caught and corrected a nested disclosure layout issue; focused mobile and desktop checks passed after the CSS fix. The offline kit was rendered at 375 pixels, its HTML/text guide matched the source, and its IPA retained the original checksum. The newly published kit's bytes and SHA-256 were verified.

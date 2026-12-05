@@ -38,7 +38,7 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
       label.textContent = 'Copied';
-      copyStatus.textContent = 'Command copied. Paste it into the Minis Shell Terminal.';
+      copyStatus.textContent = `Command copied. Paste it into ${button.dataset.copyTarget || 'your terminal'}.`;
       window.setTimeout(() => { label.textContent = 'Copy'; }, 1800);
     } catch {
       const code = button.closest('.command').querySelector('code');
@@ -62,9 +62,13 @@ applyStartingPoint();
 
 function revealRecoveryStep() {
   if (location.hash !== "#recover-sideinstaller") return;
-  selectTab(document.getElementById("tab-new"));
   const step = document.getElementById("recover-sideinstaller");
-  if (step) { step.open = true; step.scrollIntoView({ behavior: "auto", block: "start" }); }
+  if (step) {
+    step.open = true;
+    const firstStep = step.querySelector("details.step");
+    if (firstStep) firstStep.open = true;
+    step.scrollIntoView({ behavior: "auto", block: "start" });
+  }
 }
 window.addEventListener("hashchange", revealRecoveryStep);
 revealRecoveryStep();

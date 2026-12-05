@@ -14,41 +14,62 @@
       "bytes": 2958995
     },
     {
-      "file": "Wayfarer-install-kit-3.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit-3.zip",
-      "sha256": "c5f92d984ab7b2c6fd5db86a79c119afc948bb0d3f3900402c070832645ad07a",
-      "bytes": 2941861
+      "file": "Wayfarer-install-kit-4.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit-4.zip",
+      "sha256": "36837a128b34c3405da109e5a14752607d3272a92c893a499120597cdcde2b68",
+      "bytes": 2943654
     }
   ],
   "bootstrapScripts": [
     {
       "file": "setup.sh",
       "url": "https://lovie97.github.io/wayfarer/setup.sh",
-      "sha256": "0bdee07e0bb4182c09fa1ba38f0370ae5d49b80fdfd81a02621a8f7a1cf7c6db"
+      "sha256": "0bdee07e0bb4182c09fa1ba38f0370ae5d49b80fdfd81a02621a8f7a1cf7c6db",
+      "route": "legacy-open-minis"
     },
     {
       "file": "repair.sh",
       "url": "https://lovie97.github.io/wayfarer/repair.sh",
-      "sha256": "94980ede419974e612f84dcb02af7858f494ead446759893641d808c1469566c"
+      "sha256": "94980ede419974e612f84dcb02af7858f494ead446759893641d808c1469566c",
+      "route": "legacy-open-minis"
     },
     {
       "file": "handoff.py",
       "url": "https://lovie97.github.io/wayfarer/handoff.py",
-      "sha256": "7af2f96dd9969b5ff364772e50e4a2dbdda15ca2797cb2f3db438af2300ed55c"
+      "sha256": "7af2f96dd9969b5ff364772e50e4a2dbdda15ca2797cb2f3db438af2300ed55c",
+      "route": "legacy-open-minis"
     }
   ],
   "upstreamDownloads": [
     {
+      "name": "ashell/install.sh",
+      "url": "https://raw.githubusercontent.com/FrizzleM/siboot/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell/install.sh",
+      "sha256": "5a9a4d0d73ec42f75bc6c70bf4f53c1ec0bc002b4b338ecd74ae6074e39405a3",
+      "bytes": 4318,
+      "version": "2.1.0",
+      "route": "default-ashell-mini"
+    },
+    {
+      "name": "ashell/bin/siboot.zip",
+      "url": "https://raw.githubusercontent.com/FrizzleM/siboot/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell/bin/siboot.zip",
+      "sha256": "6f696923727d3318984f2ee0fa9cc7e740f0f5f236e7f9ae34a75fd1739b7abe",
+      "bytes": 411133,
+      "version": "2.1.0",
+      "route": "default-ashell-mini"
+    },
+    {
       "name": "install.sh",
       "url": "https://raw.githubusercontent.com/FrizzleM/siboot/8e13dd2e13ad888de45bb866d65c200538d106d1/minis/install.sh",
       "sha256": "28aeefba5c4d99bbe19db5b3c041ce773864453ee87ae16249f7051c46649087",
-      "bytes": 6517
+      "bytes": 6517,
+      "route": "legacy-open-minis"
     },
     {
       "name": "siboot-aarch64",
       "url": "https://raw.githubusercontent.com/FrizzleM/siboot/8e13dd2e13ad888de45bb866d65c200538d106d1/minis/bin/siboot-aarch64",
       "sha256": "8a0a1633e4ab003d72620a6cd57495e7cc5974f834920b9752fb0ff9ac0678db",
-      "bytes": 12274664
+      "bytes": 12274664,
+      "route": "legacy-open-minis"
     },
     {
       "name": "SideInstaller.ipa",
@@ -56,14 +77,24 @@
       "sha256": "620a204073f98705288ad9d29e4b61d312a3579d7daef83fc8d6dc0adcb0627b",
       "bytes": 11996821,
       "version": "2.4.1",
-      "bundleIdentifier": "com.frizzlem.sideinstaller"
+      "bundleIdentifier": "com.frizzlem.sideinstaller",
+      "route": "legacy-open-minis"
     }
   ],
-  "installationGuideRevision": 3,
+  "installationGuideRevision": 4,
   "recommendedSideStore": {
     "version": "0.7.0-alpha",
     "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
-    "evidence": "User-reported sign-in success; Wayfarer installation currently blocked by three active sideloaded apps."
+    "evidence": "User-reported sign-in success. Full a-Shell mini bootstrap and Wayfarer device acceptance remain unverified."
   },
-  "bootstrapCompatibility": "Existing Open Minis1.16+ only. Fresh phones without Minis use the upstream a-Shell guide."
+  "bootstrapCompatibility": "Default: a-Shell mini with siboot 2.1.0, installing SideStore directly. Legacy recovery: existing Open Minis 1.16+ only, with its existing signing store.",
+  "defaultBootstrap": {
+    "app": "a-Shell mini",
+    "appStoreURL": "https://apps.apple.com/app/a-shell-mini/id1543537943",
+    "sibootVersion": "2.1.0",
+    "sourceCommit": "8ef2e212193fe3d20e79e58c0f7a73be93ce2b32",
+    "installCommand": "curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell/install.sh | SIBOOT_BASE=https://raw.githubusercontent.com/FrizzleM/siboot/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32 sh",
+    "installs": "SideStore 0.7.0-alpha directly",
+    "physicalDeviceValidation": "Pending"
+  }
 }
