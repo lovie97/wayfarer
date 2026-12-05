@@ -14,10 +14,10 @@
       "bytes": 2976083
     },
     {
-      "file": "Wayfarer-install-kit-0.1.1.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-0.1.1.zip",
-      "sha256": "11e5de811c71e81a48917f9439c609bcf65b696ebc36772b5cec25f65db4d9f9",
-      "bytes": 2957041
+      "file": "Wayfarer-install-kit-9.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-9.zip",
+      "sha256": "81c2a00a5ed4a15fd467bcc5ef7ed78ece10017b98621422fd66b14311c3adcd",
+      "bytes": 2952285
     }
   ],
   "upstreamDownloads": [
@@ -38,7 +38,7 @@
       "route": "default-ashell-mini"
     }
   ],
-  "installationGuideRevision": 8,
+  "installationGuideRevision": 9,
   "recommendedSideStore": {
     "version": "0.7.0-alpha",
     "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
@@ -56,5 +56,13 @@
     "installCommand": "curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell/install.sh | SIBOOT_BASE=https://raw.githubusercontent.com/FrizzleM/siboot/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32 sh",
     "installs": "SideStore 0.7.0-alpha directly",
     "physicalDeviceValidation": "User-reported successful SideStore and Wayfarer build-1 installation. Fresh Developer Mode activation and renewal remain unverified."
+  },
+  "refreshSetup": {
+    "method": "Create a shortcut and select the local SideStore Refresh All Apps action",
+    "editorURL": "shortcuts://create-shortcut",
+    "requiresLocalActionSelection": true,
+    "requiresLocalAutomationSetup": true,
+    "verifiedAgainstSideStoreCommit": "6032424a0e56c1c319762e786099bdd9186a238b",
+    "physicalDeviceValidation": "Pending"
   }
 }

@@ -65,3 +65,19 @@ function applyStartingPoint() {
 }
 window.addEventListener('hashchange', applyStartingPoint);
 applyStartingPoint();
+
+// Direct help links reveal their answer before scrolling to it.
+function revealLinkedHelp() {
+  if (!location.hash) return;
+  const target = document.getElementById(location.hash.slice(1));
+  const help = target?.matches('details') ? target : target?.closest('details');
+  if (help) help.open = true;
+}
+window.addEventListener('hashchange', revealLinkedHelp);
+document.querySelectorAll('a[href^="#help-"]').forEach((link) => {
+  link.addEventListener('click', () => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (target?.matches('details')) target.open = true;
+  });
+});
+revealLinkedHelp();

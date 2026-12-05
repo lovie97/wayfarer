@@ -4,7 +4,7 @@ An iPhone location simulation app with its own branding, on-device pairing, fixe
 
 **[Install on your iPhone](https://lovie97.github.io/wayfarer/)** · **[Download the preview](https://github.com/lovie97/wayfarer/releases/tag/v0.1.1-build2)** · [Source and build guide](Wayfarer/README.md)
 
-The default iPhone setup is **a-Shell mini → siboot → SideStore 0.7.0-alpha → Wayfarer**. The guide links the two App Store downloads, provides one copyable setup command, and installs SideStore directly without a separate SideInstaller app. Wayfarer's own pairing and everyday location operation happen on the iPhone.
+The default iPhone setup is **a-Shell mini → siboot → SideStore 0.7.0-alpha → Wayfarer**. The guide shows the required steps in order, with one copyable setup command and optional troubleshooting. It installs SideStore directly and includes a one-time Shortcuts setup for automatic refresh. Wayfarer's own pairing and everyday location operation happen on the iPhone.
 
 With SideStore signed in and able to refresh itself, the install page opens the IPA directly in SideStore. Its optional [Wayfarer source](https://lovie97.github.io/wayfarer/source.json) provides future updates inside SideStore. A user confirmed SideStore 0.7.0-alpha and Wayfarer installation on iOS 27 using **Stable → Advanced → 0.7.0-alpha**. Wayfarer pairing and location operation still need device validation. Installing through SideStore does not automatically pair Wayfarer; the guide explains its separate confirmation in Settings.
 

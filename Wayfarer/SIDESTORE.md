@@ -1,146 +1,90 @@
-# Install Wayfarer on an iPhone with SideStore
+# Install Wayfarer on your iPhone
 
-Open the [Wayfarer installation page](https://lovie97.github.io/wayfarer/) for the illustrated, phone-friendly version of this guide. **If SideStore already works and can refresh itself, go straight to step 3.** You do not need Xcode or the Wayfarer source project to install the app.
+Use the [phone-friendly guide](https://lovie97.github.io/wayfarer/) for buttons and copyable setup commands.
 
-The default setup is **a-Shell mini → siboot → SideStore 0.7.0-alpha → Wayfarer**, entirely on the iPhone. a-Shell mini runs the setup tool, which installs SideStore directly. SideStore then installs and refreshes Wayfarer. LocalDevVPN provides the local connection used by these apps.
+You need an iPhone running **iOS 27 or later**, Wi-Fi, your Apple Account and your iPhone passcode. This is a development preview. Installation of build 1 is user-confirmed; this update, pairing, location changes and restoration still need device verification.
 
-This is a **development preview**. One user confirmed installation through a-Shell mini and SideStore on iOS 27. Pairing, location changes, restoration and renewal still need physical verification for this update. Step 8 describes SideStore’s official computer-assisted fallback if the phone setup cannot proceed.
+**Already have working SideStore?** Connect Wi-Fi and LocalDevVPN, refresh SideStore itself, then skip to **4. Install Wayfarer**.
 
-## 1. Prepare your iPhone
+## 1. Get two free apps
 
-You need:
+- [Get a-Shell mini](https://apps.apple.com/app/a-shell-mini/id1543537943).
+- [Get LocalDevVPN](https://apps.apple.com/app/localdevvpn/id6755608044).
 
-- An iPhone running **iOS 27 or newer**, with a passcode.
-- An Apple Account for signing. A free account can be used, subject to the limits in step 6.
-- **Wi-Fi** for installation and refreshes.
-- [a-Shell mini from the App Store](https://apps.apple.com/app/id1543537943).
-- [LocalDevVPN from the App Store](https://apps.apple.com/app/localdevvpn/id6755608044).
-- The [Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-0.1.1-unsigned.ipa), either by itself or inside the [installation kit](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-0.1.1.zip).
+Open **LocalDevVPN**, allow its VPN configuration, then tap **Connect**. Keep it connected throughout setup.
 
-Open LocalDevVPN, tap **Connect**, and allow its VPN configuration when iOS asks. Enter the iPhone passcode if requested. Keep it connected when installing, updating or refreshing with SideStore and when using Wayfarer.
+## 2. Start setup in a-Shell mini
 
-Open a-Shell mini. **When the Local Discovery pop-up appears, tap Allow.** Also tap **Allow** if iOS asks for Local Network access. If previously denied, enable it in **iPhone Settings → Privacy & Security → Local Network → a-Shell mini**.
+Open the [setup step](https://lovie97.github.io/wayfarer/#setup-ashell) and tap **Copy setup command**. Open **a-Shell mini**, paste it and press **Return**.
 
-Open **iPhone Settings → Privacy & Security → Developer Mode**. Enable it, restart when prompted, then confirm after restarting. If the toggle is missing, continue to siboot’s pairing step below: its maintainer says the toggle appears while siboot waits to pair. This fresh-phone case remains unverified here.
+For offline use, copy this entire command: `curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell/install.sh | SIBOOT_BASE=https://raw.githubusercontent.com/FrizzleM/siboot/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32 sh`
 
-## 2. Install SideStore with a-Shell mini
+**When Local Discovery or Local Network appears, tap Allow.** Wait for the setup screen to open. To open it again later, type `siboot` in a-Shell mini.
 
-Skip this section if SideStore already works and can refresh itself.
+## 3. Install SideStore
 
-**Open the setup tool:**
+1. In the setup screen, choose **Install → SideStore → Stable → Advanced → 0.7.0-alpha**.
+2. Tap **Install SideStore 0.7.0-alpha**, then **Start pairing**.
+3. Keep the small video playing. Open **Settings → Privacy & Security → Developer Mode → Pair with siboot**. Enter your passcode and the pairing code when asked.
+4. Return to **a-Shell mini** and finish Apple Account sign-in. Keep it open until installation finishes.
+5. Open **SideStore**, finish setup with the same Apple Account, then go to **My Apps** and tap SideStore’s days-remaining counter to refresh it.
 
-1. Connect Wi-Fi and LocalDevVPN, then open **a-Shell mini**.
-2. Paste this entire command into its terminal and press Return: `curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell/install.sh | SIBOOT_BASE=https://raw.githubusercontent.com/FrizzleM/siboot/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32 sh`
-3. Wait for siboot to open its setup page inside a-Shell mini. If the **Local Discovery** pop-up appears here, tap **Allow** to continue. Keep a-Shell mini open during installation. To reopen this tool later, type `siboot` and press Return.
+Continue once SideStore refreshes successfully. If Developer Mode is missing or disabled, see the help below.
 
-The command uses a fixed siboot 2.1.0 installer and download location; the installer checks the downloaded program’s SHA-256 before loading it. You can [review the pinned installer](https://github.com/FrizzleM/siboot/blob/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell/install.sh) and [upstream instructions](https://github.com/FrizzleM/siboot/blob/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell/README.md).
+## 4. Install Wayfarer
 
-**Install SideStore 0.7.0-alpha:**
+Open the [installation page](https://lovie97.github.io/wayfarer/#install), tap **Install with SideStore**, confirm in SideStore, then open Wayfarer.
 
-1. In siboot’s **Install** tab, tap the app selector and choose **SideStore**.
-2. Select **Stable**, open **Advanced**, and choose **0.7.0-alpha**. This named version appears under Stable despite its alpha name.
-3. Confirm **Install SideStore 0.7.0-alpha**, then tap it. This route was confirmed by a user who successfully installed SideStore and Wayfarer on iOS 27.
+If using this offline kit, extract the ZIP in Files. Open **SideStore → My Apps → +** and select `Wayfarer-0.1.1-unsigned.ipa`. SideStore signs and installs it.
 
-If the version list cannot load, the [installation page](https://lovie97.github.io/wayfarer/) also has a download and copy-link button for the [fixed official IPA](https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa). In siboot, choose **Custom .ipa → Paste a download link**, paste `https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa`, tap **Get**, and keep **Set up as SideStore** enabled before installing. If a selected file reports “This file is not an IPA,” use the confirmed version-picker path above; the official download itself has been verified as a valid archive.
+## 5. Pair Wayfarer with your iPhone
 
-**Pair and finish installation:**
+Wayfarer needs its own one-time pairing, separate from SideStore. Keep LocalDevVPN connected.
 
-1. Tap **Start pairing** when prompted and keep the **Picture in Picture** player open while switching to Settings. Tap **Allow** if a Local Discovery or Local Network permission pop-up appears.
-2. Open **iPhone Settings → Privacy & Security → Developer Mode → Pair with siboot**. Enter the iPhone passcode and the six-digit code shown by siboot.
-3. If Developer Mode only now becomes available, enable it, restart and confirm. Reconnect LocalDevVPN, open a-Shell mini, type `siboot`, then select **SideStore → Stable → Advanced → 0.7.0-alpha** and start pairing again. If the toggle still does not appear, see step 8.
-4. Return to a-Shell mini and complete Apple Account sign-in and verification locally in the setup tool. Select your team if asked. Keep a-Shell mini in the foreground until installation finishes; retain Picture in Picture whenever the setup asks you to switch apps.
-5. If iOS requests developer trust, open **Settings → General → VPN & Device Management**, select the developer account and follow the trust prompts.
+1. Complete Wayfarer’s introduction. Allow **Local Network** access, then open **Device Setup → Pair This iPhone**.
+2. Open **Settings → Privacy & Security → Developer Mode**. Leave Developer Mode enabled and return to Wayfarer.
+3. Tap **Begin Pairing**. Switch back to Settings, choose **Pair with Wayfarer**, and enter Wayfarer’s six-digit code.
+4. Return to Wayfarer and wait for pairing to finish.
 
-The installation website does not ask for Apple Account credentials. If setup cannot use an existing signing identity, preserve the existing apps and signing store rather than revoking a certificate to bypass the error.
+To use it, choose a place and tap **Start Location**. Keep LocalDevVPN connected. When finished, tap **Stop & Restore** and wait for confirmation.
 
-**Complete SideStore’s first refresh:**
+## 6. Set up automatic refresh
 
-1. Open SideStore and finish its setup using the same Apple Account.
-2. Keep Wi-Fi and LocalDevVPN connected. Open **My Apps** and refresh **SideStore itself before installing Wayfarer**, using its days-remaining control or refresh action.
-3. Follow SideStore’s signing prompts. If SideStore returns to the Home Screen during its own refresh, wait briefly and reopen it.
-4. Continue when SideStore can refresh itself successfully. With a free account, a renewed installation commonly shows **7 DAYS**.
+Free Apple Accounts need a refresh before seven days. Keep SideStore’s expiry alerts enabled.
 
-SideStore and Wayfarer each occupy one sideloaded-app slot. a-Shell mini and LocalDevVPN installed from the App Store do not use these slots.
+1. Tap **Create Refresh Shortcut** on the [guide](https://lovie97.github.io/wayfarer/#refresh), or open **Shortcuts → +**. Search for **Refresh All Apps** and add the action from **SideStore**. Name the shortcut **Refresh Wayfarer** and save it.
+2. With Wi-Fi and LocalDevVPN connected, keep the phone unlocked and run it once. Open SideStore if asked. A successful refresh normally returns free-account counters to about **7 days**.
+3. On iOS 27, open the shortcut and choose **Edit → Automation → Time of Day**. Set it to run daily at a time you normally use your phone on Wi-Fi.
+4. To permit automatic execution, open the shortcut’s **Edit → options → Privacy** and enable **Allow Running When Locked**. Allow any action-specific permissions when asked.
 
-## 3. Install Wayfarer entirely on the iPhone
+Keep **LocalDevVPN** connected. Enable SideStore’s **Background Refresh**, plus iOS **Background App Refresh** and notifications for SideStore. This refreshes SideStore and all its active apps. Finish active location sessions before testing it.
 
-**Quick route:** once SideStore can sign in and refresh itself, open the [installation page](https://lovie97.github.io/wayfarer/) on your iPhone and tap **Install with SideStore**. Confirm in SideStore; it downloads and signs the IPA directly. You can also tap **Add Wayfarer to SideStore for future updates** and confirm the source. Both use SideStore’s supported URL schemes and do not change its authentication settings.
+Automatic renewal may still need an unlock, a working connection or renewed sign-in. Allow Running When Locked does not override Apple’s device-unlock requirements. Follow expiry alerts and refresh manually if needed. Installing new Wayfarer versions is separate.
 
-**If SideStore sign-in returns error 503:** complete SideStore sign-in before installing Wayfarer. The official 0.7.0-alpha build resolved sign-in in one user test. A working installation does not need replacement. Follow [SideStore’s troubleshooting guide](https://github.com/SideStore/SideStore-Docs/blob/main/docs/troubleshooting/common-issues.mdx) if the error continues.
+## Only if you get stuck
 
-**Manual file-import fallback:**
+**Developer Mode is missing or disabled:** while siboot waits to pair, check **Settings → Privacy & Security → Developer Mode**. Enable it, restart and confirm if asked. Reconnect LocalDevVPN, reopen a-Shell mini, type `siboot` and repeat step 3. If the toggle never appears, use [SideStore’s official setup fallback](https://docs.sidestore.io/docs/installation/install), which requires a computer. Fresh-device activation remains unverified here.
 
-1. Save the supplied IPA to the iPhone’s **Files** app. For a Safari download, use Downloads or **Share → Save to Files**. If you received `Wayfarer-install-kit-0.1.1.zip`, tap it in Files to extract it; use the IPA inside the extracted folder.
-2. Join Wi-Fi and make sure **LocalDevVPN is connected**.
-3. Open **SideStore → My Apps**.
-4. Tap **+** (the add/sideload action), choose **Files** if offered, and select `Wayfarer-0.1.1-unsigned.ipa`.
-5. Let SideStore finish signing and installing the app. “Unsigned” is expected: SideStore supplies the signing step using your Apple Account.
-6. Open **Wayfarer** from the Home Screen. If iOS asks you to trust the developer, return to **Settings → General → VPN & Device Management** and follow its prompts.
+**iOS asks you to trust the developer:** use **Settings → General → VPN & Device Management** and follow its trust prompts.
 
-Install this as a standalone SideStore app. LiveContainer is not part of this guide. Wayfarer occupies one active sideloaded-app slot; SideStore occupies another. LocalDevVPN installed from the App Store does not use a sideloaded-app slot.
+**SideStore 0.7.0-alpha is not in the list:** it is under **Stable → Advanced**, despite its alpha name. If the list cannot load, use [this fixed IPA link](https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa). In siboot, choose **Custom .ipa → Paste a download link**, paste the URL and tap **Get**. Keep **Set up as SideStore** enabled. If a file picker says the file is not an IPA, try the named version-picker path in step 3.
 
-## 4. Pair this iPhone inside Wayfarer
+**SideStore sign-in fails or shows 503:** use the named **0.7.0-alpha** build. Complete sign-in before installing Wayfarer. A 503 alone does not mean you should remove developer profiles or revoke certificates. See [SideStore troubleshooting](https://github.com/SideStore/SideStore-Docs/blob/main/docs/troubleshooting/common-issues.mdx).
 
-Wayfarer needs its own confirmation in iPhone Settings. Installation through SideStore does not automatically pair it. If a saved record is already present but connecting fails, select **Pair This iPhone Again** in Device Setup. It preserves the existing record until the new pairing succeeds and keeps interrupted sessions available for restoration.
+**Wayfarer shows pairing saved, but Start fails:** keep LocalDevVPN connected and Local Network access enabled for Wayfarer. Open **Device Setup → Pair This iPhone Again** and repeat step 5. From an interrupted session, tap **Open Device Setup**. Return to restore or resume afterward. Do not import SideStore’s pairing file into Wayfarer.
 
-1. Keep Developer Mode enabled and LocalDevVPN connected. Use Wi-Fi for this first setup.
-2. Open Wayfarer and complete the introduction. Anonymous usage sharing is optional and starts off.
-3. Open **Device Setup → Pair This iPhone**. Tap **Allow** when the **Local Discovery** or **Local Network** permission pop-up appears. Allow notifications if you want to see the pairing-code notification while in Settings.
-4. Read **Get Settings ready**. Open **Settings → Privacy & Security → Developer Mode**, then return to Wayfarer.
-5. Tap **Begin Pairing** in Wayfarer. The timed attempt starts now.
-6. Return to the Developer Mode screen in Settings and choose **Pair with Wayfarer** when it appears.
-7. Enter the six-digit code displayed by Wayfarer. Its notification can help you read the code while switching apps.
-8. Return to Wayfarer and wait for pairing to finish. The pairing record is stored in this iPhone’s device-only Keychain.
+**The refresh action is missing:** open SideStore once, then search in Shortcuts for **Refresh All Apps**. The guide’s button opens an empty shortcut. Add the action from your installed SideStore, then set its daily schedule.
 
-If a code expires, use **Try Pairing Again** and complete a new attempt. SideStore’s pairing file and Wayfarer’s pairing record are different: do not import a SideStore pairing file into Wayfarer.
+**Shortcuts uses the older layout:** open **Automation → + → Time of Day → Daily → Run Immediately**, then select **Refresh Wayfarer**. See [Apple’s current automation guide](https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios) for iOS 27.
 
-## 5. Start and stop a location session
+**Updating Wayfarer:** save a backup, keep the existing app installed, and import the newer IPA through the same SideStore account. Finish an active location session with **Stop & Restore** before updating. The [installation page](https://lovie97.github.io/wayfarer/#help-updates) also links the Wayfarer source for future updates.
 
-1. Keep LocalDevVPN connected. Open Wayfarer and search for a place, enter latitude and longitude, or tap the map.
-2. For a fixed position, tap **Start Location**. For movement, select Walking, Driving or Cycling and preview a route. **Movement** also offers manual drawing, GPX import and joystick control.
-3. Wait for the connection to become active. The intended effect is to change the location reported by iOS to location-consuming apps; it does not change your internet IP address.
-4. When finished, choose **Stop & Restore** and confirm. Keep Wayfarer open until its restoration result is shown. Another app may need a fresh location sample before showing your real position.
-5. If restoration is unconfirmed, reconnect LocalDevVPN and retry restoration. After an interruption, use Wayfarer’s recovery choices. Closing the app is not a confirmed restoration operation.
+**App limits:** free accounts normally allow **three active sideloaded apps**, including SideStore, and **ten App IDs within seven days**. Removing an app does not immediately free an App ID registration. a-Shell mini and LocalDevVPN from the App Store do not use sideloaded-app slots. See the [SideStore FAQ](https://docs.sidestore.io/docs/faq).
 
-Wayfarer has its own guided cellular connection flow for everyday sessions. This does not remove SideStore’s Wi-Fi requirement for signing and refreshes. Background and screen-lock operation are subject to iOS execution limits.
+**SideStore pairing-file errors:** follow its [pairing repair guide](https://docs.sidestore.io/docs/advanced/pairing-file). That repair can require a computer. Wayfarer’s pairing does not repair SideStore’s file.
 
-## 6. Keep the apps working
+## Downloads and source
 
-With a free Apple Account, SideStore documents **seven-day app expiry**. Refresh **both SideStore and Wayfarer before their counters reach zero**.
+[Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-0.1.1-unsigned.ipa) · [Offline kit, guide 9](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-9.zip) · [Versions and checksums](https://lovie97.github.io/wayfarer/versions.json) · [Validation record](https://github.com/lovie97/wayfarer/blob/main/Wayfarer/VALIDATION.md).
 
-1. Join Wi-Fi and connect LocalDevVPN.
-2. If Wayfarer has an active location session, complete **Stop & Restore** before updating or refreshing the app.
-3. Open **SideStore → My Apps** and refresh the apps, using their days-remaining controls or **Refresh All** where available.
-4. Check that both expiry counters have renewed. Keep LocalDevVPN connected when returning to Wayfarer.
-
-Free-account signing also has limits of **three active sideloaded apps, including SideStore**, and **ten App IDs registered within seven days**. These are separate limits. Removing an app does not immediately free an App ID registration; see the [SideStore FAQ](https://docs.sidestore.io/docs/faq).
-
-For a new Wayfarer version, first save a backup from **Wayfarer → Settings → Backup & Restore**. Import the newer IPA through SideStore over the existing installation, using the same account and app identity. Do not delete the installed app as a routine update step.
-
-## 7. If something goes wrong
-
-**“Maximum number of installed apps using a free developer profile”:** iOS already counts three active sideloaded apps, including apps installed by other tools that may not appear in SideStore. The displayed “10 App IDs Remaining” is a separate registration limit, not ten active app slots. Review your installed sideloaded apps and the limits in step 6 before retrying.
-
-**SideStore cannot install or refresh:** verify Wi-Fi, LocalDevVPN, Apple Account sign-in, available active-app slots and App ID limits. Complete SideStore’s own first refresh if this is a new setup. Follow its [current troubleshooting guide](https://docs.sidestore.io/docs/troubleshooting/common-issues).
-
-**SideStore reports an invalid pairing file:** follow the [SideStore pairing-file repair guide](https://docs.sidestore.io/docs/advanced/pairing-file). Repair may require iloader and a computer, particularly after an iOS update or device reset. Re-pairing in Wayfarer does not repair SideStore’s file.
-
-**Wayfarer does not appear in the Developer Mode pairing screen:** make sure you tapped Begin Pairing, the attempt has not expired, LocalDevVPN is connected, and Local Network access is enabled for Wayfarer in Settings. Return to Wayfarer and retry.
-
-**Wayfarer has pairing but cannot connect:** “Pairing saved” confirms local storage only. Device Setup shows the latest connection error. Keep LocalDevVPN connected and follow that specific message. For a rejected pairing, use **Pair This iPhone Again**; an interrupted session now has **Open Device Setup** so you can repair pairing without clearing it. Return to that session to restore or resume after pairing. **Connection Health → Run Connection Check** checks discovery without changing your location.
-
-**The app expires or will not open:** use SideStore’s recovery instructions for your expiry/signing error. Preserve the installed app and its data where possible. Reinstallation after deleting the app is not a backup strategy.
-
-**A location session fails or stops in the background:** reopen Wayfarer and use the offered recovery or restoration action. Capture a report from Connection Health if needed. This development build still needs real-device validation under the exact SideStore/iOS versions in use.
-
-## 8. Optional official computer-assisted fallback
-
-If the phone setup cannot proceed, SideStore also provides an [official computer-assisted installation guide](https://docs.sidestore.io/docs/installation/install) using [iloader](https://iloader.app). Follow its [prerequisites](https://docs.sidestore.io/docs/installation/prerequisites) for your computer. That guide may install a different release; use the fixed IPA route in step 2 for the exact **0.7.0-alpha** version covered here.
-
-A computer may also be needed for [SideStore pairing-file repair](https://docs.sidestore.io/docs/advanced/pairing-file). Wayfarer’s own pairing still takes place on the iPhone.
-
-## Source of these instructions
-
-Checked 4 December 2026 against Wayfarer’s screens, [siboot’s a-Shell instructions](https://github.com/FrizzleM/siboot/tree/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell), and official SideStore documentation. This guide uses siboot 2.1.0 and official SideStore 0.7.0-alpha.
-
-If the official SideStore website is unavailable, its documents are also available in GitHub: [prerequisites](https://github.com/SideStore/SideStore-Docs/blob/main/docs/installation/prerequisites.mdx), [installation](https://github.com/SideStore/SideStore-Docs/blob/main/docs/installation/install.mdx), [FAQ](https://github.com/SideStore/SideStore-Docs/blob/main/docs/faq.mdx), [troubleshooting](https://github.com/SideStore/SideStore-Docs/blob/main/docs/troubleshooting/common-issues.mdx), and [pairing repair](https://github.com/SideStore/SideStore-Docs/blob/main/docs/advanced/pairing-file.mdx).
+The setup command uses pinned siboot 2.1.0. [Review its source](https://github.com/FrizzleM/siboot/tree/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell). Guide revision 9, checked 4 December 2026.

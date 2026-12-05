@@ -1,2 +1,2 @@
 83c89c87034ee48a9754ed6bb1e87e8e7d18baa547b347894e191a562b7976da  Wayfarer-0.1.1-unsigned.ipa
-11e5de811c71e81a48917f9439c609bcf65b696ebc36772b5cec25f65db4d9f9  Wayfarer-install-kit-0.1.1.zip
+81c2a00a5ed4a15fd467bcc5ef7ed78ece10017b98621422fd66b14311c3adcd  Wayfarer-install-kit-9.zip
