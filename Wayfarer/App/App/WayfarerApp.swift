@@ -40,7 +40,7 @@ struct WayfarerApp: App {
                 .environment(appModel)
                 .environment(\.locale, language.locale)
                 .environment(\.layoutDirection, language.isRightToLeft ? .rightToLeft : .leftToRight)
-                .tint(Color(red: 0.02, green: 0.48, blue: 0.46))
+                .tint(WayfarerStyle.accent)
                 .preferredColorScheme(preferredColorScheme)
                 .animation(
                     reduceMotion ? nil : .easeInOut(duration: 0.25),

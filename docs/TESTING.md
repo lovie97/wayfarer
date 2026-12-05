@@ -1,6 +1,12 @@
 # Install-page verification
 
-Updated 4 December 2026 for guide revision 12 and Wayfarer 0.1.1 (build 2). The application is a development preview.
+Updated 4 December 2026 for guide revision 13 and Wayfarer 0.1.1 (build 3). The application is a development preview.
+
+## Guide 13 and the refreshed interface
+
+Guide 13 points all current install/download links, release notes, the source feed and checksum manifest to version 0.1.1, build 3. It explains the Wayfarer connection header, bookmark, map-style button, integrated travel modes, copying a place, route detail expansion and Settings → Appearance → Theme → Auto/Light/Dark. Existing users are instructed to update the installed app using the same SideStore account. The offline kit includes build 3 and the revised guide. The signed noon-preset shortcut remains byte-identical to guide 12.
+
+Local browser checks passed at 375 and 1440 pixels: build-3 install URL, guide revision, both starting-point tabs, the new interface/dark-mode help, refresh steps, expanded troubleshooting, no horizontal overflow, no JavaScript errors and no local resource failures. The offline guide passed at 375 pixels, including the new UI instructions and existing refresh steps. Screenshots were inspected. Evidence is under `Wayfarer/build/site-checks/guide13/`. The app source passed 33 iOS unit/UI tests; build-3 phone installation and live location acceptance remain pending.
 
 ## Current setup and user report
 

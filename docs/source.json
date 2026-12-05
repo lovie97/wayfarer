@@ -4,7 +4,7 @@
   "identifier": "app.wayfarer.source",
   "sourceURL": "https://lovie97.github.io/wayfarer/source.json",
   "subtitle": "iPhone location simulation · development preview",
-  "description": "Official Wayfarer preview source. Requires a working, signed-in SideStore installation and iOS 27 or later. Build-1 installation is user-confirmed; build-2 update, on-device pairing, location changes and restoration still need physical validation.",
+  "description": "Official Wayfarer preview source. Requires a working, signed-in SideStore installation and iOS 27 or later. Build-1 installation is user-confirmed; build-3 update, on-device pairing, location changes and restoration still need physical validation.",
   "website": "https://lovie97.github.io/wayfarer/",
   "iconURL": "https://lovie97.github.io/wayfarer/app-icon.png",
   "tintColor": "00847C",
@@ -14,10 +14,20 @@
       "bundleIdentifier": "app.wayfarer.location",
       "developerName": "lovie97",
       "subtitle": "Development preview · iOS 27+",
-      "localizedDescription": "Choose fixed locations, walking/driving/cycling routes, manual or freehand routes, GPX, and joystick movement. Includes favourites, history, backups, recovery and ten languages. Requires LocalDevVPN. Development preview: physical iOS 27 pairing, location changes, restoration, background behavior and signing renewal remain unverified. SideStore sign-in must already work; adding this source does not repair Apple authentication.",
+      "localizedDescription": "Auto, Light and Dark appearance with a distinct Wayfarer interface. Choose fixed locations, walking/driving/cycling routes, manual or freehand routes, GPX, and joystick movement. Includes favourites, history, backups, recovery and ten languages. Requires LocalDevVPN. Development preview: physical iOS 27 pairing, location changes, restoration, background behavior and signing renewal remain unverified. SideStore sign-in must already work; adding this source does not repair Apple authentication.",
       "iconURL": "https://lovie97.github.io/wayfarer/app-icon.png",
       "tintColor": "00847C",
       "versions": [
+        {
+          "version": "0.1.1",
+          "buildVersion": "3",
+          "date": "2026-12-05T04:38:02Z",
+          "localizedDescription": "Refreshed Wayfarer interface with Auto, Light and Dark appearance, illustrated travel modes, clearer route metrics and map-style access from the map. 33 iOS unit/UI tests passed. Install over the existing app with the same SideStore account. Build-3 physical installation and location acceptance remain pending.",
+          "downloadURL": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build3/Wayfarer-0.1.1-unsigned.ipa",
+          "size": 2987561,
+          "sha256": "8c2aa78d115c3c1f1938dae77e67a44a3e8db796bb1161b6c5131219485610ca",
+          "minOSVersion": "27.0"
+        },
         {
           "version": "0.1.1",
           "buildVersion": "2",

@@ -130,6 +130,7 @@
 "Every recently used location will be removed. Your favourites will be kept." = "Alle zuletzt verwendeten Orte werden entfernt. Deine Favoriten bleiben erhalten.";
 "Excluded" = "Ausgeschlossen";
 "Excluded From Statistics" = "Nicht in Statistiken enthalten";
+"Expand route details" = "Routendetails einblenden";
 "Export GPX" = "GPX exportieren";
 "Favourite name" = "Name des Favoriten";
 "Favourites" = "Favoriten";
@@ -197,6 +198,7 @@
 "Location active at %@" = "Standort bei %@ aktiv";
 "Location copied" = "Standort kopiert";
 "Location session active" = "Standortsitzung aktiv";
+"Location, at your pace." = "Standort in deinem Tempo.";
 "Looking for a securely stored pairing record." = "Sicher gespeicherter Kopplungsdatensatz wird gesucht.";
 "Mainland China Correction" = "Korrektur für Festlandchina";
 "Make sure LocalDevVPN is connected, switch mobile data off briefly, then return to Wayfarer." = "Stelle sicher, dass LocalDevVPN verbunden ist, schalte mobile Daten kurz aus und kehre zu Wayfarer zurück.";

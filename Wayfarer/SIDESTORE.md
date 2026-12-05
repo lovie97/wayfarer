@@ -35,7 +35,7 @@ Continue once SideStore refreshes successfully. If Developer Mode is missing or 
 
 Open the [installation page](https://lovie97.github.io/wayfarer/#install), tap **Install with SideStore**, confirm in SideStore, then open Wayfarer.
 
-If using this offline kit, extract the ZIP in Files. Open **SideStore → My Apps → +** and select `Wayfarer-0.1.1-unsigned.ipa`. SideStore signs and installs it.
+If using this offline kit, extract the ZIP in Files. Open **SideStore → My Apps → +** and select `Wayfarer-0.1.1-unsigned.ipa`. SideStore signs and installs it. This is version 0.1.1, build 3. To update, use the same SideStore account and install over the existing Wayfarer app.
 
 ## 5. Pair Wayfarer with your iPhone
 
@@ -47,6 +47,10 @@ Wayfarer needs its own one-time pairing, separate from SideStore. Keep LocalDevV
 4. Return to Wayfarer and wait for pairing to finish.
 
 To use it, choose a place and tap **Start Location**. Keep LocalDevVPN connected. When finished, tap **Stop & Restore** and wait for confirmation.
+
+**Build 3 controls and appearance:** tap the **Wayfarer connection status at the top left** to open Device Setup. The **bookmark button** opens favourites and history. Choose **Walking, Driving or Cycling** inside the location panel; **Movement** opens Draw Route, Import GPX and Joystick. The **map button** beside the location arrow switches Standard, Satellite and Hybrid maps.
+
+For dark mode, open the **sliders button (Settings) → Appearance → Theme → Dark**. Choose **Light** for the light palette or **Auto** to follow your iPhone’s appearance. Tap a selected place’s name or copy icon to copy it. The route preview’s chevron expands or collapses its details.
 
 ## 6. Set up automatic refresh
 
@@ -100,6 +104,6 @@ This refreshes SideStore and all its active apps. Automatic renewal can still ne
 
 ## Downloads and source
 
-[Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-0.1.1-unsigned.ipa) · [Offline kit, guide 12](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-12.zip) · [Versions and checksums](https://lovie97.github.io/wayfarer/versions.json) · [Validation record](https://github.com/lovie97/wayfarer/blob/main/Wayfarer/VALIDATION.md).
+[Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build3/Wayfarer-0.1.1-unsigned.ipa) · [Offline kit, guide 13](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build3/Wayfarer-install-kit-13.zip) · [Versions and checksums](https://lovie97.github.io/wayfarer/versions.json) · [Validation record](https://github.com/lovie97/wayfarer/blob/main/Wayfarer/VALIDATION.md).
 
-The setup command uses pinned siboot 2.1.0. [Review its source](https://github.com/FrizzleM/siboot/tree/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell). Guide revision 12, checked 4 December 2026.
+The setup command uses pinned siboot 2.1.0. [Review its source](https://github.com/FrizzleM/siboot/tree/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell). Guide revision 13, checked 4 December 2026.

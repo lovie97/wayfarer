@@ -6,6 +6,8 @@ This is a development build. The simulator build and automated checks validate a
 
 ## Features
 
+Build 3 includes a refreshed Wayfarer header, integrated travel-mode controls, clearer route metrics and a map-style shortcut. Choose **Settings → Appearance → Theme → Auto, Light or Dark** using the sliders button at the top right. Tap the Wayfarer status header for Device Setup and the bookmark for saved places.
+
 - On-device PIN pairing, device-only Keychain storage, import/replace/remove pairing, expiry guidance and local connection checks.
 - Place and coordinate search, map selection, map styles, favourites, recent places and last-location suggestions.
 - Fixed-location sessions, walking/driving/cycling directions, custom speeds, pause/resume, reverse and redirect.

@@ -7,20 +7,15 @@ struct ConnectionBadge: View {
         HStack(spacing: 7) {
             Circle()
                 .fill(color)
-                .frame(width: 8, height: 8)
+                .frame(width: 6, height: 6)
 
             Text(LocalizedStringKey(label))
-                .font(.caption.weight(.semibold))
+                .font(.caption2.weight(.medium))
 
             Image(systemName: "chevron.right")
                 .font(.caption2.weight(.bold))
                 .foregroundStyle(.secondary)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .frame(minHeight: 44)
-        .background(.regularMaterial, in: Capsule())
-        .shadow(color: .black.opacity(0.08), radius: 8, y: 3)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Connection status: \(L10n.t(label))"))
     }
@@ -38,9 +33,9 @@ struct ConnectionBadge: View {
     private var color: Color {
         switch state {
         case .notConfigured: .orange
-        case .ready: .blue
+        case .ready: WayfarerStyle.accent
         case .connecting: .blue
-        case .active: .blue
+        case .active: WayfarerStyle.accent
         case .failed: .red
         }
     }

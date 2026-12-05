@@ -130,6 +130,7 @@
 "Every recently used location will be removed. Your favourites will be kept." = "כל המיקומים האחרונים יוסרו. המועדפים יישמרו.";
 "Excluded" = "לא כלול";
 "Excluded From Statistics" = "לא נכלל בסטטיסטיקה";
+"Expand route details" = "הרחבת פרטי המסלול";
 "Export GPX" = "ייצוא GPX";
 "Favourite name" = "שם מועדף";
 "Favourites" = "מועדפים";
@@ -197,6 +198,7 @@
 "Location active at %@" = "המיקום פעיל ב-%@";
 "Location copied" = "המיקום הועתק";
 "Location session active" = "הפעלת מיקום פעילה";
+"Location, at your pace." = "מיקום, בקצב שלך.";
 "Looking for a securely stored pairing record." = "מחפשים רשומת קישור שמורה באופן מאובטח.";
 "Mainland China Correction" = "תיקון לסין היבשתית";
 "Make sure LocalDevVPN is connected, switch mobile data off briefly, then return to Wayfarer." = "ודאו ש-LocalDevVPN מחובר, כבו לרגע את הנתונים הסלולריים וחזרו ל-Wayfarer.";

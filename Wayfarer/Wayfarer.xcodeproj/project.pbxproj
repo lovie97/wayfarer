@@ -27,6 +27,7 @@
 		4C15F4D267F06861437783F7 /* BackupRestoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5096DF9BA172F6D7E0E95C93 /* BackupRestoreView.swift */; };
 		52460189B8CBEB9B012785FF /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 50AE9539DE4861F10C62778E /* LICENSE */; };
 		5287ADFEF00072DE595A7FF0 /* OnDevicePairingCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E4960B31EF8B179FF6C4E1B /* OnDevicePairingCoordinator.swift */; };
+		56BD0420B424DAB6FF377BE5 /* WayfarerStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E8C56987902820F725B66C2 /* WayfarerStyle.swift */; };
 		5A08CB30E80BE1168FC2804F /* UsageStatisticsPrivacyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8391DBF4C39A31C061F1B60B /* UsageStatisticsPrivacyView.swift */; };
 		5A8315511915DA7640045519 /* SessionRecoveryRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AEEB76BFFDE0830323B4D86 /* SessionRecoveryRecord.swift */; };
 		5B4BECC34CEF1EC5D3FE038D /* MapSearchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86892E504137A2DAB997FA60 /* MapSearchBar.swift */; };
@@ -124,6 +125,7 @@
 		5AEEB76BFFDE0830323B4D86 /* SessionRecoveryRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRecoveryRecord.swift; sourceTree = "<group>"; };
 		5C84D1B64560C538C9BCAA2D /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		5DF4B50744EF669B48A3C7D9 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		5E8C56987902820F725B66C2 /* WayfarerStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WayfarerStyle.swift; sourceTree = "<group>"; };
 		5F6E27A9B7346F3FFF4F3C3C /* GPXCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GPXCodec.swift; sourceTree = "<group>"; };
 		5F8095F0EF3F4C689363E5CE /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		639998DAFF549FB8A30669D1 /* DataPolicies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataPolicies.swift; sourceTree = "<group>"; };
@@ -247,6 +249,7 @@
 				46EAD093C4040225F6E7EB91 /* MobileDataGuidanceView.swift */,
 				10E404F416092380E9184F58 /* SessionRecoveryView.swift */,
 				F9EC0CBAD66B25A69A0D6796 /* StatusCard.swift */,
+				5E8C56987902820F725B66C2 /* WayfarerStyle.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -653,6 +656,7 @@
 				D9F386B1E6DDE57ACAABCFF6 /* WalkingRoutePreviewCard.swift in Sources */,
 				66DEF80938446ED82A86E1C9 /* WalkingSimulationController.swift in Sources */,
 				8689B190F2879D9DE00919EE /* WayfarerApp.swift in Sources */,
+				56BD0420B424DAB6FF377BE5 /* WayfarerStyle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -844,7 +848,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -957,7 +961,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;

@@ -20,13 +20,13 @@ struct WalkingRoutePreviewCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Image(systemName: simulation.mode.symbol).foregroundStyle(.teal).font(.title2)
+                Image(systemName: simulation.mode.symbol).foregroundStyle(WayfarerStyle.accent).font(.title2)
                 VStack(alignment: .leading) {
                     Text(L10n.t(title)).font(.headline)
                     Text(destination.name).font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
                 }
                 Spacer()
-                Button { collapsed.toggle() } label: { Image(systemName: collapsed ? "chevron.up" : "chevron.down").frame(width: 44, height: 44) }.accessibilityLabel("Collapse route details")
+                Button { collapsed.toggle() } label: { Image(systemName: collapsed ? "chevron.up" : "chevron.down").frame(width: 44, height: 44) }.accessibilityLabel(L10n.t(collapsed ? "Expand route details" : "Collapse route details"))
                 if !simulation.locksDestination { Button(action: onDone) { Image(systemName: "xmark.circle.fill").frame(width: 44, height: 44) }.accessibilityLabel("Close route") }
             }
             if !collapsed {
@@ -37,7 +37,7 @@ struct WalkingRoutePreviewCard: View {
                     metric("Arrive", Date.now.addingTimeInterval(simulation.remainingDuration).formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(L10n.language.locale)))
                 }
                 if simulation.locksDestination {
-                    ProgressView(value: simulation.progress).tint(.teal)
+                    ProgressView(value: simulation.progress).tint(WayfarerStyle.accent)
                     Text(appModel.routeUnits.speedString(simulation.liveSpeed)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                 } else {
                     if simulation.mode == .walking {
@@ -55,8 +55,8 @@ struct WalkingRoutePreviewCard: View {
             controls
             if case .failed(let message) = simulation.phase { Text(L10n.t(message)).font(.caption).foregroundStyle(.red) }
         }
-        .padding(16)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24))
+        .padding(18)
+        .wayfarerPanel()
         .confirmationDialog("Stop and restore your real location?", isPresented: $isConfirmingStop, titleVisibility: .visible) {
             Button("Stop & Restore", role: .destructive, action: onStop)
             Button("Cancel", role: .cancel) {}
@@ -99,7 +99,13 @@ struct WalkingRoutePreviewCard: View {
         }
     }
     private func metric(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .leading) { Text(L10n.t(label)).font(.caption).foregroundStyle(.secondary); Text(value).font(.subheadline.monospacedDigit()).lineLimit(1).minimumScaleFactor(0.7) }.frame(maxWidth: .infinity, alignment: .leading)
+        VStack(alignment: .leading, spacing: 5) {
+            Text(L10n.t(label)).font(.caption).foregroundStyle(.secondary)
+            Text(value).font(.system(.headline, design: .rounded).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(10)
+        .background(.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 14))
     }
     private var title: String {
         if simulation.isReconnecting { return "Reconnecting…" }

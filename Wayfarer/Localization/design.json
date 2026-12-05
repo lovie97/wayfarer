@@ -1,0 +1,24 @@
+{
+  "Location, at your pace.": {
+    "he": "מיקום, בקצב שלך.",
+    "ar": "الموقع، بالوتيرة التي تناسبك.",
+    "zh-Hans": "位置，随你步调。",
+    "zh-Hant": "位置，隨你步調。",
+    "ja": "自分のペースで、好きな場所へ。",
+    "vi": "Vị trí theo nhịp của bạn.",
+    "fr": "La localisation, à votre rythme.",
+    "de": "Standort in deinem Tempo.",
+    "es": "Ubicación, a tu ritmo."
+  },
+  "Expand route details": {
+    "he": "הרחבת פרטי המסלול",
+    "ar": "توسيع تفاصيل المسار",
+    "zh-Hans": "展开路线详情",
+    "zh-Hant": "展開路線詳情",
+    "ja": "ルートの詳細を展開",
+    "vi": "Mở rộng chi tiết lộ trình",
+    "fr": "Développer les détails de l’itinéraire",
+    "de": "Routendetails einblenden",
+    "es": "Ampliar detalles de la ruta"
+  }
+}

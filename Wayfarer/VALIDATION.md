@@ -1,6 +1,14 @@
 # Development validation — 4 December 2026
 
-## Automated results
+## UI refinement — build 3
+
+Build 3 introduces a rounded Wayfarer header, a shared warm-light/charcoal-dark surface palette, adaptive teal/mint accents, illustrated travel-mode buttons inside the location panel, larger location-copy targets, clearer route metrics and a direct map-style menu. Auto, Light and Dark remain available in Settings. The route collapse button now announces Expand or Collapse correctly. New text is included in all ten language catalogs. Native map rendering, location transport, pairing, route timing and simulation scheduling were not changed.
+
+The final source passed 28 unit tests and 5 UI tests with no failures: `build/Tests-20261205T043640Z.xcresult`. A simulator build also succeeded. The UI checks include coordinate selection, manual cycling routes, largest accessibility text and English → Spanish → Arabic switching. Manual simulator inspection verified Light and Dark themes, standard/hybrid map switching, manual route creation and the route detail collapse control. Simulator screenshots show an unpaired simulator; disabled location-start buttons are expected.
+
+Before the changes, iPhone Mirroring was used to inspect the installed app and exercise coordinate search, saved-place browsing, manual route creation and route preview. No physical-device location start, stop, pairing or replacement was performed in this pass. The Release iPhone archive succeeded and its IPA was verified as version 0.1.1, build 3, bundle identifier `app.wayfarer.location`, with ten language catalogs. Build 3 still needs signing/installation and on-device acceptance. Performance was assessed visually; no frame-rate benchmark was recorded.
+
+## Automated results — build 2 and earlier
 
 | Check | Result | Scope |
 | --- | --- | --- |

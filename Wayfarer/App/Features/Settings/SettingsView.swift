@@ -12,6 +12,16 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    HStack(spacing: 14) {
+                        Image(systemName: "location.north.circle.fill")
+                            .font(.system(size: 42)).foregroundStyle(WayfarerStyle.accent)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Wayfarer").font(.system(.title2, design: .rounded).weight(.bold))
+                            Text("Location, at your pace.").font(.subheadline).foregroundStyle(.secondary)
+                        }
+                    }.padding(.vertical, 8)
+                }
                 Section("Appearance") {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Theme")

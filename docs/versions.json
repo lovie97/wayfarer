@@ -1,23 +1,23 @@
 {
   "app": "Wayfarer",
   "version": "0.1.1",
-  "build": 2,
-  "releaseTag": "v0.1.1-build2",
+  "build": 3,
+  "releaseTag": "v0.1.1-build3",
   "prerelease": true,
   "runtimeRequirement": "iOS 27 or later",
-  "physicalDeviceValidation": "Build-1 installation user-confirmed on iOS 27; build-2 update, pairing, location changes and restoration pending.",
+  "physicalDeviceValidation": "Earlier installed UI inspected through iPhone Mirroring. Build-3 installation, pairing, location changes, restoration and renewal pending.",
   "downloads": [
     {
       "file": "Wayfarer-0.1.1-unsigned.ipa",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-0.1.1-unsigned.ipa",
-      "sha256": "83c89c87034ee48a9754ed6bb1e87e8e7d18baa547b347894e191a562b7976da",
-      "bytes": 2976083
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build3/Wayfarer-0.1.1-unsigned.ipa",
+      "sha256": "8c2aa78d115c3c1f1938dae77e67a44a3e8db796bb1161b6c5131219485610ca",
+      "bytes": 2987561
     },
     {
-      "file": "Wayfarer-install-kit-12.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-12.zip",
-      "sha256": "9529c1da96b0bd214d5261d9201d5b2dee39af7543fd8f412e258a9b8d494462",
-      "bytes": 2965455
+      "file": "Wayfarer-install-kit-13.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build3/Wayfarer-install-kit-13.zip",
+      "sha256": "63d42275c0ff075720cad739d40724ddccddf9b3f5b441cc833d084984d9759d",
+      "bytes": 2977825
     }
   ],
   "upstreamDownloads": [
@@ -38,7 +38,7 @@
       "route": "default-ashell-mini"
     }
   ],
-  "installationGuideRevision": 12,
+  "installationGuideRevision": 13,
   "recommendedSideStore": {
     "version": "0.7.0-alpha",
     "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",

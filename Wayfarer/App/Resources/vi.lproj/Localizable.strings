@@ -130,6 +130,7 @@
 "Every recently used location will be removed. Your favourites will be kept." = "Mọi vị trí dùng gần đây sẽ bị xóa. Yêu thích được giữ lại.";
 "Excluded" = "Không bao gồm";
 "Excluded From Statistics" = "Không đưa vào thống kê";
+"Expand route details" = "Mở rộng chi tiết lộ trình";
 "Export GPX" = "Xuất GPX";
 "Favourite name" = "Tên mục yêu thích";
 "Favourites" = "Yêu thích";
@@ -197,6 +198,7 @@
 "Location active at %@" = "Vị trí đang hoạt động tại %@";
 "Location copied" = "Đã sao chép vị trí";
 "Location session active" = "Phiên vị trí đang hoạt động";
+"Location, at your pace." = "Vị trí theo nhịp của bạn.";
 "Looking for a securely stored pairing record." = "Đang tìm bản ghi ghép đôi được lưu an toàn.";
 "Mainland China Correction" = "Hiệu chỉnh Trung Quốc đại lục";
 "Make sure LocalDevVPN is connected, switch mobile data off briefly, then return to Wayfarer." = "Đảm bảo LocalDevVPN đã kết nối, tạm tắt dữ liệu di động rồi quay lại Wayfarer.";

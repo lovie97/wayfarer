@@ -130,6 +130,7 @@
 "Every recently used location will be removed. Your favourites will be kept." = "最近使用した場所をすべて削除します。お気に入りは保持されます。";
 "Excluded" = "含まれないもの";
 "Excluded From Statistics" = "統計に含まれないもの";
+"Expand route details" = "ルートの詳細を展開";
 "Export GPX" = "GPXを書き出す";
 "Favourite name" = "お気に入りの名前";
 "Favourites" = "お気に入り";
@@ -197,6 +198,7 @@
 "Location active at %@" = "%@で位置が有効";
 "Location copied" = "位置をコピーしました";
 "Location session active" = "位置セッションが有効";
+"Location, at your pace." = "自分のペースで、好きな場所へ。";
 "Looking for a securely stored pairing record." = "安全に保存されたペアリング記録を検索しています。";
 "Mainland China Correction" = "中国本土の座標補正";
 "Make sure LocalDevVPN is connected, switch mobile data off briefly, then return to Wayfarer." = "LocalDevVPNの接続を確認し、モバイルデータを一時的にオフにしてからWayfarerに戻ってください。";

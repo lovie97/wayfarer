@@ -35,13 +35,11 @@ struct LocationSelectionCard: View {
             }
         }
         .padding(18)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .shadow(color: .black.opacity(0.15), radius: 18, y: 8)
     }
 
     @ViewBuilder
     private var cardContent: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 12) {
             if let location {
                 locationHeader(for: location)
 
@@ -59,7 +57,7 @@ struct LocationSelectionCard: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
-                .tint(isShowingActiveTarget ? .red : .blue)
+                .tint(isShowingActiveTarget ? .red : WayfarerStyle.accent)
                 .disabled(isPrimaryDisabled)
 
                 if canPreviewWalkingRoute {
@@ -75,8 +73,9 @@ struct LocationSelectionCard: View {
                         }
                         .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
+                    .buttonStyle(.plain)
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
                     .disabled(isPreviewingWalkingRoute)
                 }
 
@@ -112,7 +111,7 @@ struct LocationSelectionCard: View {
                 HStack(spacing: 14) {
                     Image(systemName: "hand.tap")
                         .font(.title2)
-                        .foregroundStyle(.blue)
+                        .foregroundStyle(WayfarerStyle.accent)
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Choose a location")
@@ -151,37 +150,29 @@ struct LocationSelectionCard: View {
     }
 
     private func locationSummary(for location: LocationTarget) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "mappin.and.ellipse")
-                .font(.title2)
-                .foregroundStyle(.blue)
-                .frame(width: 32)
-                .accessibilityHidden(true)
-
-            VStack(alignment: .leading, spacing: 4) {
+        Button { copyLocation(for: location) } label: {
+            VStack(alignment: .leading, spacing: 5) {
                 Text(location.name)
-                    .font(.headline)
-                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
-
-                HStack(spacing: 7) {
+                    .font(.system(.headline, design: .rounded).weight(.bold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
+                HStack(spacing: 6) {
                     Text(locationDescription(for: location))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2)
-
-                    Button {
-                        copyLocation(for: location)
-                    } label: {
-                        Image(systemName: didCopyCoordinates ? "checkmark" : "doc.on.doc")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(didCopyCoordinates ? .green : .blue)
-                            .frame(width: 44, height: 44)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(L10n.t(didCopyCoordinates ? "Location copied" : "Copy location"))
+                    Image(systemName: didCopyCoordinates ? "checkmark" : "doc.on.doc")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(WayfarerStyle.accent)
                 }
             }
+            .frame(minHeight: 44, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L10n.t(didCopyCoordinates ? "Location copied" : "Copy location"))
+        .accessibilityValue("\(location.name), \(location.subtitle)")
     }
 
     @ViewBuilder

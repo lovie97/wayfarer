@@ -130,6 +130,7 @@
 "Every recently used location will be removed. Your favourites will be kept." = "將移除所有最近使用的位置。喜好項目將保留。";
 "Excluded" = "不包含";
 "Excluded From Statistics" = "統計不包含";
+"Expand route details" = "展開路線詳情";
 "Export GPX" = "匯出 GPX";
 "Favourite name" = "喜好項目名稱";
 "Favourites" = "喜好項目";
@@ -197,6 +198,7 @@
 "Location active at %@" = "位置已在 %@ 啟用";
 "Location copied" = "位置已複製";
 "Location session active" = "位置工作階段已啟用";
+"Location, at your pace." = "位置，隨你步調。";
 "Looking for a securely stored pairing record." = "正在尋找安全儲存的配對記錄。";
 "Mainland China Correction" = "中國大陸座標校正";
 "Make sure LocalDevVPN is connected, switch mobile data off briefly, then return to Wayfarer." = "請確認 LocalDevVPN 已連線，暫時關閉行動數據，然後返回 Wayfarer。";

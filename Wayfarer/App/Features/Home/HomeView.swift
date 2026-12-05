@@ -57,8 +57,8 @@ struct HomeView: View {
                     }
                 } else {
                     VStack(spacing: 10) {
-                        searchControls
                         toolbar
+                        searchControls
                         pairingPrompt
                         Spacer(minLength: 10)
                         mapControls
@@ -139,39 +139,73 @@ struct HomeView: View {
         }
     }
     private var toolbar: some View {
-        HStack {
-            Button { appModel.deviceSetupWasPresented(); isShowingDeviceSetup = true } label: { ConnectionBadge(state: appModel.connectionState) }.buttonStyle(.plain)
-            Spacer()
-            Button { isShowingSavedPlaces = true } label: { Image(systemName: "heart.text.square.fill").frame(width: 44, height: 44) }.accessibilityLabel("Favourites and history")
-            Button { isShowingSettings = true } label: { Image(systemName: "gearshape.fill").frame(width: 44, height: 44) }.accessibilityLabel("Settings")
-        }.padding(.horizontal, 8).background(.regularMaterial, in: Capsule())
+        HStack(spacing: 8) {
+            Button { appModel.deviceSetupWasPresented(); isShowingDeviceSetup = true } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "location.north.circle.fill")
+                        .font(.system(size: 30, weight: .medium))
+                        .foregroundStyle(WayfarerStyle.accent)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Wayfarer").font(.system(.headline, design: .rounded).weight(.bold))
+                            .foregroundStyle(.primary)
+                        ConnectionBadge(state: appModel.connectionState)
+                    }
+                }
+                .frame(minHeight: 44)
+            }.buttonStyle(.plain)
+            Spacer(minLength: 0)
+            Button { isShowingSavedPlaces = true } label: {
+                Image(systemName: "bookmark").frame(width: 44, height: 44)
+            }.accessibilityLabel("Favourites and history")
+                .background(.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 15))
+            Button { isShowingSettings = true } label: {
+                Image(systemName: "slider.horizontal.3").frame(width: 44, height: 44)
+            }.accessibilityLabel("Settings")
+                .background(.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 15))
+        }
+        .padding(10)
+        .wayfarerPanel(radius: 24)
     }
     private var mapControls: some View {
-        HStack {
+        HStack(spacing: 8) {
             if !simulation.locksDestination && drawingMode == nil && !joystick.isPresented {
                 Menu {
                     Button("Draw Route", systemImage: "pencil.and.outline", action: beginDrawing)
                     Button("Import GPX", systemImage: "square.and.arrow.down") { isImportingGPX = true }
                     Button("Joystick", systemImage: "gamecontroller.fill", action: startJoystick)
-                } label: { Label("Movement", systemImage: "point.topleft.down.to.point.bottomright.curvepath").padding(12) }
-                    .background(.regularMaterial, in: Capsule())
+                } label: {
+                    Label("Movement", systemImage: "point.topleft.down.to.point.bottomright.curvepath")
+                        .font(.subheadline.weight(.semibold)).padding(.horizontal, 16).frame(minHeight: 48)
+                }.wayfarerPanel(radius: 18)
             }
-            Spacer()
+            Spacer(minLength: 0)
+            Menu {
+                Picker("Map Style", selection: Binding(get: { appModel.mapDisplayStyle }, set: appModel.setMapDisplayStyle)) {
+                    ForEach(MapDisplayStyle.allCases) { style in
+                        Text(LocalizedStringKey(style.title)).tag(style)
+                    }
+                }
+            } label: {
+                Image(systemName: "map").frame(width: 48, height: 48)
+            }.wayfarerPanel(radius: 18).accessibilityLabel("Map Style")
             Button {
                 if simulatedCoordinate != nil { followsSimulation = true }
                 else { followsSimulation = false; mapModel.showCurrentLocation() }
             } label: {
-                Image(systemName: followsSimulation ? "location.fill" : "location").frame(width: 44, height: 44)
-            }.background(.regularMaterial, in: Circle()).accessibilityLabel(L10n.t(isSessionActive ? "Follow simulated location" : "Show my current location"))
+                Image(systemName: followsSimulation ? "location.fill" : "location").frame(width: 48, height: 48)
+            }.wayfarerPanel(radius: 18).accessibilityLabel(L10n.t(isSessionActive ? "Follow simulated location" : "Show my current location"))
         }
+        .font(.system(size: 17, weight: .semibold))
     }
     private var selectionCard: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 0) {
             Group {
                 if dynamicTypeSize.isAccessibilitySize { movementModePicker.pickerStyle(.menu) }
-                else { movementModePicker.pickerStyle(.segmented) }
+                else { travelModes }
             }
-            .padding(8).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+            .padding(10)
+            Divider().padding(.horizontal, 18)
             LocationSelectionCard(location: mapModel.selectedLocation, lastLocation: isSessionActive ? nil : appModel.resumeLocation,
                 isFavourite: mapModel.selectedLocation.map(appModel.isFavourite) ?? false, isPaired: isPaired,
                 sessionPhase: appModel.deviceSession.phase, localDevVPNInstallURL: appModel.localDevVPNInstallURL,
@@ -182,6 +216,26 @@ struct HomeView: View {
                 onPreviewWalkingRoute: previewRoute,
                 onStart: { if let target = mapModel.selectedLocation { Task { await appModel.startLocationSession(at: target) } } },
                 onStop: { confirmsStop = true }, mode: planner.mode)
+        }
+        .wayfarerPanel()
+    }
+    private var travelModes: some View {
+        HStack(spacing: 6) {
+            ForEach(MovementMode.allCases) { mode in
+                Button { planner.mode = mode } label: {
+                    VStack(spacing: 5) {
+                        Image(systemName: mode.symbol).font(.system(size: 17, weight: .semibold))
+                        Text(LocalizedStringKey(mode.title)).font(.caption.weight(.semibold))
+                    }
+                    .frame(maxWidth: .infinity).frame(minHeight: 52)
+                    .foregroundStyle(planner.mode == mode ? WayfarerStyle.accent : .secondary)
+                    .background(planner.mode == mode ? WayfarerStyle.accent.opacity(0.13) : .clear,
+                                in: RoundedRectangle(cornerRadius: 17))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(LocalizedStringKey(mode.title)))
+                .accessibilityAddTraits(planner.mode == mode ? .isSelected : [])
+            }
         }
     }
     private var movementModePicker: some View {
@@ -225,7 +279,7 @@ struct HomeView: View {
                 if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                 Button(isPreparingManualRoute ? L10n.t("Preparing the route…") : L10n.t("Use Route"), action: useManualRoute).buttonStyle(.borderedProminent).disabled(manualCoordinates.count < 2 || isPreparingManualRoute)
             }
-        }.padding(16).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24))
+        }.padding(18).wayfarerPanel()
     }
     private var drawingModePicker: some View {
         Picker("Drawing mode", selection: Binding(get: { drawingMode ?? "points" }, set: { drawingMode = $0 })) {
