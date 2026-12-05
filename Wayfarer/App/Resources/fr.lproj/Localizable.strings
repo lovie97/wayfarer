@@ -19,6 +19,7 @@
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "Après une interruption, reprenez, rétablissez la position réelle ou confirmez qu’elle est déjà revenue. Ouvrir Wayfarer ne reprend jamais une session automatiquement.";
 "After pairing, return here to restore your real location or resume the session." = "Après le jumelage, revenez ici pour rétablir votre position réelle ou reprendre la session.";
 "Allow Location access in Settings to show your real position." = "Autorisez la localisation dans Réglages pour afficher votre position réelle.";
+"An install package is not available for this release." = "Aucun paquet d’installation n’est disponible pour cette version.";
 "Appearance" = "Apparence";
 "Area" = "Zone";
 "Arrive" = "Arrivée";
@@ -42,6 +43,7 @@
 "Checking pairing file" = "Vérification du fichier de jumelage";
 "Checking the saved pairing with this iPhone." = "Vérification du jumelage enregistré auprès de cet iPhone.";
 "Checking this iPhone" = "Vérification de cet iPhone";
+"Checks published releases on this build’s update channel. Automatic checks run at most once a day when Wayfarer becomes active." = "Recherche les versions publiées sur le canal de cette version. La vérification automatique a lieu au plus une fois par jour lorsque Wayfarer devient actif.";
 "Checks stable releases by version. Drafts and prereleases are ignored. Automatic checks run at most once a day when a release feed is configured." = "Vérifie les versions stables, en ignorant brouillons et préversions. Avec un flux configuré, la vérification automatique a lieu au plus une fois par jour.";
 "Choose Pair with Wayfarer in Settings" = "Choisir Jumeler avec Wayfarer dans Réglages";
 "Choose a Location" = "Choisir un lieu";
@@ -188,6 +190,7 @@
 "Import one continuous GPX track or route. Separate segments cannot be joined automatically." = "Importez une trace ou un itinéraire GPX continu. Les segments séparés ne peuvent pas être reliés automatiquement.";
 "Included" = "Inclus";
 "Includes appearance, map style, distance units, coordinate compatibility and movement speeds." = "Inclut l’apparence, le style de carte, les unités, la compatibilité des coordonnées et les vitesses.";
+"Includes preview releases." = "Inclut les versions préliminaires.";
 "Install LocalDevVPN" = "Installer LocalDevVPN";
 "Install LocalDevVPN and switch it on." = "Installez LocalDevVPN et activez-le.";
 "Install LocalDevVPN before starting a location session." = "Installez LocalDevVPN avant de démarrer une session de localisation.";
@@ -199,6 +202,7 @@
 "Joystick on left" = "Joystick à gauche";
 "Joystick options" = "Options du joystick";
 "Keep Developer Mode enabled on the iPhone." = "Laissez le mode développeur activé sur l’iPhone.";
+"Keep Wi-Fi and LocalDevVPN connected. SideStore signs the update and asks you to confirm installation." = "Gardez le Wi-Fi et LocalDevVPN connectés. SideStore signe la mise à jour et vous demande de confirmer l’installation.";
 "Keep this code for your support request." = "Conservez ce code pour votre demande d’assistance.";
 "Kilometres" = "Kilomètres";
 "Language" = "Langue";
@@ -254,6 +258,7 @@
 "New Version" = "Nouvelle version";
 "New on-device pairing is available on iOS 27. The simulator can test the screen, but Apple only exposes the real handshake on a physical iPhone." = "Le jumelage sur l’appareil est disponible sous iOS 27. Le simulateur permet de tester l’écran, mais l’échange réel nécessite un iPhone physique.";
 "No matching place found." = "Aucun lieu correspondant trouvé.";
+"No published releases were found on this update channel." = "Aucune version publiée n’a été trouvée sur ce canal de mise à jour.";
 "No restoration requested" = "Aucune restauration demandée";
 "No route is available. Try drawing a manual route." = "Aucun itinéraire disponible. Essayez d’en dessiner un manuellement.";
 "No saved routes" = "Aucun itinéraire enregistré";
@@ -276,6 +281,7 @@
 "Open Settings › Privacy & Security › Developer Mode." = "Ouvrez Réglages › Confidentialité et sécurité › Mode développeur.";
 "Open Source Licenses" = "Licences open source";
 "Open Source Notices" = "Mentions open source";
+"Open Update Guide" = "Ouvrir le guide de mise à jour";
 "Opening LocalDevVPN" = "Ouverture de LocalDevVPN";
 "Opening LocalDevVPN…" = "Ouverture de LocalDevVPN…";
 "Opening the secure location session." = "Ouverture de la session de localisation sécurisée.";
@@ -418,6 +424,7 @@
 "Share Diagnostics" = "Partager le diagnostic";
 "Shared When Enabled" = "Partagé si activé";
 "Show my current location" = "Afficher ma position";
+"SideStore could not be opened. Use the update guide instead." = "Impossible d’ouvrir SideStore. Utilisez le guide de mise à jour.";
 "Simulated location" = "Position simulée";
 "Simulation cleared; waiting for a fresh real location" = "Simulation arrêtée ; attente d’une position réelle récente";
 "South" = "Sud";
@@ -440,6 +447,7 @@
 "Still finding your real location. Tap the location button to try again." = "Recherche de votre position réelle en cours. Touchez le bouton de position pour réessayer.";
 "Stop & Recovery" = "Arrêt et récupération";
 "Stop & Restore" = "Arrêter et restaurer";
+"Stop & Restore before installing an update." = "Arrêtez la session et restaurez la position avant d’installer une mise à jour.";
 "Stop and restore the active location before restoring a backup or resetting the app." = "Arrêtez et restaurez la position avant de restaurer une sauvegarde ou de réinitialiser l’app.";
 "Stop and restore the location before removing pairing." = "Arrêtez et restaurez la position avant de supprimer le jumelage.";
 "Stop and restore your real location?" = "Arrêter et restaurer votre position réelle ?";
@@ -540,6 +548,7 @@
 "Unlock to Refresh Apps" = "Déverrouiller pour actualiser les apps";
 "Update Location" = "Mettre à jour la position";
 "Update checks are not configured for this build." = "La recherche de mises à jour n’est pas configurée pour cette version.";
+"Update with SideStore" = "Mettre à jour avec SideStore";
 "Updates" = "Mises à jour";
 "Updates & Feedback" = "Mises à jour et commentaires";
 "Updates could not be checked. Try again when connected to the internet." = "Impossible de vérifier les mises à jour. Réessayez avec une connexion Internet.";

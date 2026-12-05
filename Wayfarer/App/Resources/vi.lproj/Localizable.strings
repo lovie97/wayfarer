@@ -19,6 +19,7 @@
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "Sau khi bị gián đoạn, hãy tiếp tục, khôi phục vị trí thật hoặc xác nhận vị trí thật đã trở lại. Mở Wayfarer không bao giờ tự động tiếp tục phiên.";
 "After pairing, return here to restore your real location or resume the session." = "Sau khi ghép đôi, quay lại đây để khôi phục vị trí thực của bạn hoặc tiếp tục phiên.";
 "Allow Location access in Settings to show your real position." = "Cho phép truy cập vị trí trong Cài đặt để hiển thị vị trí thực.";
+"An install package is not available for this release." = "Chưa có gói cài đặt cho bản phát hành này.";
 "Appearance" = "Giao diện";
 "Area" = "Khu vực";
 "Arrive" = "Đến nơi";
@@ -42,6 +43,7 @@
 "Checking pairing file" = "Đang kiểm tra tệp ghép đôi";
 "Checking the saved pairing with this iPhone." = "Đang kiểm tra bản ghi ghép đôi đã lưu với iPhone này.";
 "Checking this iPhone" = "Đang kiểm tra iPhone này";
+"Checks published releases on this build’s update channel. Automatic checks run at most once a day when Wayfarer becomes active." = "Kiểm tra các bản phát hành trên kênh cập nhật của bản dựng này. Tự động kiểm tra tối đa một lần mỗi ngày khi Wayfarer hoạt động.";
 "Checks stable releases by version. Drafts and prereleases are ignored. Automatic checks run at most once a day when a release feed is configured." = "Kiểm tra bản ổn định theo phiên bản, bỏ qua bản nháp và thử nghiệm. Khi cấu hình nguồn, tự động kiểm tra tối đa một lần mỗi ngày.";
 "Choose Pair with Wayfarer in Settings" = "Chọn Ghép đôi với Wayfarer trong Cài đặt";
 "Choose a Location" = "Chọn vị trí";
@@ -188,6 +190,7 @@
 "Import one continuous GPX track or route. Separate segments cannot be joined automatically." = "Nhập một đường hoặc tuyến GPX liên tục. Không thể tự động nối các đoạn riêng biệt.";
 "Included" = "Bao gồm";
 "Includes appearance, map style, distance units, coordinate compatibility and movement speeds." = "Bao gồm giao diện, kiểu bản đồ, đơn vị khoảng cách, tương thích tọa độ và tốc độ di chuyển.";
+"Includes preview releases." = "Bao gồm các bản xem trước.";
 "Install LocalDevVPN" = "Cài đặt LocalDevVPN";
 "Install LocalDevVPN and switch it on." = "Cài đặt và bật LocalDevVPN.";
 "Install LocalDevVPN before starting a location session." = "Cài LocalDevVPN trước khi bắt đầu phiên vị trí.";
@@ -199,6 +202,7 @@
 "Joystick on left" = "Cần điều khiển bên trái";
 "Joystick options" = "Tùy chọn cần điều khiển";
 "Keep Developer Mode enabled on the iPhone." = "Luôn bật Chế độ nhà phát triển trên iPhone.";
+"Keep Wi-Fi and LocalDevVPN connected. SideStore signs the update and asks you to confirm installation." = "Giữ kết nối Wi-Fi và LocalDevVPN. SideStore ký bản cập nhật và yêu cầu bạn xác nhận cài đặt.";
 "Keep this code for your support request." = "Giữ mã này để yêu cầu hỗ trợ.";
 "Kilometres" = "Kilômét";
 "Language" = "Ngôn ngữ";
@@ -254,6 +258,7 @@
 "New Version" = "Phiên bản mới";
 "New on-device pairing is available on iOS 27. The simulator can test the screen, but Apple only exposes the real handshake on a physical iPhone." = "Ghép đôi trên thiết bị có trên iOS 27. Trình mô phỏng có thể kiểm tra giao diện, nhưng quá trình bắt tay thật cần iPhone vật lý.";
 "No matching place found." = "Không tìm thấy địa điểm phù hợp.";
+"No published releases were found on this update channel." = "Không tìm thấy bản phát hành nào trên kênh cập nhật này.";
 "No restoration requested" = "Chưa yêu cầu khôi phục";
 "No route is available. Try drawing a manual route." = "Không có tuyến khả dụng. Hãy thử vẽ tuyến thủ công.";
 "No saved routes" = "Chưa có lộ trình đã lưu";
@@ -276,6 +281,7 @@
 "Open Settings › Privacy & Security › Developer Mode." = "Mở Cài đặt › Quyền riêng tư & Bảo mật › Chế độ nhà phát triển.";
 "Open Source Licenses" = "Giấy phép mã nguồn mở";
 "Open Source Notices" = "Thông báo mã nguồn mở";
+"Open Update Guide" = "Mở hướng dẫn cập nhật";
 "Opening LocalDevVPN" = "Đang mở LocalDevVPN";
 "Opening LocalDevVPN…" = "Đang mở LocalDevVPN…";
 "Opening the secure location session." = "Đang mở phiên vị trí bảo mật.";
@@ -418,6 +424,7 @@
 "Share Diagnostics" = "Chia sẻ chẩn đoán";
 "Shared When Enabled" = "Chia sẻ khi bật";
 "Show my current location" = "Hiển thị vị trí hiện tại";
+"SideStore could not be opened. Use the update guide instead." = "Không mở được SideStore. Hãy dùng hướng dẫn cập nhật.";
 "Simulated location" = "Vị trí mô phỏng";
 "Simulation cleared; waiting for a fresh real location" = "Đã xóa mô phỏng; đang chờ vị trí thật mới";
 "South" = "Nam";
@@ -440,6 +447,7 @@
 "Still finding your real location. Tap the location button to try again." = "Vẫn đang tìm vị trí thực. Chạm nút vị trí để thử lại.";
 "Stop & Recovery" = "Dừng và khôi phục";
 "Stop & Restore" = "Dừng và khôi phục";
+"Stop & Restore before installing an update." = "Dừng và khôi phục vị trí thật trước khi cài bản cập nhật.";
 "Stop and restore the active location before restoring a backup or resetting the app." = "Dừng và khôi phục vị trí đang hoạt động trước khi khôi phục sao lưu hoặc đặt lại ứng dụng.";
 "Stop and restore the location before removing pairing." = "Dừng và khôi phục vị trí trước khi xóa ghép đôi.";
 "Stop and restore your real location?" = "Dừng và khôi phục vị trí thực?";
@@ -540,6 +548,7 @@
 "Unlock to Refresh Apps" = "Mở khóa để làm mới ứng dụng";
 "Update Location" = "Cập nhật vị trí";
 "Update checks are not configured for this build." = "Bản dựng này chưa cấu hình kiểm tra cập nhật.";
+"Update with SideStore" = "Cập nhật bằng SideStore";
 "Updates" = "Cập nhật";
 "Updates & Feedback" = "Cập nhật và phản hồi";
 "Updates could not be checked. Try again when connected to the internet." = "Không thể kiểm tra cập nhật. Hãy thử lại khi có kết nối internet.";

@@ -19,6 +19,7 @@
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "中斷後，您可以繼續階段、還原真實位置，或確認真實位置已經恢復。啟動 Wayfarer 不會自動繼續任何階段。";
 "After pairing, return here to restore your real location or resume the session." = "配對後，請返回此處恢復真實位置或繼續階段。";
 "Allow Location access in Settings to show your real position." = "請在設定中允許位置存取，以顯示真實位置。";
+"An install package is not available for this release." = "此版本沒有可用的安裝套件。";
 "Appearance" = "外觀";
 "Area" = "區域";
 "Arrive" = "抵達";
@@ -42,6 +43,7 @@
 "Checking pairing file" = "正在檢查配對檔案";
 "Checking the saved pairing with this iPhone." = "正在向此 iPhone 驗證已儲存的配對。";
 "Checking this iPhone" = "正在檢查此 iPhone";
+"Checks published releases on this build’s update channel. Automatic checks run at most once a day when Wayfarer becomes active." = "檢查此版本更新頻道中已發佈的版本。Wayfarer 進入前景時，每天最多自動檢查一次。";
 "Checks stable releases by version. Drafts and prereleases are ignored. Automatic checks run at most once a day when a release feed is configured." = "依版本檢查穩定發佈，忽略草稿與預先發佈版本。設定發佈來源後，自動檢查最多每天一次。";
 "Choose Pair with Wayfarer in Settings" = "在「設定」中選擇「與 Wayfarer 配對」";
 "Choose a Location" = "選擇位置";
@@ -188,6 +190,7 @@
 "Import one continuous GPX track or route. Separate segments cannot be joined automatically." = "請匯入一條連續的 GPX 軌跡或路線，無法自動連接分離的區段。";
 "Included" = "包含";
 "Includes appearance, map style, distance units, coordinate compatibility and movement speeds." = "包含外觀、地圖樣式、距離單位、座標相容性與移動速度。";
+"Includes preview releases." = "包含預覽版本。";
 "Install LocalDevVPN" = "安裝 LocalDevVPN";
 "Install LocalDevVPN and switch it on." = "安裝並開啟 LocalDevVPN。";
 "Install LocalDevVPN before starting a location session." = "請先安裝 LocalDevVPN，再啟動位置階段。";
@@ -199,6 +202,7 @@
 "Joystick on left" = "搖桿放在左側";
 "Joystick options" = "搖桿選項";
 "Keep Developer Mode enabled on the iPhone." = "請保持 iPhone 的「開發者模式」開啟。";
+"Keep Wi-Fi and LocalDevVPN connected. SideStore signs the update and asks you to confirm installation." = "保持 Wi-Fi 和 LocalDevVPN 連線。SideStore 會簽署更新並請你確認安裝。";
 "Keep this code for your support request." = "請保留此代碼，以便聯絡支援。";
 "Kilometres" = "公里";
 "Language" = "語言";
@@ -254,6 +258,7 @@
 "New Version" = "新版本";
 "New on-device pairing is available on iOS 27. The simulator can test the screen, but Apple only exposes the real handshake on a physical iPhone." = "iOS 27 支援裝置端配對。模擬器可用來測試介面，但實際交握只能在實體 iPhone 上進行。";
 "No matching place found." = "找不到相符地點。";
+"No published releases were found on this update channel." = "此更新頻道中找不到已發佈的版本。";
 "No restoration requested" = "未要求還原";
 "No route is available. Try drawing a manual route." = "沒有可用路線，請嘗試手動繪製。";
 "No saved routes" = "沒有已儲存的路線";
@@ -276,6 +281,7 @@
 "Open Settings › Privacy & Security › Developer Mode." = "開啟「設定」›「隱私權與安全性」›「開發者模式」。";
 "Open Source Licenses" = "開放原始碼授權";
 "Open Source Notices" = "開放原始碼聲明";
+"Open Update Guide" = "開啟更新指南";
 "Opening LocalDevVPN" = "正在開啟 LocalDevVPN";
 "Opening LocalDevVPN…" = "正在開啟 LocalDevVPN…";
 "Opening the secure location session." = "正在開啟安全位置工作階段。";
@@ -418,6 +424,7 @@
 "Share Diagnostics" = "分享診斷";
 "Shared When Enabled" = "啟用後分享";
 "Show my current location" = "顯示我的目前位置";
+"SideStore could not be opened. Use the update guide instead." = "無法開啟 SideStore。請使用更新指南。";
 "Simulated location" = "模擬位置";
 "Simulation cleared; waiting for a fresh real location" = "模擬已清除；正在等待新的真實位置";
 "South" = "南";
@@ -440,6 +447,7 @@
 "Still finding your real location. Tap the location button to try again." = "仍在尋找真實位置，請點一下位置按鈕重試。";
 "Stop & Recovery" = "停止與復原";
 "Stop & Restore" = "停止並恢復";
+"Stop & Restore before installing an update." = "安裝更新前，請停止並還原真實位置。";
 "Stop and restore the active location before restoring a backup or resetting the app." = "還原備份或重設App前，請先停止並還原目前啟用的位置。";
 "Stop and restore the location before removing pairing." = "移除配對前，請先停止模擬並還原位置。";
 "Stop and restore your real location?" = "停止並恢復真實位置？";
@@ -540,6 +548,7 @@
 "Unlock to Refresh Apps" = "解鎖以重新整理 App";
 "Update Location" = "更新位置";
 "Update checks are not configured for this build." = "此組建未設定更新檢查。";
+"Update with SideStore" = "使用 SideStore 更新";
 "Updates" = "更新";
 "Updates & Feedback" = "更新與意見回饋";
 "Updates could not be checked. Try again when connected to the internet." = "無法檢查更新。請連接網際網路後重試。";

@@ -6,7 +6,9 @@ This is a development build. The simulator build and automated checks validate a
 
 ## Features
 
-Build 6 adds **Unlock to Refresh Apps** under Wayfarer in Shortcuts. Put it first in a refresh workflow. iOS enforces authentication on the local iPhone before execution; the action itself only returns so the next VPN/SideStore steps can run. It uses no VPN/location commands or credentials and adds no Face ID usage permission. Scheduled lock-screen UI and continuation must be tested on the phone after installing. The published signed shortcut is unchanged; insert this action once manually.
+Build 7 adds version/build-aware update checks, explicit preview-channel selection in build configuration, validated GitHub release/package URLs and **Update with SideStore**. Automatic checks run at most once daily when active (manual checks bypass throttling); failures retain a known update and report the error. Installation is user-confirmed through SideStore and blocked during active/interrupted sessions. Automatic prompts defer while another app flow is open. It adds no signing credentials or location-engine changes. The first upgrade from older versions uses the install guide once.
+
+Build 6 added **Unlock to Refresh Apps** under Wayfarer in Shortcuts. Put it first in a refresh workflow. iOS enforces authentication on the local iPhone before execution; the action itself only returns so the next VPN/SideStore steps can run. It uses no VPN/location commands or credentials and adds no Face ID usage permission. The user’s scheduled locked test showed no authentication prompt and remained locked; this is not a working fix on that device. The published signed shortcut is unchanged; insert this action once manually.
 
 Build 5 added a full-screen waypoint/freehand editor, Undo/Redo, explicit Draw/Move map tools and optional road/path following. Map touches release follow; zoom buttons and the follow arrow keep camera control explicit. A compact joystick offers left/right placement, speed and direction options. Confirmed trip distance drives the system activity ring, and app-owned session controllers receive background updates independently of SwiftUI. Connect VPN opens LocalDevVPN and returns through its callback; it does not claim a verified connection. Auto/Light/Dark appearance and saved routes remain available.
 
@@ -25,7 +27,7 @@ See [IMPLEMENTATION.md](IMPLEMENTATION.md) for the implementation ledger and unv
 
 Read the [complete SideStore installation guide](SIDESTORE.md). It covers a fresh SideStore setup, installing the supplied IPA from Files, on-device pairing, everyday use, seven-day refreshes and troubleshooting.
 
-If SideStore already works, join Wi-Fi, connect LocalDevVPN, then choose **SideStore → My Apps → +** and select `Wayfarer-0.1.4-unsigned.ipa`. SideStore signs and installs it. Complete Wayfarer's introduction and **Pair This iPhone** flow. No Xcode build or Wayfarer server is required.
+If SideStore already works, join Wi-Fi, connect LocalDevVPN, then choose **SideStore → My Apps → +** and select `Wayfarer-0.1.5-unsigned.ipa`. SideStore signs and installs it. Complete Wayfarer's introduction and **Pair This iPhone** flow. No Xcode build or Wayfarer server is required.
 
 The installation kit bundles the IPA, the shared refresh shortcut and an offline guide. The [public install page](https://lovie97.github.io/wayfarer/) uses a-Shell mini → siboot → SideStore 0.7.0-alpha, plus a shortcut for an existing SideStore installation. Fresh phones without Developer Mode remain unverified. SideStore’s official computer-assisted installation and pairing-file repair remain available as fallbacks.
 
@@ -38,7 +40,7 @@ Requires a Mac with Xcode and XcodeGen. The checked-in native XCFramework was re
 ./scripts/build.sh device
 ```
 
-The device command creates `build/Wayfarer.xcarchive`, `build/Wayfarer-0.1.4-unsigned.ipa` and its SHA-256 checksum. Run `python3 scripts/package-source.py` to create a source archive excluding private configuration and build intermediates. Run `python3 scripts/package-install-kit.py --ipa build/Wayfarer-0.1.4-unsigned.ipa` to bundle the IPA, shared refresh shortcut and offline SideStore installation guide. Each build regenerates translations and records a UTC build timestamp. Open `Wayfarer.xcodeproj` in Xcode to select a development team and sign, or sign the IPA using your usual sideloading workflow. Keep the bundle identifier `app.wayfarer.location` stable across updates to preserve app data.
+The device command creates `build/Wayfarer.xcarchive`, `build/Wayfarer-0.1.5-unsigned.ipa` and its SHA-256 checksum. Run `python3 scripts/package-source.py` to create a source archive excluding private configuration and build intermediates. Run `python3 scripts/package-install-kit.py --ipa build/Wayfarer-0.1.5-unsigned.ipa` to bundle the IPA, shared refresh shortcut and offline SideStore installation guide. Each build regenerates translations and records a UTC build timestamp. Open `Wayfarer.xcodeproj` in Xcode to select a development team and sign, or sign the IPA using your usual sideloading workflow. Keep the bundle identifier `app.wayfarer.location` stable across updates to preserve app data.
 
 For local configuration, copy `Configuration/Local.private.xcconfig.example` to `Configuration/Local.private.xcconfig`. This ignored file can set your signing team and optional first-party URLs. The simulator-only entitlements provide an isolated Keychain group for ad-hoc signed tests; do not copy them into a device signing profile.
 
@@ -67,7 +69,7 @@ The test script uses the `Wayfarer QA` simulator. Set `WAYFARER_TEST_DEVICE` to 
 
 ## Optional online services
 
-`Backend/` supplies a separate Python service for explicitly reviewed diagnostics, opt-in event counts, an install-country counter and release metadata. See [Backend/README.md](Backend/README.md). The service base URL and ingestion token are empty, so diagnostics uploads, analytics and country counts are unavailable in this package. Release checks use `https://api.github.com/repos/lovie97/wayfarer/releases`; bug/feature links open `https://github.com/lovie97/wayfarer/issues`. Stable-release checks ignore development prereleases. Forks should replace those two public project URLs with their own.
+`Backend/` supplies a separate Python service for explicitly reviewed diagnostics, opt-in event counts, an install-country counter and release metadata. See [Backend/README.md](Backend/README.md). The service base URL and ingestion token are empty, so diagnostics uploads, analytics and country counts are unavailable in this package. Release checks use `https://api.github.com/repos/lovie97/wayfarer/releases`; bug/feature links open `https://github.com/lovie97/wayfarer/issues`. The default `WAYFARER_UPDATE_CHANNEL = preview` includes published preview releases. Change it to `stable` for stable-only builds; drafts, unsupported tags and foreign repositories remain excluded. Forks should replace those two public project URLs with their own.
 
 ## Licenses
 

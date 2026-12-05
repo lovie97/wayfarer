@@ -4,6 +4,40 @@ final class WayfarerUITests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
     @MainActor
+    func testPublishedUpdateHasSideStoreHandoffAndGuideFallback() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--skip-onboarding", "--preview-update"]
+        app.launch()
+        XCTAssertTrue(app.buttons["update.install"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["update.install"].isEnabled)
+        XCTAssertTrue(app.buttons["Open Update Guide"].exists)
+        app.buttons["update.install"].tap()
+        XCTAssertTrue(app.staticTexts["SideStore could not be opened. Use the update guide instead."].waitForExistence(timeout: 5))
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Wayfarer in-app update handoff"
+        screenshot.lifetime = .keepAlways; add(screenshot)
+        app.buttons["Not Now"].tap()
+        XCTAssertTrue(app.buttons["Movement"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testUpdateInstallationIsBlockedDuringActiveRoute() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--skip-onboarding", "--preview-update", "--preview-active-route"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["update.install"].exists)
+        app.buttons["Settings"].tap()
+        app.swipeUp()
+        let updates = app.buttons["Updates"]
+        if !updates.exists { app.swipeUp() }
+        XCTAssertTrue(updates.waitForExistence(timeout: 5)); updates.tap()
+        XCTAssertTrue(app.buttons["update.install"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["update.install"].isEnabled)
+        XCTAssertTrue(app.staticTexts["Stop & Restore before installing an update."].exists)
+    }
+
+    @MainActor
     func testIntroductionAndSetupAreReachable() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--reset-onboarding"]

@@ -1,0 +1,101 @@
+{
+  "Update with SideStore": {
+    "he": "עדכון באמצעות SideStore",
+    "ar": "التحديث باستخدام SideStore",
+    "zh-Hans": "使用 SideStore 更新",
+    "zh-Hant": "使用 SideStore 更新",
+    "ja": "SideStoreでアップデート",
+    "vi": "Cập nhật bằng SideStore",
+    "fr": "Mettre à jour avec SideStore",
+    "de": "Mit SideStore aktualisieren",
+    "es": "Actualizar con SideStore"
+  },
+  "Open Update Guide": {
+    "he": "פתיחת מדריך העדכון",
+    "ar": "فتح دليل التحديث",
+    "zh-Hans": "打开更新指南",
+    "zh-Hant": "開啟更新指南",
+    "ja": "アップデートガイドを開く",
+    "vi": "Mở hướng dẫn cập nhật",
+    "fr": "Ouvrir le guide de mise à jour",
+    "de": "Update-Anleitung öffnen",
+    "es": "Abrir guía de actualización"
+  },
+  "Stop & Restore before installing an update.": {
+    "he": "יש לעצור ולשחזר לפני התקנת עדכון.",
+    "ar": "أوقف الجلسة واستعد الموقع الحقيقي قبل تثبيت تحديث.",
+    "zh-Hans": "安装更新前，请停止并恢复真实位置。",
+    "zh-Hant": "安裝更新前，請停止並還原真實位置。",
+    "ja": "アップデートの前に停止して実際の位置を復元してください。",
+    "vi": "Dừng và khôi phục vị trí thật trước khi cài bản cập nhật.",
+    "fr": "Arrêtez la session et restaurez la position avant d’installer une mise à jour.",
+    "de": "Vor der Installation eines Updates stoppen und den echten Standort wiederherstellen.",
+    "es": "Detén la sesión y restaura la ubicación antes de instalar una actualización."
+  },
+  "Keep Wi-Fi and LocalDevVPN connected. SideStore signs the update and asks you to confirm installation.": {
+    "he": "השאירו את Wi-Fi ואת LocalDevVPN מחוברים. SideStore חותם על העדכון ומבקש אישור להתקנה.",
+    "ar": "أبقِ Wi-Fi وLocalDevVPN متصلين. يوقّع SideStore التحديث ويطلب منك تأكيد التثبيت.",
+    "zh-Hans": "保持 Wi-Fi 和 LocalDevVPN 已连接。SideStore 会签名更新并请你确认安装。",
+    "zh-Hant": "保持 Wi-Fi 和 LocalDevVPN 連線。SideStore 會簽署更新並請你確認安裝。",
+    "ja": "Wi-FiとLocalDevVPNの接続を維持してください。SideStoreが更新に署名し、インストールの確認を求めます。",
+    "vi": "Giữ kết nối Wi-Fi và LocalDevVPN. SideStore ký bản cập nhật và yêu cầu bạn xác nhận cài đặt.",
+    "fr": "Gardez le Wi-Fi et LocalDevVPN connectés. SideStore signe la mise à jour et vous demande de confirmer l’installation.",
+    "de": "WLAN und LocalDevVPN verbunden lassen. SideStore signiert das Update und bittet um Bestätigung der Installation.",
+    "es": "Mantén conectados Wi-Fi y LocalDevVPN. SideStore firma la actualización y te pide confirmar la instalación."
+  },
+  "SideStore could not be opened. Use the update guide instead.": {
+    "he": "לא ניתן לפתוח את SideStore. השתמשו במדריך העדכון.",
+    "ar": "تعذر فتح SideStore. استخدم دليل التحديث بدلًا من ذلك.",
+    "zh-Hans": "无法打开 SideStore。请使用更新指南。",
+    "zh-Hant": "無法開啟 SideStore。請使用更新指南。",
+    "ja": "SideStoreを開けませんでした。アップデートガイドをご利用ください。",
+    "vi": "Không mở được SideStore. Hãy dùng hướng dẫn cập nhật.",
+    "fr": "Impossible d’ouvrir SideStore. Utilisez le guide de mise à jour.",
+    "de": "SideStore konnte nicht geöffnet werden. Verwende die Update-Anleitung.",
+    "es": "No se pudo abrir SideStore. Usa la guía de actualización."
+  },
+  "An install package is not available for this release.": {
+    "he": "אין חבילת התקנה זמינה לגרסה זו.",
+    "ar": "لا تتوفر حزمة تثبيت لهذا الإصدار.",
+    "zh-Hans": "此版本没有可用的安装包。",
+    "zh-Hant": "此版本沒有可用的安裝套件。",
+    "ja": "このリリースにはインストールパッケージがありません。",
+    "vi": "Chưa có gói cài đặt cho bản phát hành này.",
+    "fr": "Aucun paquet d’installation n’est disponible pour cette version.",
+    "de": "Für diese Version ist kein Installationspaket verfügbar.",
+    "es": "No hay un paquete de instalación disponible para esta versión."
+  },
+  "Checks published releases on this build’s update channel. Automatic checks run at most once a day when Wayfarer becomes active.": {
+    "he": "בדיקת גרסאות שפורסמו בערוץ העדכון של בנייה זו. בדיקות אוטומטיות מתבצעות לכל היותר פעם ביום כש-Wayfarer נעשה פעיל.",
+    "ar": "يتحقق من الإصدارات المنشورة على قناة تحديث هذه البنية. تُجرى الفحوصات التلقائية مرة واحدة يوميًا على الأكثر عند تنشيط Wayfarer.",
+    "zh-Hans": "检查此构建更新通道中已发布的版本。Wayfarer 进入前台时，每天最多自动检查一次。",
+    "zh-Hant": "檢查此版本更新頻道中已發佈的版本。Wayfarer 進入前景時，每天最多自動檢查一次。",
+    "ja": "このビルドの更新チャンネルに公開されたリリースを確認します。Wayfarerがアクティブになると、1日最大1回自動確認します。",
+    "vi": "Kiểm tra các bản phát hành trên kênh cập nhật của bản dựng này. Tự động kiểm tra tối đa một lần mỗi ngày khi Wayfarer hoạt động.",
+    "fr": "Recherche les versions publiées sur le canal de cette version. La vérification automatique a lieu au plus une fois par jour lorsque Wayfarer devient actif.",
+    "de": "Prüft veröffentlichte Versionen im Update-Kanal dieses Builds. Automatische Prüfungen erfolgen höchstens einmal täglich, wenn Wayfarer aktiv wird.",
+    "es": "Busca versiones publicadas en el canal de esta compilación. La comprobación automática se realiza como máximo una vez al día cuando Wayfarer se activa."
+  },
+  "Includes preview releases.": {
+    "he": "כולל גרסאות מקדימות.",
+    "ar": "يشمل الإصدارات التجريبية.",
+    "zh-Hans": "包括预览版本。",
+    "zh-Hant": "包含預覽版本。",
+    "ja": "プレビュー版も含みます。",
+    "vi": "Bao gồm các bản xem trước.",
+    "fr": "Inclut les versions préliminaires.",
+    "de": "Enthält auch Vorschauversionen.",
+    "es": "Incluye versiones preliminares."
+  },
+  "No published releases were found on this update channel.": {
+    "he": "לא נמצאו גרסאות שפורסמו בערוץ עדכון זה.",
+    "ar": "لم يتم العثور على إصدارات منشورة على قناة التحديث هذه.",
+    "zh-Hans": "此更新通道中未找到已发布的版本。",
+    "zh-Hant": "此更新頻道中找不到已發佈的版本。",
+    "ja": "この更新チャンネルに公開済みのリリースが見つかりませんでした。",
+    "vi": "Không tìm thấy bản phát hành nào trên kênh cập nhật này.",
+    "fr": "Aucune version publiée n’a été trouvée sur ce canal de mise à jour.",
+    "de": "In diesem Update-Kanal wurden keine veröffentlichten Versionen gefunden.",
+    "es": "No se encontraron versiones publicadas en este canal de actualización."
+  }
+}

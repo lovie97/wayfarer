@@ -109,6 +109,11 @@ final class AppModel {
             self.onMovementPhase?(phase)
         }
 
+#if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--ui-testing"), ProcessInfo.processInfo.arguments.contains("--preview-update") {
+            updateService.loadUITestRelease()
+        }
+#endif
         if hasCompletedOnboarding {
             usageAnalytics.recordActivation(enabled: sharesAnonymousUsageStatistics)
             usageAnalytics.reportInstallCountryIfNeeded()

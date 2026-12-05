@@ -2,6 +2,7 @@
 DEVELOPMENT_TEAM =
 WAYFARER_SERVICE_BASE_URL =
 WAYFARER_SERVICE_TOKEN =
+WAYFARER_UPDATE_CHANNEL = preview
 WAYFARER_RELEASES_URL = https:/$()/api.github.com/repos/lovie97/wayfarer/releases
 WAYFARER_SUPPORT_RETENTION_DAYS = 14
 WAYFARER_ISSUES_URL = https:/$()/github.com/lovie97/wayfarer/issues

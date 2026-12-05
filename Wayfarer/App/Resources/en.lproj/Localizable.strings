@@ -19,6 +19,7 @@
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically.";
 "After pairing, return here to restore your real location or resume the session." = "After pairing, return here to restore your real location or resume the session.";
 "Allow Location access in Settings to show your real position." = "Allow Location access in Settings to show your real position.";
+"An install package is not available for this release." = "An install package is not available for this release.";
 "Appearance" = "Appearance";
 "Area" = "Area";
 "Arrive" = "Arrive";
@@ -42,6 +43,7 @@
 "Checking pairing file" = "Checking pairing file";
 "Checking the saved pairing with this iPhone." = "Checking the saved pairing with this iPhone.";
 "Checking this iPhone" = "Checking this iPhone";
+"Checks published releases on this build’s update channel. Automatic checks run at most once a day when Wayfarer becomes active." = "Checks published releases on this build’s update channel. Automatic checks run at most once a day when Wayfarer becomes active.";
 "Checks stable releases by version. Drafts and prereleases are ignored. Automatic checks run at most once a day when a release feed is configured." = "Checks stable releases by version. Drafts and prereleases are ignored. Automatic checks run at most once a day when a release feed is configured.";
 "Choose Pair with Wayfarer in Settings" = "Choose Pair with Wayfarer in Settings";
 "Choose a Location" = "Choose a Location";
@@ -188,6 +190,7 @@
 "Import one continuous GPX track or route. Separate segments cannot be joined automatically." = "Import one continuous GPX track or route. Separate segments cannot be joined automatically.";
 "Included" = "Included";
 "Includes appearance, map style, distance units, coordinate compatibility and movement speeds." = "Includes appearance, map style, distance units, coordinate compatibility and movement speeds.";
+"Includes preview releases." = "Includes preview releases.";
 "Install LocalDevVPN" = "Install LocalDevVPN";
 "Install LocalDevVPN and switch it on." = "Install LocalDevVPN and switch it on.";
 "Install LocalDevVPN before starting a location session." = "Install LocalDevVPN before starting a location session.";
@@ -199,6 +202,7 @@
 "Joystick on left" = "Joystick on left";
 "Joystick options" = "Joystick options";
 "Keep Developer Mode enabled on the iPhone." = "Keep Developer Mode enabled on the iPhone.";
+"Keep Wi-Fi and LocalDevVPN connected. SideStore signs the update and asks you to confirm installation." = "Keep Wi-Fi and LocalDevVPN connected. SideStore signs the update and asks you to confirm installation.";
 "Keep this code for your support request." = "Keep this code for your support request.";
 "Kilometres" = "Kilometres";
 "Language" = "Language";
@@ -254,6 +258,7 @@
 "New Version" = "New Version";
 "New on-device pairing is available on iOS 27. The simulator can test the screen, but Apple only exposes the real handshake on a physical iPhone." = "New on-device pairing is available on iOS 27. The simulator can test the screen, but Apple only exposes the real handshake on a physical iPhone.";
 "No matching place found." = "No matching place found.";
+"No published releases were found on this update channel." = "No published releases were found on this update channel.";
 "No restoration requested" = "No restoration requested";
 "No route is available. Try drawing a manual route." = "No route is available. Try drawing a manual route.";
 "No saved routes" = "No saved routes";
@@ -276,6 +281,7 @@
 "Open Settings › Privacy & Security › Developer Mode." = "Open Settings › Privacy & Security › Developer Mode.";
 "Open Source Licenses" = "Open Source Licenses";
 "Open Source Notices" = "Open Source Notices";
+"Open Update Guide" = "Open Update Guide";
 "Opening LocalDevVPN" = "Opening LocalDevVPN";
 "Opening LocalDevVPN…" = "Opening LocalDevVPN…";
 "Opening the secure location session." = "Opening the secure location session.";
@@ -418,6 +424,7 @@
 "Share Diagnostics" = "Share Diagnostics";
 "Shared When Enabled" = "Shared When Enabled";
 "Show my current location" = "Show my current location";
+"SideStore could not be opened. Use the update guide instead." = "SideStore could not be opened. Use the update guide instead.";
 "Simulated location" = "Simulated location";
 "Simulation cleared; waiting for a fresh real location" = "Simulation cleared; waiting for a fresh real location";
 "South" = "South";
@@ -440,6 +447,7 @@
 "Still finding your real location. Tap the location button to try again." = "Still finding your real location. Tap the location button to try again.";
 "Stop & Recovery" = "Stop & Recovery";
 "Stop & Restore" = "Stop & Restore";
+"Stop & Restore before installing an update." = "Stop & Restore before installing an update.";
 "Stop and restore the active location before restoring a backup or resetting the app." = "Stop and restore the active location before restoring a backup or resetting the app.";
 "Stop and restore the location before removing pairing." = "Stop and restore the location before removing pairing.";
 "Stop and restore your real location?" = "Stop and restore your real location?";
@@ -540,6 +548,7 @@
 "Unlock to Refresh Apps" = "Unlock to Refresh Apps";
 "Update Location" = "Update Location";
 "Update checks are not configured for this build." = "Update checks are not configured for this build.";
+"Update with SideStore" = "Update with SideStore";
 "Updates" = "Updates";
 "Updates & Feedback" = "Updates & Feedback";
 "Updates could not be checked. Try again when connected to the internet." = "Updates could not be checked. Try again when connected to the internet.";

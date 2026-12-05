@@ -1,6 +1,12 @@
 # Install-page verification
 
-Updated 5 December 2026 for guide revision 16 and Wayfarer 0.1.4 (build 6). The application is a development preview.
+Updated 5 December 2026 for guide revision 17 and Wayfarer 0.1.5 (build 7). The application is a development preview.
+
+## Guide 17: updates through SideStore
+
+Guide 17 targets Wayfarer 0.1.5, build 7. It adds automatic foreground checking, manual Settings → Updates checks, version/build-aware preview discovery, Update with SideStore, signing/confirmation, session Stop & Restore requirements and release/guide fallbacks. Users on build 6 or earlier are told to install the current IPA once to obtain the fixed updater; subsequent published releases can use the in-app handoff. Keeping the existing app and SideStore account is explicit. This is not silent app replacement or push delivery while the app is closed. Refresh signing and app updates remain distinct.
+
+The three core refresh setup steps and unchanged signed shortcut are retained. The new unlock action is now documented as experimental: the user added it and reported no Face ID/passcode prompt while the phone remained locked. It is removed from required setup, and unlocked manual refresh is the current working path. Local browser checks passed at 375 and 1440 pixels and offline at 375 pixels, including the new update flow, one-time old-build upgrade, three core refresh steps, the failed unlock-action status and no overflow, page errors or missing local resources. Evidence is under `Wayfarer/build/site-checks/guide17/`. Native links and shortcuts were not executed by the browser checks. In-app SideStore installation, signing and data preservation after this new handoff still need an iPhone acceptance run.
 
 ## Guide 16: system unlock checkpoint
 

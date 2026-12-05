@@ -52,52 +52,6 @@ struct SemanticVersion: Comparable, Equatable {
     }
 }
 
-struct ProductRelease: Decodable, Identifiable {
-    let tag_name: String
-    let html_url: URL
-    let body: String?
-    let draft: Bool
-    let prerelease: Bool
-    var id: String { version?.description ?? tag_name }
-    var version: SemanticVersion? { SemanticVersion(tag_name) }
-    var isStable: Bool { !draft && !prerelease && version != nil && html_url.scheme == "https" }
-}
-
-@MainActor @Observable
-final class UpdateService {
-    private(set) var isChecking = false
-    private(set) var latest: ProductRelease?
-    private(set) var message: String?
-    private let preferences: UserDefaults
-    init(preferences: UserDefaults = .standard) { self.preferences = preferences }
-    func check(manual: Bool = false) async {
-        guard !isChecking else { return }
-        guard let url = ServiceConfiguration.releasesURL else {
-            if manual { message = "Update checks are not configured for this build." }
-            return
-        }
-        if !manual, let last = preferences.object(forKey: "lastUpdateCheck") as? Date, Date().timeIntervalSince(last) < 86_400 { return }
-        isChecking = true
-        message = nil
-        defer { isChecking = false }
-        do {
-            let (data, response) = try await URLSession.shared.data(from: url)
-            guard let response = response as? HTTPURLResponse, (200..<300).contains(response.statusCode), data.count <= 2_000_000 else { throw URLError(.badServerResponse) }
-            let releases = try JSONDecoder().decode([ProductRelease].self, from: data)
-            let current = SemanticVersion(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0") ?? SemanticVersion("1.0.0")!
-            let newest = releases.filter(\.isStable).max { ($0.version!) < ($1.version!) }
-            preferences.set(Date(), forKey: "lastUpdateCheck")
-            guard let newest, let version = newest.version, version > current else { message = "You’re using the latest version."; latest = nil; return }
-            if manual || preferences.string(forKey: "dismissedUpdateVersion") != version.description { latest = newest }
-            message = "A new version is available"
-        } catch { message = "Updates could not be checked. Try again when connected to the internet." }
-    }
-    func dismiss() {
-        if let latest { preferences.set(latest.id, forKey: "dismissedUpdateVersion") }
-        latest = nil
-    }
-}
-
 struct SupportSnapshot: Codable {
     let appVersion: String
     let build: String

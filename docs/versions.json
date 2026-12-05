@@ -1,23 +1,23 @@
 {
   "app": "Wayfarer",
-  "version": "0.1.4",
-  "build": 6,
-  "releaseTag": "v0.1.4-build6",
+  "version": "0.1.5",
+  "build": 7,
+  "releaseTag": "v0.1.5-build7",
   "prerelease": true,
   "runtimeRequirement": "iOS 27 or later",
-  "physicalDeviceValidation": "Build-6 scheduled lock-screen authentication, cancellation/timeout, continuation and SideStore refresh require iPhone acceptance. Simulator Shortcuts discovery/insertion and Release authentication metadata verified; these do not establish the scheduled hardware prompt. Prior user tests: refresh works unlocked, reaches SideStore while locked but does not finish; Show Alert also failed while locked.",
+  "physicalDeviceValidation": "In-app SideStore signing/installation, data preservation and scheduled local-device authentication still need iPhone acceptance. Update selection, handoff encoding, missing-companion fallback and active-session exclusion are covered by simulator checks.",
   "downloads": [
     {
-      "file": "Wayfarer-0.1.4-unsigned.ipa",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.4-build6/Wayfarer-0.1.4-unsigned.ipa",
-      "sha256": "ccd8fd0d8ff948b243a6e0333b3a0b517bac851a466d3c80d1f6527268d067da",
-      "bytes": 3105910
+      "file": "Wayfarer-0.1.5-unsigned.ipa",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.5-build7/Wayfarer-0.1.5-unsigned.ipa",
+      "sha256": "a89e01fb8b3d21d6e63b9da659fd3522dde7d690c797b0230dd5b3aa5e5d1c7c",
+      "bytes": 3126133
     },
     {
-      "file": "Wayfarer-install-kit-16.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.4-build6/Wayfarer-install-kit-16.zip",
-      "sha256": "5766ab5eca0b4d69bc5676b6736aa46bd1c6c155d851e1c2fb08840b0615790a",
-      "bytes": 3096241
+      "file": "Wayfarer-install-kit-17.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.5-build7/Wayfarer-install-kit-17.zip",
+      "sha256": "21a8b7ddccb04ced87a6a0104ffa2d2e9079a36b9126174b0684d12c8571e13f",
+      "bytes": 3117496
     }
   ],
   "upstreamDownloads": [
@@ -38,7 +38,7 @@
       "route": "default-ashell-mini"
     }
   ],
-  "installationGuideRevision": 16,
+  "installationGuideRevision": 17,
   "recommendedSideStore": {
     "version": "0.7.0-alpha",
     "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
@@ -58,7 +58,7 @@
     "physicalDeviceValidation": "User-reported successful SideStore and Wayfarer build-1 installation. Fresh Developer Mode activation and renewal remain unverified."
   },
   "refreshSetup": {
-    "method": "Import the signed noon shortcut, select LocalDevVPN twice, add Wayfarer Unlock to Refresh Apps first, check SideStore, confirm Daily and enable the schedule",
+    "method": "Import the signed noon shortcut, select LocalDevVPN twice, check SideStore, confirm Daily and enable the schedule. Run unlocked; locked refresh and the optional unlock action did not work in reported device tests.",
     "file": "Refresh Apps with VPN.shortcut",
     "url": "https://lovie97.github.io/wayfarer/shortcuts/Refresh%20Apps%20with%20VPN.shortcut?v=12",
     "sha256": "4caa01a27fdfd2042af1dc48f1dea1503854cc0409030ca2ba8a08bacc763a58",
@@ -84,12 +84,13 @@
     "recurrenceValidation": "Daily repeat must be confirmed on import; no recurrence field is serialized",
     "activationRequiredAfterImport": true,
     "initialImportState": "User screenshot shows Automation is turned off. Open the blue arrow beside 12:00 PM, enable the schedule and confirm Daily.",
-    "requiresWayfarerUnlockAction": true,
+    "requiresWayfarerUnlockAction": false,
     "minimumWayfarerBuild": 6,
     "unlockAction": "Unlock to Refresh Apps",
     "unlockActionPlacement": "First action, before VPN Connect",
     "unlockActionIncludedInDownload": false,
     "unlockActionAuthentication": "requiresLocalDeviceAuthentication",
-    "unlockActionPhysicalValidation": "Scheduled prompt, cancellation/timeout and continuation pending"
+    "unlockActionPhysicalValidation": "User added the action, but a scheduled locked run showed no Face ID/passcode prompt and the phone remained locked. Unresolved; use unlocked refresh.",
+    "unlockActionOptional": true
   }
 }

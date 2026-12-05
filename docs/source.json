@@ -4,7 +4,7 @@
   "identifier": "app.wayfarer.source",
   "sourceURL": "https://lovie97.github.io/wayfarer/source.json",
   "subtitle": "iPhone location simulation · development preview",
-  "description": "Official Wayfarer preview source. Requires working SideStore and iOS 27 or later. Build 6 adds an unlock checkpoint for refresh shortcuts; the scheduled lock-screen prompt and continuation still require physical verification.",
+  "description": "Official Wayfarer source. Requires working SideStore and iOS 27 or later. Build 7 adds in-app Update with SideStore and includes the refresh unlock action. Physical installation and scheduled lock-screen continuation still need acceptance.",
   "website": "https://lovie97.github.io/wayfarer/",
   "iconURL": "https://lovie97.github.io/wayfarer/app-icon.png",
   "tintColor": "00847C",
@@ -14,10 +14,20 @@
       "bundleIdentifier": "app.wayfarer.location",
       "developerName": "lovie97",
       "subtitle": "Development preview · iOS 27+",
-      "localizedDescription": "Unlock to Refresh Apps is a new Wayfarer Shortcuts action: insert it before VPN Connect and SideStore Refresh All Apps. It requires local iPhone authentication; the scheduled prompt and continuation still need phone testing. Full-screen route editor, Undo/Redo, road following, free map gestures, compact joystick, Connect VPN, mode-capped live speed, trip progress/ETA, Auto/Light/Dark appearance and ten languages. SideStore handles signing and renewal; its sign-in must already work.",
+      "localizedDescription": "Automatic daily checks while Wayfarer is active, version/build-aware preview discovery and Update with SideStore. SideStore signs and confirms installation; finish active sessions first. Includes Unlock to Refresh Apps for a system authentication checkpoint, full-screen route editing, road following, free map gestures, compact joystick, trip progress/ETA, live mode-capped speed, dark mode and ten languages. No silent installation or push delivery while closed. New hardware update/authentication behavior still needs acceptance. The experimental unlock action showed no prompt in the reported locked run; use unlocked refresh for now.",
       "iconURL": "https://lovie97.github.io/wayfarer/app-icon.png",
       "tintColor": "00847C",
       "versions": [
+        {
+          "version": "0.1.5",
+          "buildVersion": "7",
+          "date": "2026-12-05T20:40:26Z",
+          "localizedDescription": "Adds Update with SideStore, automatic foreground checks, preview/build-number support and exact release/package validation. Installs are blocked during active/interrupted sessions. Includes the build-6 unlock action. Older versions need this one upgrade to get the updater; later published releases can use its button. Unit and UI checks cover selection, URL handoff, fallback and session exclusion. SideStore signing/installation and scheduled authentication still need iPhone acceptance. Updater release checks passed: 50 unit and 2 focused UI tests. The unlock action showed no prompt in the user’s locked test; that issue and a waypoint-drag UI regression are deferred.",
+          "downloadURL": "https://github.com/lovie97/wayfarer/releases/download/v0.1.5-build7/Wayfarer-0.1.5-unsigned.ipa",
+          "size": 3126133,
+          "sha256": "a89e01fb8b3d21d6e63b9da659fd3522dde7d690c797b0230dd5b3aa5e5d1c7c",
+          "minOSVersion": "27.0"
+        },
         {
           "version": "0.1.4",
           "buildVersion": "6",

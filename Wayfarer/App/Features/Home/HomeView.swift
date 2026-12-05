@@ -138,7 +138,7 @@ struct HomeView: View {
         .sheet(isPresented: $isShowingSavedPlaces) { savedPlaces.liveAppLanguage() }
         .sheet(isPresented: $isImportingGPX) { RouteDocumentPicker { result in isImportingGPX = false; importGPX(result) } }
         .sheet(item: $exportFile) { RouteFileExporter(url: $0.url) }
-        .sheet(item: Binding(get: { appModel.updateService.latest }, set: { if $0 == nil { appModel.updateService.dismiss() } })) {
+        .sheet(item: Binding(get: { canPresentUpdate ? appModel.updateService.latest : nil }, set: { if $0 == nil && canPresentUpdate { appModel.updateService.dismiss() } })) {
             ReleaseAvailableView(release: $0, onDismiss: appModel.updateService.dismiss).liveAppLanguage()
         }
         .alert("Save Route", isPresented: Binding(get: { routeToSave != nil }, set: { if !$0 { routeToSave = nil } })) {
@@ -202,6 +202,10 @@ struct HomeView: View {
                 }
             }
         }
+    }
+    private var canPresentUpdate: Bool {
+        scenePhase == .active && !appModel.hasActiveOrPendingSession && !isShowingSettings && !isShowingDeviceSetup
+            && !isShowingSavedPlaces && !isShowingRouteEditor && !isImportingGPX && !isRecovering
     }
     private var toolbar: some View {
         HStack(spacing: 8) {

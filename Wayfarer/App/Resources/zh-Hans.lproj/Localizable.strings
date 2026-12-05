@@ -19,6 +19,7 @@
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "中断后，您可以继续会话、恢复真实位置，或确认真实位置已经恢复。启动 Wayfarer 不会自动继续任何会话。";
 "After pairing, return here to restore your real location or resume the session." = "配对后，请返回此处恢复真实位置或继续会话。";
 "Allow Location access in Settings to show your real position." = "请在设置中允许位置访问，以显示真实位置。";
+"An install package is not available for this release." = "此版本没有可用的安装包。";
 "Appearance" = "外观";
 "Area" = "区域";
 "Arrive" = "到达";
@@ -42,6 +43,7 @@
 "Checking pairing file" = "正在检查配对文件";
 "Checking the saved pairing with this iPhone." = "正在向此 iPhone 验证已保存的配对。";
 "Checking this iPhone" = "正在检查此 iPhone";
+"Checks published releases on this build’s update channel. Automatic checks run at most once a day when Wayfarer becomes active." = "检查此构建更新通道中已发布的版本。Wayfarer 进入前台时，每天最多自动检查一次。";
 "Checks stable releases by version. Drafts and prereleases are ignored. Automatic checks run at most once a day when a release feed is configured." = "按版本检查稳定发布，忽略草稿和预发布版本。配置发布源后，自动检查最多每天一次。";
 "Choose Pair with Wayfarer in Settings" = "在“设置”中选择“与 Wayfarer 配对”";
 "Choose a Location" = "选择位置";
@@ -188,6 +190,7 @@
 "Import one continuous GPX track or route. Separate segments cannot be joined automatically." = "请导入一条连续的 GPX 轨迹或路线，无法自动连接分离的分段。";
 "Included" = "包含";
 "Includes appearance, map style, distance units, coordinate compatibility and movement speeds." = "包括外观、地图样式、距离单位、坐标兼容性和移动速度。";
+"Includes preview releases." = "包括预览版本。";
 "Install LocalDevVPN" = "安装 LocalDevVPN";
 "Install LocalDevVPN and switch it on." = "安装并开启 LocalDevVPN。";
 "Install LocalDevVPN before starting a location session." = "请先安装 LocalDevVPN，再启动位置会话。";
@@ -199,6 +202,7 @@
 "Joystick on left" = "摇杆放在左侧";
 "Joystick options" = "摇杆选项";
 "Keep Developer Mode enabled on the iPhone." = "请保持 iPhone 的“开发者模式”开启。";
+"Keep Wi-Fi and LocalDevVPN connected. SideStore signs the update and asks you to confirm installation." = "保持 Wi-Fi 和 LocalDevVPN 已连接。SideStore 会签名更新并请你确认安装。";
 "Keep this code for your support request." = "请保留此代码，以便联系支持。";
 "Kilometres" = "公里";
 "Language" = "语言";
@@ -254,6 +258,7 @@
 "New Version" = "新版本";
 "New on-device pairing is available on iOS 27. The simulator can test the screen, but Apple only exposes the real handshake on a physical iPhone." = "iOS 27 支持设备端配对。模拟器可用于测试界面，但实际握手只能在实体 iPhone 上进行。";
 "No matching place found." = "未找到匹配地点。";
+"No published releases were found on this update channel." = "此更新通道中未找到已发布的版本。";
 "No restoration requested" = "未请求恢复";
 "No route is available. Try drawing a manual route." = "没有可用路线，请尝试手动绘制。";
 "No saved routes" = "没有已保存的路线";
@@ -276,6 +281,7 @@
 "Open Settings › Privacy & Security › Developer Mode." = "打开“设置”›“隐私与安全性”›“开发者模式”。";
 "Open Source Licenses" = "开源许可证";
 "Open Source Notices" = "开源声明";
+"Open Update Guide" = "打开更新指南";
 "Opening LocalDevVPN" = "正在打开 LocalDevVPN";
 "Opening LocalDevVPN…" = "正在打开 LocalDevVPN…";
 "Opening the secure location session." = "正在打开安全位置会话。";
@@ -418,6 +424,7 @@
 "Share Diagnostics" = "共享诊断";
 "Shared When Enabled" = "启用后共享";
 "Show my current location" = "显示我的当前位置";
+"SideStore could not be opened. Use the update guide instead." = "无法打开 SideStore。请使用更新指南。";
 "Simulated location" = "模拟位置";
 "Simulation cleared; waiting for a fresh real location" = "模拟已清除；正在等待新的真实位置";
 "South" = "南";
@@ -440,6 +447,7 @@
 "Still finding your real location. Tap the location button to try again." = "仍在查找真实位置，请轻点位置按钮重试。";
 "Stop & Recovery" = "停止与恢复";
 "Stop & Restore" = "停止并恢复";
+"Stop & Restore before installing an update." = "安装更新前，请停止并恢复真实位置。";
 "Stop and restore the active location before restoring a backup or resetting the app." = "恢复备份或重置应用前，请先停止并恢复当前活动位置。";
 "Stop and restore the location before removing pairing." = "移除配对前，请先停止模拟并恢复位置。";
 "Stop and restore your real location?" = "停止并恢复真实位置？";
@@ -540,6 +548,7 @@
 "Unlock to Refresh Apps" = "解锁以刷新 App";
 "Update Location" = "更新位置";
 "Update checks are not configured for this build." = "此构建未配置更新检查。";
+"Update with SideStore" = "使用 SideStore 更新";
 "Updates" = "更新";
 "Updates & Feedback" = "更新与反馈";
 "Updates could not be checked. Try again when connected to the internet." = "无法检查更新。请连接互联网后重试。";

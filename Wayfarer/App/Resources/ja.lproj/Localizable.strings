@@ -19,6 +19,7 @@
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "中断後は、再開、実際の位置の復元、またはすでに実際の位置に戻ったことの確認を選べます。Wayfarerを起動してもセッションが自動再開することはありません。";
 "After pairing, return here to restore your real location or resume the session." = "ペアリング後、ここに戻って実際の位置を復元するか、セッションを再開してください。";
 "Allow Location access in Settings to show your real position." = "設定で位置情報へのアクセスを許可すると実際の位置を表示できます。";
+"An install package is not available for this release." = "このリリースにはインストールパッケージがありません。";
 "Appearance" = "外観";
 "Area" = "地域";
 "Arrive" = "到着";
@@ -42,6 +43,7 @@
 "Checking pairing file" = "ペアリングファイルを確認中";
 "Checking the saved pairing with this iPhone." = "このiPhoneで保存済みのペアリングを確認しています。";
 "Checking this iPhone" = "このiPhoneを確認中";
+"Checks published releases on this build’s update channel. Automatic checks run at most once a day when Wayfarer becomes active." = "このビルドの更新チャンネルに公開されたリリースを確認します。Wayfarerがアクティブになると、1日最大1回自動確認します。";
 "Checks stable releases by version. Drafts and prereleases are ignored. Automatic checks run at most once a day when a release feed is configured." = "安定版をバージョン順で確認し、下書きやプレリリースを除外します。フィード設定時、自動確認は1日1回までです。";
 "Choose Pair with Wayfarer in Settings" = "設定で「Wayfarerとペアリング」を選択";
 "Choose a Location" = "場所を選択";
@@ -188,6 +190,7 @@
 "Import one continuous GPX track or route. Separate segments cannot be joined automatically." = "連続したGPXトラックまたはルートを1つ読み込んでください。分離した区間は自動的に接続できません。";
 "Included" = "含まれるもの";
 "Includes appearance, map style, distance units, coordinate compatibility and movement speeds." = "外観、地図の種類、距離の単位、座標の互換性、移動速度を含みます。";
+"Includes preview releases." = "プレビュー版も含みます。";
 "Install LocalDevVPN" = "LocalDevVPNをインストール";
 "Install LocalDevVPN and switch it on." = "LocalDevVPNをインストールして有効にします。";
 "Install LocalDevVPN before starting a location session." = "位置セッションを開始する前にLocalDevVPNをインストールしてください。";
@@ -199,6 +202,7 @@
 "Joystick on left" = "ジョイスティックを左に配置";
 "Joystick options" = "ジョイスティックの設定";
 "Keep Developer Mode enabled on the iPhone." = "iPhoneのデベロッパモードを有効にしておいてください。";
+"Keep Wi-Fi and LocalDevVPN connected. SideStore signs the update and asks you to confirm installation." = "Wi-FiとLocalDevVPNの接続を維持してください。SideStoreが更新に署名し、インストールの確認を求めます。";
 "Keep this code for your support request." = "サポートへの問い合わせ用にこのコードを保管してください。";
 "Kilometres" = "キロメートル";
 "Language" = "言語";
@@ -254,6 +258,7 @@
 "New Version" = "新しいバージョン";
 "New on-device pairing is available on iOS 27. The simulator can test the screen, but Apple only exposes the real handshake on a physical iPhone." = "iOS 27ではデバイス上のペアリングを利用できます。シミュレータで画面をテストできますが、実際の接続処理には実機のiPhoneが必要です。";
 "No matching place found." = "一致する場所が見つかりません。";
+"No published releases were found on this update channel." = "この更新チャンネルに公開済みのリリースが見つかりませんでした。";
 "No restoration requested" = "復元は要求されていません";
 "No route is available. Try drawing a manual route." = "利用可能なルートがありません。手動で描画してください。";
 "No saved routes" = "保存したルートはありません";
@@ -276,6 +281,7 @@
 "Open Settings › Privacy & Security › Developer Mode." = "設定 › プライバシーとセキュリティ › デベロッパモードを開きます。";
 "Open Source Licenses" = "オープンソースライセンス";
 "Open Source Notices" = "オープンソースの通知";
+"Open Update Guide" = "アップデートガイドを開く";
 "Opening LocalDevVPN" = "LocalDevVPNを開いています";
 "Opening LocalDevVPN…" = "LocalDevVPNを開いています…";
 "Opening the secure location session." = "安全な位置セッションを開始しています。";
@@ -418,6 +424,7 @@
 "Share Diagnostics" = "診断情報を共有";
 "Shared When Enabled" = "有効時に共有";
 "Show my current location" = "現在地を表示";
+"SideStore could not be opened. Use the update guide instead." = "SideStoreを開けませんでした。アップデートガイドをご利用ください。";
 "Simulated location" = "シミュレーション位置";
 "Simulation cleared; waiting for a fresh real location" = "シミュレーション解除済み。新しい実際の位置を待機中";
 "South" = "南";
@@ -440,6 +447,7 @@
 "Still finding your real location. Tap the location button to try again." = "実際の位置を検索しています。位置ボタンをタップして再試行してください。";
 "Stop & Recovery" = "停止と復旧";
 "Stop & Restore" = "停止して復元";
+"Stop & Restore before installing an update." = "アップデートの前に停止して実際の位置を復元してください。";
 "Stop and restore the active location before restoring a backup or resetting the app." = "バックアップ復元やアプリのリセット前に、実行中の位置シミュレーションを停止して復元してください。";
 "Stop and restore the location before removing pairing." = "ペアリングを削除する前に停止して位置を復元してください。";
 "Stop and restore your real location?" = "停止して実際の位置に戻しますか？";
@@ -540,6 +548,7 @@
 "Unlock to Refresh Apps" = "ロック解除してアプリを更新";
 "Update Location" = "位置を更新";
 "Update checks are not configured for this build." = "このビルドでは更新確認が未設定です。";
+"Update with SideStore" = "SideStoreでアップデート";
 "Updates" = "アップデート";
 "Updates & Feedback" = "アップデートとフィードバック";
 "Updates could not be checked. Try again when connected to the internet." = "更新を確認できませんでした。インターネット接続後に再試行してください。";

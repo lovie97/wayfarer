@@ -56,6 +56,7 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>localdevvpn</string>
+		<string>sidestore</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
@@ -89,6 +90,8 @@
 	</array>
 	<key>WayfarerIssuesURL</key>
 	<string>$(WAYFARER_ISSUES_URL)</string>
+	<key>WayfarerUpdateChannel</key>
+	<string>$(WAYFARER_UPDATE_CHANNEL)</string>
 	<key>WayfarerReleasesURL</key>
 	<string>$(WAYFARER_RELEASES_URL)</string>
 	<key>WayfarerServiceBaseURL</key>

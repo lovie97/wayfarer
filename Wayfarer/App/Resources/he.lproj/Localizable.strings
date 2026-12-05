@@ -19,6 +19,7 @@
 "After an interruption, resume, restore the real location, or confirm it is already back. Launching Wayfarer never resumes a session automatically." = "לאחר הפרעה, אפשר לחדש, לשחזר את המיקום האמיתי או לאשר שהוא כבר חזר. פתיחת Wayfarer לעולם אינה מחדשת הפעלה באופן אוטומטי.";
 "After pairing, return here to restore your real location or resume the session." = "לאחר הקישור, חזרו לכאן כדי לשחזר את המיקום האמיתי או להמשיך את ההפעלה.";
 "Allow Location access in Settings to show your real position." = "אפשרו גישה למיקום בהגדרות כדי להציג את מיקומכם האמיתי.";
+"An install package is not available for this release." = "אין חבילת התקנה זמינה לגרסה זו.";
 "Appearance" = "מראה";
 "Area" = "אזור";
 "Arrive" = "הגעה";
@@ -42,6 +43,7 @@
 "Checking pairing file" = "בודקים את קובץ הקישור";
 "Checking the saved pairing with this iPhone." = "בודק את הקישור השמור מול ה-iPhone הזה.";
 "Checking this iPhone" = "בודקים את ה-iPhone הזה";
+"Checks published releases on this build’s update channel. Automatic checks run at most once a day when Wayfarer becomes active." = "בדיקת גרסאות שפורסמו בערוץ העדכון של בנייה זו. בדיקות אוטומטיות מתבצעות לכל היותר פעם ביום כש-Wayfarer נעשה פעיל.";
 "Checks stable releases by version. Drafts and prereleases are ignored. Automatic checks run at most once a day when a release feed is configured." = "בודק גרסאות יציבות ומתעלם מטיוטות ומגרסאות מקדימות. כשמוגדר מקור גרסאות, בדיקה אוטומטית מתבצעת לכל היותר פעם ביום.";
 "Choose Pair with Wayfarer in Settings" = "בחרו קישור עם Wayfarer בהגדרות";
 "Choose a Location" = "בחירת מיקום";
@@ -188,6 +190,7 @@
 "Import one continuous GPX track or route. Separate segments cannot be joined automatically." = "יש לייבא נתיב או מסלול GPX רציף אחד. אי אפשר לחבר מקטעים נפרדים אוטומטית.";
 "Included" = "כלול";
 "Includes appearance, map style, distance units, coordinate compatibility and movement speeds." = "כולל מראה, סגנון מפה, יחידות מרחק, תאימות קואורדינטות ומהירויות תנועה.";
+"Includes preview releases." = "כולל גרסאות מקדימות.";
 "Install LocalDevVPN" = "התקנת LocalDevVPN";
 "Install LocalDevVPN and switch it on." = "התקינו את LocalDevVPN והפעילו אותו.";
 "Install LocalDevVPN before starting a location session." = "התקינו LocalDevVPN לפני התחלת הפעלת מיקום.";
@@ -199,6 +202,7 @@
 "Joystick on left" = "ג׳ויסטיק משמאל";
 "Joystick options" = "אפשרויות ג׳ויסטיק";
 "Keep Developer Mode enabled on the iPhone." = "השאירו את מצב מפתח מופעל ב-iPhone.";
+"Keep Wi-Fi and LocalDevVPN connected. SideStore signs the update and asks you to confirm installation." = "השאירו את Wi-Fi ואת LocalDevVPN מחוברים. SideStore חותם על העדכון ומבקש אישור להתקנה.";
 "Keep this code for your support request." = "שמרו את הקוד הזה לפנייה לתמיכה.";
 "Kilometres" = "קילומטרים";
 "Language" = "שפה";
@@ -254,6 +258,7 @@
 "New Version" = "גרסה חדשה";
 "New on-device pairing is available on iOS 27. The simulator can test the screen, but Apple only exposes the real handshake on a physical iPhone." = "קישור במכשיר זמין ב-iOS 27. ניתן לבדוק את המסך בסימולטור, אך תהליך הקישור האמיתי זמין רק ב-iPhone פיזי.";
 "No matching place found." = "לא נמצא מקום מתאים.";
+"No published releases were found on this update channel." = "לא נמצאו גרסאות שפורסמו בערוץ עדכון זה.";
 "No restoration requested" = "לא התבקש שחזור";
 "No route is available. Try drawing a manual route." = "אין מסלול זמין. נסו לצייר מסלול ידני.";
 "No saved routes" = "אין מסלולים שמורים";
@@ -276,6 +281,7 @@
 "Open Settings › Privacy & Security › Developer Mode." = "פתחו הגדרות › פרטיות ואבטחה › מצב מפתח.";
 "Open Source Licenses" = "רישיונות קוד פתוח";
 "Open Source Notices" = "הודעות קוד פתוח";
+"Open Update Guide" = "פתיחת מדריך העדכון";
 "Opening LocalDevVPN" = "פותח את LocalDevVPN";
 "Opening LocalDevVPN…" = "פותח LocalDevVPN…";
 "Opening the secure location session." = "פותח הפעלת מיקום מאובטחת.";
@@ -418,6 +424,7 @@
 "Share Diagnostics" = "שיתוף אבחון";
 "Shared When Enabled" = "משותף כאשר מופעל";
 "Show my current location" = "הצגת המיקום הנוכחי שלי";
+"SideStore could not be opened. Use the update guide instead." = "לא ניתן לפתוח את SideStore. השתמשו במדריך העדכון.";
 "Simulated location" = "מיקום מדומה";
 "Simulation cleared; waiting for a fresh real location" = "ההדמיה נוקתה; ממתינים למיקום אמיתי מעודכן";
 "South" = "דרום";
@@ -440,6 +447,7 @@
 "Still finding your real location. Tap the location button to try again." = "עדיין מאתר את המיקום האמיתי. הקישו על לחצן המיקום כדי לנסות שוב.";
 "Stop & Recovery" = "עצירה ושחזור";
 "Stop & Restore" = "הפסקה ושחזור";
+"Stop & Restore before installing an update." = "יש לעצור ולשחזר לפני התקנת עדכון.";
 "Stop and restore the active location before restoring a backup or resetting the app." = "עצרו ושחזרו את המיקום הפעיל לפני שחזור גיבוי או איפוס היישום.";
 "Stop and restore the location before removing pairing." = "עצרו ושחזרו את המיקום לפני הסרת השיוך.";
 "Stop and restore your real location?" = "להפסיק ולשחזר את המיקום האמיתי?";
@@ -540,6 +548,7 @@
 "Unlock to Refresh Apps" = "ביטול נעילה לרענון אפליקציות";
 "Update Location" = "עדכון מיקום";
 "Update checks are not configured for this build." = "בדיקת עדכונים אינה מוגדרת בבנייה זו.";
+"Update with SideStore" = "עדכון באמצעות SideStore";
 "Updates" = "עדכונים";
 "Updates & Feedback" = "עדכונים ומשוב";
 "Updates could not be checked. Try again when connected to the internet." = "לא ניתן לבדוק עדכונים. נסו שוב כאשר יש חיבור לאינטרנט.";
