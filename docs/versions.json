@@ -14,10 +14,10 @@
       "bytes": 2976083
     },
     {
-      "file": "Wayfarer-install-kit-9.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-9.zip",
-      "sha256": "81c2a00a5ed4a15fd467bcc5ef7ed78ece10017b98621422fd66b14311c3adcd",
-      "bytes": 2952285
+      "file": "Wayfarer-install-kit-10.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-10.zip",
+      "sha256": "208c497a29496e9879fe804a07ccd793c0e10037030e94da4f3f164e1bbbd7cc",
+      "bytes": 2964789
     }
   ],
   "upstreamDownloads": [
@@ -38,7 +38,7 @@
       "route": "default-ashell-mini"
     }
   ],
-  "installationGuideRevision": 9,
+  "installationGuideRevision": 10,
   "recommendedSideStore": {
     "version": "0.7.0-alpha",
     "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
@@ -58,11 +58,23 @@
     "physicalDeviceValidation": "User-reported successful SideStore and Wayfarer build-1 installation. Fresh Developer Mode activation and renewal remain unverified."
   },
   "refreshSetup": {
-    "method": "Create a shortcut and select the local SideStore Refresh All Apps action",
-    "editorURL": "shortcuts://create-shortcut",
-    "requiresLocalActionSelection": true,
-    "requiresLocalAutomationSetup": true,
+    "method": "Import the shortcut, select LocalDevVPN twice, check SideStore and add a daily schedule",
+    "file": "Refresh Apps with VPN.shortcut",
+    "url": "https://lovie97.github.io/wayfarer/shortcuts/Refresh%20Apps%20with%20VPN.shortcut",
+    "sha256": "25f96fe83b04464736fa23abab8cbdc46ce04ca81854a04639343c868f29949b",
+    "bytes": 22674,
+    "includedSchedule": false,
+    "requiresDailyScheduleSetup": true,
+    "mayRequireLocalActionReplacement": true,
+    "requiresVPNSelection": true,
+    "vpnSelectionQuestions": 2,
+    "connectsVPN": true,
+    "disconnectsVPNAfterSuccessfulRefresh": true,
+    "waitBeforeRefreshSeconds": 5,
+    "requiresWiFiAndLocalDevVPN": true,
+    "requiresWayfarerIdle": true,
+    "failureBehavior": "A failed refresh can stop before VPN disconnection",
     "verifiedAgainstSideStoreCommit": "6032424a0e56c1c319762e786099bdd9186a238b",
-    "physicalDeviceValidation": "Pending"
+    "physicalDeviceValidation": "VPN selection, cross-account import, daily scheduling and refresh pending"
   }
 }

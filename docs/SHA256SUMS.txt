@@ -1,2 +1,3 @@
 83c89c87034ee48a9754ed6bb1e87e8e7d18baa547b347894e191a562b7976da  Wayfarer-0.1.1-unsigned.ipa
-81c2a00a5ed4a15fd467bcc5ef7ed78ece10017b98621422fd66b14311c3adcd  Wayfarer-install-kit-9.zip
+208c497a29496e9879fe804a07ccd793c0e10037030e94da4f3f164e1bbbd7cc  Wayfarer-install-kit-10.zip
+25f96fe83b04464736fa23abab8cbdc46ce04ca81854a04639343c868f29949b  shortcuts/Refresh Apps with VPN.shortcut

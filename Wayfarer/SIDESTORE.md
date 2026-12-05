@@ -52,14 +52,19 @@ To use it, choose a place and tap **Start Location**. Keep LocalDevVPN connected
 
 Free Apple Accounts need a refresh before seven days. Keep SideStore’s expiry alerts enabled.
 
-1. Tap **Create Refresh Shortcut** on the [guide](https://lovie97.github.io/wayfarer/#refresh), or open **Shortcuts → +**. Search for **Refresh All Apps** and add the action from **SideStore**. Name the shortcut **Refresh Wayfarer** and save it.
-2. With Wi-Fi and LocalDevVPN connected, keep the phone unlocked and run it once. Open SideStore if asked. A successful refresh normally returns free-account counters to about **7 days**.
-3. On iOS 27, open the shortcut and choose **Edit → Automation → Time of Day**. Set it to run daily at a time you normally use your phone on Wi-Fi.
-4. To permit automatic execution, open the shortcut’s **Edit → options → Privacy** and enable **Allow Running When Locked**. Allow any action-specific permissions when asked.
+[Add Refresh Shortcut](https://lovie97.github.io/wayfarer/shortcuts/Refresh%20Apps%20with%20VPN.shortcut). The offline kit also includes `Refresh Apps with VPN.shortcut`.
 
-Keep **LocalDevVPN** connected. Enable SideStore’s **Background Refresh**, plus iOS **Background App Refresh** and notifications for SideStore. This refreshes SideStore and all its active apps. Finish active location sessions before testing it.
+The shortcut connects LocalDevVPN, waits 5 seconds, runs SideStore’s **Refresh All Apps**, disconnects the VPN, then shows a success notification.
 
-Automatic renewal may still need an unlock, a working connection or renewed sign-in. Allow Running When Locked does not override Apple’s device-unlock requirements. Follow expiry alerts and refresh manually if needed. Installing new Wayfarer versions is separate.
+**Wi-Fi is required. Run only while Wayfarer is idle.** Disconnecting the VPN interrupts location sessions.
+
+1. **Add it and select the VPN.** Open the shortcut file, choose **LocalDevVPN for both setup questions**, then confirm **Add Shortcut**. If no questions appear, edit the shortcut and select LocalDevVPN in both **Set VPN** actions.
+2. **Check SideStore.** If the third action is missing or does not find your app, replace it with your installed **SideStore → Refresh All Apps** action. Keep it between **Wait** and **Disconnect VPN**.
+3. **Set a daily time.** Open the shortcut’s **Edit → Automation → Time of Day**. Choose a daily time when Wayfarer is idle and your phone is on Wi-Fi, then enable the automation.
+
+Finish any active location session, then run the shortcut once with your phone unlocked. Open SideStore if asked. A successful free-account refresh normally returns the expiry counters to about **7 days**.
+
+This refreshes SideStore and all its active apps. This shortcut has not yet been verified on an iPhone. Automatic renewal can still need an unlock, a working connection or renewed sign-in. Follow expiry alerts and refresh manually if needed. Installing new Wayfarer versions is separate.
 
 ## Only if you get stuck
 
@@ -73,9 +78,17 @@ Automatic renewal may still need an unlock, a working connection or renewed sign
 
 **Wayfarer shows pairing saved, but Start fails:** keep LocalDevVPN connected and Local Network access enabled for Wayfarer. Open **Device Setup → Pair This iPhone Again** and repeat step 5. From an interrupted session, tap **Open Device Setup**. Return to restore or resume afterward. Do not import SideStore’s pairing file into Wayfarer.
 
-**The refresh action is missing:** open SideStore once, then search in Shortcuts for **Refresh All Apps**. The guide’s button opens an empty shortcut. Add the action from your installed SideStore, then set its daily schedule.
+**Safari downloaded the shortcut:** open `Refresh Apps with VPN.shortcut` from **Downloads or Files**, then confirm in Shortcuts.
 
-**Shortcuts uses the older layout:** open **Automation → + → Time of Day → Daily → Run Immediately**, then select **Refresh Wayfarer**. See [Apple’s current automation guide](https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios) for iOS 27.
+**VPN is not selected:** edit the shortcut and choose **LocalDevVPN** in both **Set VPN** actions: Connect at the start and Disconnect after the refresh.
+
+**The refresh action is missing:** open SideStore once. Replace the third action with your installed **SideStore → Refresh All Apps**, keeping it between **Wait** and **Disconnect VPN**.
+
+**Refresh fails:** the VPN may stay connected; disconnect it manually when finished. Unlock the phone, check Wi-Fi and SideStore sign-in, then retry while Wayfarer is idle.
+
+**The schedule does not run:** review and enable the shortcut’s **Edit → Automation** settings. In **Edit → options → Privacy**, enable **Allow Running When Locked** and allow action-specific permissions if asked. See [Apple’s automation guide](https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios). Allow Running When Locked does not override Apple’s device-unlock requirements. Also enable SideStore’s Background Refresh, iOS Background App Refresh and notifications.
+
+**The shortcut’s Automation options are unavailable:** use **Automation → + → Time of Day → Daily → Run Immediately**, then select **Refresh Apps with VPN**.
 
 **Updating Wayfarer:** save a backup, keep the existing app installed, and import the newer IPA through the same SideStore account. Finish an active location session with **Stop & Restore** before updating. The [installation page](https://lovie97.github.io/wayfarer/#help-updates) also links the Wayfarer source for future updates.
 
@@ -85,6 +98,6 @@ Automatic renewal may still need an unlock, a working connection or renewed sign
 
 ## Downloads and source
 
-[Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-0.1.1-unsigned.ipa) · [Offline kit, guide 9](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-9.zip) · [Versions and checksums](https://lovie97.github.io/wayfarer/versions.json) · [Validation record](https://github.com/lovie97/wayfarer/blob/main/Wayfarer/VALIDATION.md).
+[Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-0.1.1-unsigned.ipa) · [Offline kit, guide 10](https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-10.zip) · [Versions and checksums](https://lovie97.github.io/wayfarer/versions.json) · [Validation record](https://github.com/lovie97/wayfarer/blob/main/Wayfarer/VALIDATION.md).
 
-The setup command uses pinned siboot 2.1.0. [Review its source](https://github.com/FrizzleM/siboot/tree/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell). Guide revision 9, checked 4 December 2026.
+The setup command uses pinned siboot 2.1.0. [Review its source](https://github.com/FrizzleM/siboot/tree/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell). Guide revision 10, checked 4 December 2026.

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Bundle the prebuilt IPA with an offline, phone-readable SideStore guide."""
+"""Bundle the prebuilt IPA, refresh shortcut and offline SideStore guide."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import argparse
 import hashlib
 import html
 import re
+from urllib.parse import quote
 
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
@@ -13,9 +14,12 @@ parser.add_argument('--output', type=Path, help='Optional ZIP destination; defau
 parser.add_argument('--ipa', type=Path, required=True, help='Path to the prebuilt IPA to bundle')
 args = parser.parse_args()
 ipa = args.ipa
+shortcut = root.parent / 'docs/shortcuts/Refresh Apps with VPN.shortcut'
 guide = (root / 'SIDESTORE.md').read_text()
 if not ipa.is_file():
     raise SystemExit('Run scripts/build.sh device first.')
+if not shortcut.is_file() or not shortcut.read_bytes().startswith(b'AEA1'):
+    raise SystemExit('The signed refresh shortcut is missing or invalid.')
 
 def inline(text):
     text = html.escape(text)
@@ -63,17 +67,24 @@ a{color:var(--accent);text-underline-offset:3px}code{font-size:.91em;background:
 @media print{body{font-size:11pt}main{max-width:none;padding:0}h2{break-after:avoid}a{color:inherit}}
 </style></head><body><main>''' + '\n'.join(body) + '</main></body></html>\n'
 
+# The bundled shortcut opens locally even when the installation guide is offline.
+shortcut_url = 'https://lovie97.github.io/wayfarer/shortcuts/' + quote(shortcut.name)
+page = page.replace(f'href="{shortcut_url}"', f'href="{quote(shortcut.name)}"')
+
 destination = args.output if args.output is not None else root / 'build/Wayfarer-install-kit.zip'
 destination.parent.mkdir(parents=True, exist_ok=True)
 checksum = hashlib.sha256(ipa.read_bytes()).hexdigest()
+shortcut_checksum = hashlib.sha256(shortcut.read_bytes()).hexdigest()
 with ZipFile(destination, 'w', ZIP_DEFLATED) as archive:
     archive.write(ipa, ipa.name)
+    archive.write(shortcut, shortcut.name)
     archive.writestr('START-HERE.html', page)
     archive.writestr('START-HERE.txt', guide)
     archive.write(root / 'LICENSE', 'LICENSE.txt')
-    archive.writestr('SHA256SUMS.txt', f'{checksum}  {ipa.name}\n')
+    archive.writestr('SHA256SUMS.txt', f'{checksum}  {ipa.name}\n{shortcut_checksum}  {shortcut.name}\n')
 with ZipFile(destination) as archive:
     assert archive.testzip() is None
     assert hashlib.sha256(archive.read(ipa.name)).hexdigest() == checksum
+    assert hashlib.sha256(archive.read(shortcut.name)).hexdigest() == shortcut_checksum
 (root / 'build/START-HERE.html').write_text(page)
 print(f'{destination} ({destination.stat().st_size:,} bytes)')
