@@ -4,7 +4,7 @@ An iPhone location simulation app with its own branding, on-device pairing, fixe
 
 **[Install on your iPhone](https://lovie97.github.io/wayfarer/)** · **[Download the preview](https://github.com/lovie97/wayfarer/releases/tag/v0.1.0-build1)** · [Source and build guide](Wayfarer/README.md)
 
-The install page follows the Toke-n guide's two paths: start from the experimental Open Minis → SideInstaller → SideStore 0.7.0-alpha bootstrap, or use an existing SideStore installation. Wayfarer's own pairing and everyday location operation happen on the iPhone.
+The install page follows the Toke-n guide's two paths: use an existing SideStore installation, or follow the current on-phone bootstrap. Phones with Open Minis already installed can use the pinned Minis recovery command; new phones without it are directed to the maintainer’s a-Shell guide. Both continue through official SideInstaller 2.4.1 and SideStore 0.7.0-alpha. Wayfarer's own pairing and everyday location operation happen on the iPhone.
 
 With SideStore already signed in and able to refresh itself, the install page now opens the IPA directly in SideStore. Its optional [Wayfarer source](https://lovie97.github.io/wayfarer/source.json) provides future updates inside SideStore. These supported links remove manual file import; they cannot repair SideStore authentication. The official SideStore 0.7.0-alpha resolved sign-in in one user test. The next observed blocker was Apple’s three-active-app limit; the guide now retires the temporary SideInstaller app after a successful SideStore self-refresh. Full first-time installation and Wayfarer operation remain unverified.
 

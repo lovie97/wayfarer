@@ -28,3 +28,9 @@ The reference Toke-n guide records an Open Minis/LocalDevVPN bootstrap that reac
 Wayfarer installation through SideStore, on-device pairing, location updates, Stop & Restore, reconnection, background/lock behavior and renewal remain unverified on physical iOS 27 hardware. A fresh phone with no Developer Mode toggle is not claimed to work through the phone-only bootstrap. The guide links the conventional computer-assisted setup as a fallback.
 
 SideStore controls signing and renewal. Refresh both apps before expiry; background refresh is not guaranteed. Success in automated application or website tests does not establish the outstanding device outcomes.
+
+## Bootstrap correction
+
+The user later reported SideInstaller failing at its initial Apple GrandSlam request with HTTP 503. The guide had pinned SideInstaller 2.1.0; upstream 2.1.1 explicitly fixed that compatibility failure. The corrected existing-Minis route now pins siboot 0.22.1 at `8e13dd2e13ad888de45bb866d65c200538d106d1` and official SideInstaller 2.4.1. Downloads and IPA metadata were verified without executing the installer. Source review confirms `--ipa` forwarding and reuse of the existing Minis signing-key store. Physical recovery remains unverified.
+
+Open Minis has been discontinued according to its maintainer. Fresh phones without it are directed to the current upstream a-Shell bootstrap. The Minis recovery command is only for phones where Minis is already installed; this guide does not claim the new a-Shell route has been tested here.

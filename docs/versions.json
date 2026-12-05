@@ -14,17 +14,17 @@
       "bytes": 2958995
     },
     {
-      "file": "Wayfarer-install-kit-2.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit-2.zip",
-      "sha256": "1b2938d6b05405146a81d85c02ec79ced8c694215ee1f0c19c15609d7a0590ea",
-      "bytes": 2941207
+      "file": "Wayfarer-install-kit-3.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit-3.zip",
+      "sha256": "c5f92d984ab7b2c6fd5db86a79c119afc948bb0d3f3900402c070832645ad07a",
+      "bytes": 2941861
     }
   ],
   "bootstrapScripts": [
     {
       "file": "setup.sh",
       "url": "https://lovie97.github.io/wayfarer/setup.sh",
-      "sha256": "94207df66f696c9964e201585fd7e094ab67b332e67f8469b24bae25bbaccff3"
+      "sha256": "0bdee07e0bb4182c09fa1ba38f0370ae5d49b80fdfd81a02621a8f7a1cf7c6db"
     },
     {
       "file": "repair.sh",
@@ -40,27 +40,30 @@
   "upstreamDownloads": [
     {
       "name": "install.sh",
-      "url": "https://raw.githubusercontent.com/FrizzleM/siboot/92e049ffdbe32cc9d67298ea141c85c68fb7bb95/minis/install.sh",
-      "sha256": "4273a0b0f3a0b02bf0928e2d2e76861e82a4eaab77d95414a3b5afeedcd2419d",
-      "bytes": 4717
+      "url": "https://raw.githubusercontent.com/FrizzleM/siboot/8e13dd2e13ad888de45bb866d65c200538d106d1/minis/install.sh",
+      "sha256": "28aeefba5c4d99bbe19db5b3c041ce773864453ee87ae16249f7051c46649087",
+      "bytes": 6517
     },
     {
       "name": "siboot-aarch64",
-      "url": "https://raw.githubusercontent.com/FrizzleM/siboot/92e049ffdbe32cc9d67298ea141c85c68fb7bb95/minis/bin/siboot-aarch64",
-      "sha256": "30c1cd25483ecdec45323febc0c350818afd065ed34c6c330b59fbcb7208581b",
-      "bytes": 12077912
+      "url": "https://raw.githubusercontent.com/FrizzleM/siboot/8e13dd2e13ad888de45bb866d65c200538d106d1/minis/bin/siboot-aarch64",
+      "sha256": "8a0a1633e4ab003d72620a6cd57495e7cc5974f834920b9752fb0ff9ac0678db",
+      "bytes": 12274664
     },
     {
       "name": "SideInstaller.ipa",
-      "url": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.1.0/SideInstaller.ipa",
-      "sha256": "5b69089fa88d00d18c4ae8ce8ed5d665d8a15220e06aad953b13446cb3d4a529",
-      "bytes": 10860622
+      "url": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.4.1/SideInstaller.ipa",
+      "sha256": "620a204073f98705288ad9d29e4b61d312a3579d7daef83fc8d6dc0adcb0627b",
+      "bytes": 11996821,
+      "version": "2.4.1",
+      "bundleIdentifier": "com.frizzlem.sideinstaller"
     }
   ],
-  "installationGuideRevision": 2,
+  "installationGuideRevision": 3,
   "recommendedSideStore": {
     "version": "0.7.0-alpha",
     "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
     "evidence": "User-reported sign-in success; Wayfarer installation currently blocked by three active sideloaded apps."
-  }
+  },
+  "bootstrapCompatibility": "Existing Open Minis1.16+ only. Fresh phones without Minis use the upstream a-Shell guide."
 }
