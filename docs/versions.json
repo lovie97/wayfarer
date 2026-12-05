@@ -1,23 +1,23 @@
 {
   "app": "Wayfarer",
-  "version": "0.1.1",
-  "build": 3,
-  "releaseTag": "v0.1.1-build3",
+  "version": "0.1.2",
+  "build": 4,
+  "releaseTag": "v0.1.2-build4",
   "prerelease": true,
   "runtimeRequirement": "iOS 27 or later",
-  "physicalDeviceValidation": "Earlier installed UI inspected through iPhone Mirroring. Build-3 installation, pairing, location changes, restoration and renewal pending.",
+  "physicalDeviceValidation": "Build-4 simulator UI and isolated active-route fixture inspected. Physical installation, live speed changes, Dynamic Island display, pairing, location changes, restoration and renewal pending.",
   "downloads": [
     {
-      "file": "Wayfarer-0.1.1-unsigned.ipa",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build3/Wayfarer-0.1.1-unsigned.ipa",
-      "sha256": "8c2aa78d115c3c1f1938dae77e67a44a3e8db796bb1161b6c5131219485610ca",
-      "bytes": 2987561
+      "file": "Wayfarer-0.1.2-unsigned.ipa",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.2-build4/Wayfarer-0.1.2-unsigned.ipa",
+      "sha256": "eae0cef1623f73d912f524ed8258806052de2bd3e1bc4b2e0f186ee89ec52689",
+      "bytes": 3048774
     },
     {
-      "file": "Wayfarer-install-kit-13.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build3/Wayfarer-install-kit-13.zip",
-      "sha256": "63d42275c0ff075720cad739d40724ddccddf9b3f5b441cc833d084984d9759d",
-      "bytes": 2977825
+      "file": "Wayfarer-install-kit-14.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.2-build4/Wayfarer-install-kit-14.zip",
+      "sha256": "ae276b5d7923f3a111fcaee6ec6e549e57b65f57e4572b6ba84ee9a804bd1def",
+      "bytes": 3038846
     }
   ],
   "upstreamDownloads": [
@@ -38,7 +38,7 @@
       "route": "default-ashell-mini"
     }
   ],
-  "installationGuideRevision": 13,
+  "installationGuideRevision": 14,
   "recommendedSideStore": {
     "version": "0.7.0-alpha",
     "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",

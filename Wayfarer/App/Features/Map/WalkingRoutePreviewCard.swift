@@ -2,6 +2,7 @@ import SwiftUI
 
 struct WalkingRoutePreviewCard: View {
     @Environment(AppModel.self) private var appModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let route: RoutePlan
     let destination: LocationTarget
@@ -11,10 +12,9 @@ struct WalkingRoutePreviewCard: View {
     let onTogglePause: () -> Void
     let onWalkBack: () -> Void
     let onChooseNewLocation: () -> Void
-    let onStop: () -> Void
     let onDone: () -> Void
     let onExport: () -> Void
-    @State private var isConfirmingStop = false
+    let onSave: () -> Void
     @State private var collapsed = false
 
     var body: some View {
@@ -27,6 +27,7 @@ struct WalkingRoutePreviewCard: View {
                 }
                 Spacer()
                 Button { collapsed.toggle() } label: { Image(systemName: collapsed ? "chevron.up" : "chevron.down").frame(width: 44, height: 44) }.accessibilityLabel(L10n.t(collapsed ? "Expand route details" : "Collapse route details"))
+                if simulation.isRunning { routeActions }
                 if !simulation.locksDestination { Button(action: onDone) { Image(systemName: "xmark.circle.fill").frame(width: 44, height: 44) }.accessibilityLabel("Close route") }
             }
             if !collapsed {
@@ -34,21 +35,31 @@ struct WalkingRoutePreviewCard: View {
                 metricsLayout {
                     metric("Distance", appModel.routeUnits.distanceString(simulation.isRunning || simulation.phase == .arrived ? simulation.remainingDistance : route.distance))
                     metric("Time", duration)
-                    metric("Arrive", Date.now.addingTimeInterval(simulation.remainingDuration).formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(L10n.language.locale)))
+                    metric("Arrive", simulation.phase == .paused || simulation.isReconnecting ? "—" : Date.now.addingTimeInterval(simulation.remainingDuration).formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(L10n.language.locale)))
                 }
                 if simulation.locksDestination {
                     ProgressView(value: simulation.progress).tint(WayfarerStyle.accent)
                     Text(appModel.routeUnits.speedString(simulation.liveSpeed)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                } else {
-                    if simulation.mode == .walking {
-                        if dynamicTypeSize.isAccessibilitySize { pacePicker.pickerStyle(.menu) }
-                        else { pacePicker.pickerStyle(.segmented) }
-                    }
-                    let speedLayout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout())
-                    speedLayout {
-                        Text("Speed")
-                        Slider(value: Binding(get: { simulation.speedMetresPerSecond }, set: { simulation.speedMetresPerSecond = $0 }), in: simulation.mode.speedRange)
-                        Text(appModel.routeUnits.speedString(simulation.speedMetresPerSecond)).font(.caption.monospacedDigit())
+                } else if simulation.mode == .walking {
+                    if dynamicTypeSize.isAccessibilitySize { pacePicker.pickerStyle(.menu) }
+                    else { pacePicker.pickerStyle(.segmented) }
+                }
+                if simulation.phase != .arrived && simulation.phase != .stopping {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text("Speed")
+                            Spacer()
+                            Text(appModel.routeUnits.speedString(simulation.speedMetresPerSecond)).monospacedDigit()
+                        }.font(.subheadline)
+                        Slider(value: Binding(get: { simulation.speedMetresPerSecond }, set: { simulation.speedMetresPerSecond = $0 }),
+                            in: simulation.mode.speedRange, onEditingChanged: { editing in
+                                if !editing { simulation.refreshActivity(); SessionFeedback.selection(reduceMotion: reduceMotion) }
+                            })
+                            .accessibilityLabel("Route speed")
+                            .accessibilityValue(appModel.routeUnits.speedString(simulation.speedMetresPerSecond))
+                            .disabled(simulation.isReconnecting || simulation.phase == .preparing)
+                        Text(String(format: L10n.t("Maximum %@"), appModel.routeUnits.speedString(simulation.mode.speedRange.upperBound)))
+                            .font(.caption).foregroundStyle(.secondary)
                     }
                 }
             }
@@ -57,13 +68,14 @@ struct WalkingRoutePreviewCard: View {
         }
         .padding(18)
         .wayfarerPanel()
-        .confirmationDialog("Stop and restore your real location?", isPresented: $isConfirmingStop, titleVisibility: .visible) {
-            Button("Stop & Restore", role: .destructive, action: onStop)
-            Button("Cancel", role: .cancel) {}
+        .onChange(of: simulation.phase) { old, new in
+            if old == .preparing, new == .walking {
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { collapsed = true }
+            }
         }
     }
     private var pacePicker: some View {
-        Picker("Walking pace", selection: Binding(get: { simulation.pace }, set: { simulation.pace = $0 })) {
+        Picker("Walking pace", selection: Binding(get: { simulation.pace }, set: { simulation.pace = $0; simulation.refreshActivity() })) {
             ForEach(WalkingPace.allCases) { Text(LocalizedStringKey($0.title)).tag($0) }
         }
     }
@@ -75,28 +87,27 @@ struct WalkingRoutePreviewCard: View {
         case .idle, .failed:
             actionLayout {
                 Button(action: onStart) { Label(L10n.t(simulation.mode.startTitle), systemImage: simulation.mode.symbol).frame(maxWidth: .infinity) }.buttonStyle(.borderedProminent).disabled(!isPaired)
-                Button(action: onExport) { Image(systemName: "square.and.arrow.up") }.buttonStyle(.bordered).accessibilityLabel("Export GPX")
+                Button(action: onSave) { Image(systemName: "bookmark").frame(minWidth: 24, minHeight: 28) }.buttonStyle(.bordered).accessibilityLabel("Save Route")
+                Button(action: onExport) { Image(systemName: "square.and.arrow.up").frame(minWidth: 24, minHeight: 28) }.buttonStyle(.bordered).accessibilityLabel("Export GPX")
             }
         case .preparing, .stopping:
             HStack { ProgressView(); Text(L10n.t(simulation.phase == .preparing ? "Starting route…" : "Restoring real location…")) }
         case .walking, .paused:
-            actionLayout {
-                Button(action: onTogglePause) { Label(L10n.t(simulation.phase == .paused ? "Resume" : "Pause"), systemImage: simulation.phase == .paused ? "play.fill" : "pause.fill") }.buttonStyle(.borderedProminent).disabled(simulation.isReconnecting)
-                Menu {
-                    Button("Reverse Route", systemImage: "arrow.uturn.backward", action: onWalkBack)
-                    Button("New Destination", systemImage: "mappin", action: onChooseNewLocation)
-                    Button("Export GPX", systemImage: "square.and.arrow.up", action: onExport)
-                } label: { Image(systemName: "ellipsis.circle").frame(width: 44, height: 44) }.accessibilityLabel("Route actions")
-                if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
-                Button("Stop & Restore", role: .destructive) { isConfirmingStop = true }.buttonStyle(.bordered)
-            }
+            EmptyView()
         case .arrived:
             Button(L10n.t(simulation.mode.returnTitle), systemImage: "arrow.uturn.backward", action: onWalkBack).buttonStyle(.borderedProminent)
             actionLayout {
                 Button("New Location", action: onChooseNewLocation).buttonStyle(.bordered)
-                Button("Stop & Restore", role: .destructive) { isConfirmingStop = true }.buttonStyle(.bordered)
             }
         }
+    }
+    private var routeActions: some View {
+        Menu {
+            Button("Reverse Route", systemImage: "arrow.uturn.backward", action: onWalkBack)
+            Button("New Destination", systemImage: "mappin", action: onChooseNewLocation)
+            Button("Export GPX", systemImage: "square.and.arrow.up", action: onExport)
+        } label: { Image(systemName: "ellipsis.circle").frame(width: 44, height: 44) }
+            .accessibilityLabel("Route actions")
     }
     private func metric(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 5) {
@@ -112,7 +123,7 @@ struct WalkingRoutePreviewCard: View {
         return switch simulation.phase {
         case .arrived: "Arrived"
         case .paused: "Paused"
-        case .walking: simulation.mode.title
+        case .walking: "Running"
         default: "Route Preview"
         }
     }

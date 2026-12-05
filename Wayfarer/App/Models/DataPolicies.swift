@@ -92,14 +92,16 @@ struct WayfarerBackup: Codable {
     let favourites: [LocationTarget]
     let history: [LocationTarget]
     let preferences: BackupPreferences
+    let savedRoutes: [SavedRoute]?
 
-    init(favourites: [LocationTarget], history: [LocationTarget], preferences: BackupPreferences) {
+    init(favourites: [LocationTarget], history: [LocationTarget], savedRoutes: [SavedRoute] = [], preferences: BackupPreferences) {
         format = "app.wayfarer.backup"
-        version = 1
+        version = 2
         createdAt = Date()
         self.favourites = favourites
         self.history = Array(history.prefix(30))
         self.preferences = preferences
+        self.savedRoutes = savedRoutes
     }
 
     func encoded() throws -> Data {
@@ -116,12 +118,13 @@ struct WayfarerBackup: Codable {
         let backup: Self
         do { backup = try decoder.decode(Self.self, from: data) }
         catch { throw BackupError.invalid }
-        guard backup.format == "app.wayfarer.backup", backup.version == 1 else { throw BackupError.unsupported }
+        guard backup.format == "app.wayfarer.backup", (1...2).contains(backup.version) else { throw BackupError.unsupported }
         guard backup.favourites.count <= 10_000, backup.history.count <= 30 else { throw BackupError.invalid }
         for locations in [backup.favourites, backup.history] {
             guard Set(locations.map(\.id)).count == locations.count else { throw BackupError.invalid }
             guard locations.allSatisfy({ $0.latitude.isFinite && $0.longitude.isFinite && (-90...90).contains($0.latitude) && (-180...180).contains($0.longitude) && $0.name.count <= 1000 && $0.subtitle.count <= 4000 }) else { throw BackupError.invalid }
         }
+        guard (backup.version == 1 || backup.savedRoutes != nil), SavedRouteLibrary.isValid(backup.savedRoutes ?? []) else { throw BackupError.invalid }
         let p = backup.preferences
         guard (0.2...4).contains(p.walkingSpeed), (0.5...25).contains(p.cyclingSpeed), (0.5...70).contains(p.drivingSpeed) else { throw BackupError.invalid }
         return backup

@@ -32,7 +32,7 @@ struct BackupRestoreView: View {
     var body: some View {
         List {
             Section {
-                Label("Favourites, history and selected settings", systemImage: "checkmark.circle.fill")
+                Label("Favourites, routes, history and selected settings", systemImage: "checkmark.circle.fill")
                 Text("Includes appearance, map style, distance units, coordinate compatibility and movement speeds.").font(.caption).foregroundStyle(.secondary)
             } header: { Text("Included") }
             Section("Excluded") {
@@ -53,7 +53,7 @@ struct BackupRestoreView: View {
                 Button { showingImport = true } label: { Label("Restore Backup", systemImage: "square.and.arrow.down") }
                     .disabled(appModel.hasActiveOrPendingSession)
             } footer: {
-                Text("Backups contain saved place names and coordinates. Save them somewhere private. Restoring replaces favourites, history and supported settings; stop the active session first.")
+                Text("Backups contain saved places and routes. Save them somewhere private. Restoring replaces places, routes and supported settings; stop the active session first.")
             }
             if let message { Section { Text(LocalizedStringKey(message)).foregroundStyle(.secondary) } }
         }

@@ -1,5 +1,15 @@
 # Development validation — 4 December 2026
 
+## Route and session improvements — version 0.1.2, build 4
+
+Build 4 separates Set Location (hold a fixed place) from Plan Route (select a travel mode and preview movement). Selected-location details can collapse; route details shrink automatically on start. A persistent status bar exposes pause/resume and Stop & Restore independently of the map selection. Preview bookmarks save named routes with coordinates, source, destination, mode and speed; the library supports reopening, renaming and deletion. Backup format 2 includes saved routes and accepts format-1 backups with an empty route library. Route data and speed bounds are validated before import or mutation.
+
+The route Speed slider remains usable while moving or paused, within the selected mode's existing range. Speed changes retain the current route/progress and update recovery checkpoints. New previews cannot overwrite an existing movement checkpoint. The iOS continued-processing activity title/subtitle now show route mode, ETA/time remaining, pause/reconnection state or restoration. Activity text is throttled during progress and refreshed when a speed drag ends. This uses the existing system-managed activity, with no new widget extension, app identity or permission. No frame-rate benchmark was recorded.
+
+The full suite passed 34 unit tests and 6 UI tests (40 total): `build/Tests-20261205T051611Z.xcresult`. Coverage includes route persistence/relaunch, rename/delete, old-backup migration, corrupt route rejection, mode speed limits, ETA pause/reconnection behavior, Set Location versus Plan Route, location collapse/expand and saved cycling-route reopening. An isolated DEBUG-only active-route fixture exercises speed while paused and persistent restore controls without starting a worker, VPN, pairing or native location command. The final speed-checkpoint guard is covered by the focused route-experience and active-route checks in `build/Experience4-Final.xcresult`.
+
+The app's physical-device pairing, live speed changes, Dynamic Island rendering, pause/resume, background behavior and confirmed restoration still need iOS 27 acceptance after installation. Simulator fixtures do not establish these hardware outcomes. Haptics require physical-device review; they are suppressed with Reduce Motion and while the app is not active. The native Rust engine and backend were not changed or rerun for this release.
+
 ## UI refinement — build 3
 
 Build 3 introduces a rounded Wayfarer header, a shared warm-light/charcoal-dark surface palette, adaptive teal/mint accents, illustrated travel-mode buttons inside the location panel, larger location-copy targets, clearer route metrics and a direct map-style menu. Auto, Light and Dark remain available in Settings. The route collapse button now announces Expand or Collapse correctly. New text is included in all ten language catalogs. Native map rendering, location transport, pairing, route timing and simulation scheduling were not changed.

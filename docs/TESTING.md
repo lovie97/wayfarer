@@ -1,6 +1,10 @@
 # Install-page verification
 
-Updated 4 December 2026 for guide revision 13 and Wayfarer 0.1.1 (build 3). The application is a development preview.
+Updated 4 December 2026 for guide revision 14 and Wayfarer 0.1.2 (build 4). The application is a development preview.
+
+## Guide 14 and route/session controls
+
+Guide 14 explains Set Location versus Plan Route, panel collapse, the persistent session bar, changing route speed within travel-mode caps, ETA in the expanded system activity, saving/reopening/renaming/deleting routes, backups and Auto/Light/Dark appearance. Links and source metadata target version 0.1.2, build 4. The signed noon refresh shortcut is retained from guide 12 without modification. Local browser checks passed at 375 and 1440 pixels, plus the offline guide at 375 pixels: current install target, both starting paths, the new controls/ETA/speed/library instructions, dark mode, retained refresh steps and Help, with no horizontal overflow, JavaScript errors or missing local resources. A mobile screenshot was inspected. Evidence is under `Wayfarer/build/site-checks/guide14/`. On-device Live Activity rendering, speed changes and restoration remain pending.
 
 ## Guide 13 and the refreshed interface
 

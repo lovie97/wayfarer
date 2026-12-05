@@ -60,11 +60,11 @@ final class WayfarerUITests: XCTestCase {
         app.launchArguments = ["--ui-testing", "--skip-onboarding"]
         app.launch()
         XCTAssertTrue(app.buttons["Movement"].waitForExistence(timeout: 15))
-        XCTAssertTrue(app.buttons["Driving"].exists)
-        XCTAssertTrue(app.buttons["Cycling"].exists)
-        app.buttons["Cycling"].tap()
         app.buttons["Movement"].tap()
         app.buttons["Draw Route"].tap()
+        XCTAssertTrue(app.buttons["Driving"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Cycling"].exists)
+        app.buttons["Cycling"].tap()
         XCTAssertTrue(app.buttons["Freehand"].waitForExistence(timeout: 5))
         let map = app.maps.firstMatch
         XCTAssertTrue(map.exists)
@@ -77,6 +77,22 @@ final class WayfarerUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Route Preview"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Start Cycling"].exists)
         XCTAssertFalse(app.buttons["Start Cycling"].isEnabled)
+        XCTAssertTrue(app.sliders["Route speed"].exists)
+        app.sliders["Route speed"].adjust(toNormalizedSliderPosition: 0.7)
+        app.buttons["Save Route"].tap()
+        let name = app.alerts.textFields["Route name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.tap()
+        let existing = name.value as? String ?? ""
+        name.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: existing.count) + "QA cycling route")
+        app.alerts.buttons["Save"].tap()
+        app.buttons["Close route"].tap()
+        app.buttons["Favourites and history"].tap()
+        app.buttons["Saved Routes"].tap()
+        let saved = app.buttons.matching(NSPredicate(format: "label CONTAINS 'QA cycling route'")).firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 5))
+        saved.tap()
+        XCTAssertTrue(app.buttons["Start Cycling"].waitForExistence(timeout: 5))
         let screenshot = XCTAttachment(screenshot: app.screenshot())
         screenshot.name = "Wayfarer manual cycling route"
         screenshot.lifetime = .keepAlways
@@ -92,9 +108,38 @@ final class WayfarerUITests: XCTestCase {
         XCTAssertTrue(search.waitForExistence(timeout: 15))
         search.tap()
         search.typeText("51.50740, -0.12780\n")
-        XCTAssertTrue(app.buttons["Start Location"].waitForExistence(timeout: 30))
-        XCTAssertFalse(app.buttons["Start Location"].isEnabled)
+        XCTAssertTrue(app.buttons["Set Location"].waitForExistence(timeout: 30))
+        XCTAssertFalse(app.buttons["Set Location"].isEnabled)
         XCTAssertTrue(app.buttons["Add to favourites"].exists)
+        XCTAssertFalse(app.buttons["Driving"].exists)
+        app.buttons["Collapse location details"].tap()
+        XCTAssertFalse(app.buttons["Plan Route"].exists)
+        XCTAssertTrue(app.buttons["Set Location"].exists)
+        app.buttons["Expand location details"].tap()
+        app.buttons["Plan Route"].tap()
+        XCTAssertTrue(app.buttons["Driving"].exists)
+        XCTAssertFalse(app.buttons["Set Location"].exists)
+    }
+
+    @MainActor
+    func testActiveRouteSpeedAndPersistentRestoreControls() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--skip-onboarding", "--preview-active-route"]
+        app.launch()
+        let speed = app.sliders["Route speed"]
+        XCTAssertTrue(speed.waitForExistence(timeout: 15))
+        XCTAssertTrue(speed.isEnabled)
+        app.buttons["Pause"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Resume"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(speed.isEnabled)
+        speed.adjust(toNormalizedSliderPosition: 1)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Maximum '")).firstMatch.exists)
+        app.buttons["Collapse route details"].tap()
+        XCTAssertTrue(app.buttons["Stop & Restore"].firstMatch.isHittable)
+        app.buttons["Expand route details"].tap()
+        XCTAssertTrue(speed.isEnabled)
+        app.buttons["Resume"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Pause"].firstMatch.waitForExistence(timeout: 5))
     }
 
     @MainActor

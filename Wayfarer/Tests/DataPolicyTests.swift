@@ -35,7 +35,7 @@ final class DataPolicyTests: XCTestCase {
         let data = try WayfarerBackup(favourites: [target], history: [], preferences: prefs).encoded()
         XCTAssertEqual(try WayfarerBackup.decode(data).favourites, [target])
         var json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        XCTAssertEqual(Set(json.keys), Set(["format", "version", "createdAt", "favourites", "history", "preferences"]))
+        XCTAssertEqual(Set(json.keys), Set(["format", "version", "createdAt", "favourites", "history", "preferences", "savedRoutes"]))
         json["version"] = 999
         XCTAssertThrowsError(try WayfarerBackup.decode(JSONSerialization.data(withJSONObject: json)))
     }

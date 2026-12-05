@@ -8,7 +8,7 @@ extension RouteCoordinate {
 }
 
 struct RoutePlan: Identifiable {
-    enum Source: String { case directions, manual, freehand, gpx, recovery }
+    enum Source: String, Codable { case directions, manual, freehand, gpx, recovery }
     let id = UUID()
     let coordinates: [RouteCoordinate]
     let destination: LocationTarget

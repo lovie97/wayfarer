@@ -23,11 +23,19 @@ struct SavedPlacesView: View {
     let onDeleteHistory: (LocationTarget) -> Void
     let onClearFavourites: () -> Void
     let onClearHistory: () -> Void
+    var onSelectRoute: ((SavedRoute) -> Void)? = nil
     var onMoveFavourites: ((IndexSet, Int) -> Void)? = nil
 
     var body: some View {
         NavigationStack {
             List {
+                if let onSelectRoute {
+                    Section {
+                        NavigationLink { SavedRoutesView(onSelect: { route in onSelectRoute(route); dismiss() }) } label: {
+                            Label("Saved Routes", systemImage: "point.topleft.down.to.point.bottomright.curvepath")
+                        }
+                    }
+                }
                 Section {
                     if favourites.isEmpty {
                         EmptySavedPlacesRow(

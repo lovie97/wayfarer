@@ -20,6 +20,8 @@ struct LocationSelectionCard: View {
     let onStart: () -> Void
     let onStop: () -> Void
     var mode: MovementMode = .walking
+    var isPlanningRoute = false
+    var isCollapsed = false
 
     @State private var didCopyCoordinates = false
 
@@ -43,69 +45,73 @@ struct LocationSelectionCard: View {
             if let location {
                 locationHeader(for: location)
 
-                Button(action: primaryAction) {
-                    HStack(spacing: 8) {
-                        if isWorking {
-                            ProgressView()
-                                .tint(.white)
-                        } else {
-                            Image(systemName: primarySymbol)
-                        }
-                        Text(L10n.t(primaryTitle))
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .tint(isShowingActiveTarget ? .red : WayfarerStyle.accent)
-                .disabled(isPrimaryDisabled)
-
-                if canPreviewWalkingRoute {
-                    Button(action: onPreviewWalkingRoute) {
+                if !isPlanningRoute || isWorking || isShowingActiveTarget {
+                    Button(action: primaryAction) {
                         HStack(spacing: 8) {
-                            if isPreviewingWalkingRoute {
+                            if isWorking {
                                 ProgressView()
-                                    .controlSize(.small)
+                                    .tint(.white)
                             } else {
-                                Image(systemName: mode.symbol)
+                                Image(systemName: primarySymbol)
                             }
-                            Text(L10n.t(isPreviewingWalkingRoute ? "Planning Route…" : "Preview \(mode.title) Route"))
+                            Text(L10n.t(primaryTitle))
                         }
                         .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.plain)
-                    .font(.subheadline.weight(.semibold))
-                    .frame(minHeight: 44)
-                    .disabled(isPreviewingWalkingRoute)
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .tint(isShowingActiveTarget ? .red : WayfarerStyle.accent)
+                    .disabled(isPrimaryDisabled)
                 }
 
-                if let walkingRouteError {
-                    Text(L10n.t(walkingRouteError))
+                if !isCollapsed {
+                    if canPreviewWalkingRoute {
+                        Button(action: onPreviewWalkingRoute) {
+                            HStack(spacing: 8) {
+                                if isPreviewingWalkingRoute {
+                                    ProgressView()
+                                        .controlSize(.small)
+                                } else {
+                                    Image(systemName: isPlanningRoute ? mode.symbol : "point.topleft.down.to.point.bottomright.curvepath")
+                                }
+                                Text(L10n.t(isPreviewingWalkingRoute ? "Planning Route…" : isPlanningRoute ? "Preview \(mode.title) Route" : "Plan Route"))
+                            }
+                            .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.plain)
+                        .font(.subheadline.weight(.semibold))
+                        .frame(minHeight: 44)
+                        .disabled(isPreviewingWalkingRoute)
+                    }
+
+                    if let walkingRouteError {
+                        Text(L10n.t(walkingRouteError))
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                            .frame(maxWidth: .infinity, alignment: .center)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    if isActive && !isShowingActiveTarget {
+                        Button("Stop & Restore", role: .destructive, action: onStop)
+                            .buttonStyle(.bordered)
+                            .controlSize(.regular)
+                            .frame(maxWidth: .infinity)
+                    }
+
+                    Text(L10n.t(isPlanningRoute && !isWorking && !isActive ? "Choose how to travel, then preview the route." : statusMessage))
                         .font(.caption)
-                        .foregroundStyle(.red)
+                        .foregroundStyle(isFailure ? .red : .secondary)
                         .frame(maxWidth: .infinity, alignment: .center)
                         .fixedSize(horizontal: false, vertical: true)
-                }
 
-                if isActive && !isShowingActiveTarget {
-                    Button("Stop & Restore", role: .destructive, action: onStop)
-                        .buttonStyle(.bordered)
-                        .controlSize(.regular)
+                    if shouldOfferLocalDevVPN {
+                        Link(destination: localDevVPNInstallURL) {
+                            Label("Get LocalDevVPN", systemImage: "arrow.up.right.square")
+                                .font(.subheadline.weight(.semibold))
+                        }
                         .frame(maxWidth: .infinity)
-                }
-
-                Text(L10n.t(statusMessage))
-                    .font(.caption)
-                    .foregroundStyle(isFailure ? .red : .secondary)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                if shouldOfferLocalDevVPN {
-                    Link(destination: localDevVPNInstallURL) {
-                        Label("Get LocalDevVPN", systemImage: "arrow.up.right.square")
-                            .font(.subheadline.weight(.semibold))
                     }
-                    .frame(maxWidth: .infinity)
                 }
             } else {
                 HStack(spacing: 14) {
@@ -318,7 +324,7 @@ struct LocationSelectionCard: View {
         case .failed:
             "Try Again"
         case .idle:
-            "Start Location"
+            "Set Location"
         }
     }
 
@@ -357,7 +363,7 @@ struct LocationSelectionCard: View {
         switch sessionPhase {
         case .idle:
             return isPaired
-                ? "Start when ready. Stop restores this iPhone's real location."
+                ? "Stay at this place until you stop. Plan a route to move."
                 : "Pair this iPhone before starting location control."
         case .openingLocalDevVPN:
             return "Wayfarer will return automatically after the tunnel starts."

@@ -21,8 +21,19 @@ final class WalkingSimulationController {
     private(set) var isReconnecting = false
     private(set) var destination: LocationTarget?
     private(set) var route: RoutePlan?
-    var mode: MovementMode = .walking
-    var speedMetresPerSecond = 1.4
+    var mode: MovementMode = .walking {
+        didSet { requestedSpeed = min(mode.speedRange.upperBound, max(mode.speedRange.lowerBound, requestedSpeed)) }
+    }
+    private var requestedSpeed = 1.4
+    var speedMetresPerSecond: Double {
+        get { requestedSpeed }
+        set {
+            guard newValue.isFinite else { return }
+            requestedSpeed = min(mode.speedRange.upperBound, max(mode.speedRange.lowerBound, newValue))
+            // Preparing a preview must not overwrite an existing session checkpoint.
+            if isRunning { checkpoint() }
+        }
+    }
     var pace: WalkingPace = .normal { didSet { speedMetresPerSecond = pace.rawValue } }
     @ObservationIgnored private var integrator = MotionIntegrator()
     @ObservationIgnored private var path = MotionPath(points: [])
@@ -56,6 +67,17 @@ final class WalkingSimulationController {
         integrator.reset(); pauseWhenStarted = false; acceptedDistance = 0; waitingForArrival = false; isReconnecting = false; wasPausedBeforeReconnect = nil
         phase = path.points.count >= 2 ? .idle : .failed("This route needs at least two different points.")
     }
+
+#if DEBUG
+    func loadUITestRunningRoute(_ route: RoutePlan, mode: MovementMode) {
+        guard ProcessInfo.processInfo.arguments.contains("--ui-testing") else { return }
+        prepare(route: route, destination: route.destination, mode: mode)
+        speedMetresPerSecond = mode == .driving ? 13.9 : mode == .cycling ? 5.5 : 1.4
+        distanceTravelled = totalDistance * 0.25; acceptedDistance = distanceTravelled
+        currentCoordinate = path.coordinate(at: distanceTravelled)?.coordinate
+        phase = .walking
+    }
+#endif
 
     func prepareRecovered(route: RoutePlan, recovery: SessionRecoveryRecord) {
         prepare(route: route, destination: route.destination, mode: recovery.movementMode)
@@ -106,6 +128,7 @@ final class WalkingSimulationController {
                 acceptedDistance = totalDistance; distanceTravelled = totalDistance; currentCoordinate = destination.coordinate
                 phase = .arrived; liveSpeed = 0; movementTask?.cancel(); waitingForArrival = false
                 appModel?.holdCurrentLocation()
+                publishActivity(force: true)
                 return
             }
             checkpoint()
@@ -117,7 +140,7 @@ final class WalkingSimulationController {
         default: break
         }
     }
-    func reset() { movementTask?.cancel(); movementTask = nil; route = nil; path = MotionPath(points: []); currentCoordinate = nil; destination = nil; distanceTravelled = 0; totalDistance = 0; liveSpeed = 0; isReconnecting = false; wasPausedBeforeReconnect = nil; waitingForArrival = false; phase = .idle }
+    func reset() { appModel?.deviceSession.updateRouteActivity(nil, force: true); movementTask?.cancel(); movementTask = nil; route = nil; path = MotionPath(points: []); currentCoordinate = nil; destination = nil; distanceTravelled = 0; totalDistance = 0; liveSpeed = 0; isReconnecting = false; wasPausedBeforeReconnect = nil; waitingForArrival = false; phase = .idle }
 
     private func beginMovement(using model: AppModel) {
         guard phase == .preparing else { return }
@@ -153,6 +176,7 @@ final class WalkingSimulationController {
         guard phase == .walking || phase == .paused else { return }
         if !isReconnecting { wasPausedBeforeReconnect = phase == .paused }
         isReconnecting = true; phase = .paused; liveSpeed = 0; waitingForArrival = false
+        publishActivity(force: true)
         integrator.reset(distance: acceptedDistance); distanceTravelled = acceptedDistance
         currentCoordinate = session.lastAcceptedLocation?.coordinate
     }
@@ -160,7 +184,17 @@ final class WalkingSimulationController {
         if distanceTravelled >= totalDistance, let destination { return destination }
         return LocationTarget(name: destination?.name ?? "Route", subtitle: mode.title, latitude: point.latitude, longitude: point.longitude, coordinateSource: routeCoordinateSource, countryCode: destination?.countryCode)
     }
+    var activitySnapshot: RouteActivitySnapshot? {
+        guard locksDestination, let destination else { return nil }
+        let state: RouteActivitySnapshot.State = isReconnecting ? .reconnecting : phase == .arrived ? .arrived : phase == .paused ? .paused : .running
+        return RouteActivitySnapshot(mode: mode, destination: destination.name, state: state, remainingSeconds: remainingDuration)
+    }
+    func refreshActivity() { publishActivity(force: true) }
+    private func publishActivity(force: Bool = false) {
+        appModel?.deviceSession.updateRouteActivity(activitySnapshot, force: force)
+    }
     private func checkpoint() {
+        publishActivity()
         guard let route else { return }
         appModel?.updateMovementRecovery(route: route.coordinates, distance: acceptedDistance, paused: wasPausedBeforeReconnect ?? (phase == .paused), mode: mode, speed: speedMetresPerSecond)
     }

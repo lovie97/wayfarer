@@ -59,7 +59,7 @@ final class LocalDeviceSessionCoordinator: NSObject {
     private static let enableURL = URL(string: "localdevvpn://enable?scheme=wayfarer")!
 
     private(set) var phase: DeviceSessionPhase = .idle {
-        didSet { onPhaseChange?(phase) }
+        didSet { onPhaseChange?(phase); refreshBackgroundActivity() }
     }
     private(set) var mobileDataGuidance: MobileDataGuidance? {
         didSet {
@@ -73,6 +73,56 @@ final class LocalDeviceSessionCoordinator: NSObject {
     var onPhaseChange: ((DeviceSessionPhase) -> Void)?
     var onAcceptedLocation: ((LocationTarget) -> Void)?
     var transformLocation: ((LocationTarget) -> LocationTarget)?
+    private var routeActivity: RouteActivitySnapshot?
+    private var lastActivityUpdate = Date.distantPast
+    private var lastActivityStateKey = ""
+
+#if DEBUG
+    // Presentation fixture only: no worker, pairing, VPN or device command is started.
+    func loadUITestSession(at target: LocationTarget) {
+        guard ProcessInfo.processInfo.arguments.contains("--ui-testing") else { return }
+        phase = .active(target)
+    }
+#endif
+
+    func updateRouteActivity(_ activity: RouteActivitySnapshot?, force: Bool = false) {
+        routeActivity = activity
+        refreshBackgroundActivity(force: force)
+    }
+    private func refreshBackgroundActivity(force: Bool = false) {
+        guard let backgroundTask, !backgroundTaskFinished else { return }
+        let state: String
+        switch phase {
+        case .idle: state = "idle"
+        case .openingLocalDevVPN, .discovering, .connecting: state = isReconnecting ? "reconnecting" : "connecting"
+        case .active: state = routeActivity?.stateKey ?? "holding"
+        case .stopping: state = "stopping"
+        case .failed: state = "failed"
+        }
+        guard force || state != lastActivityStateKey || Date.now.timeIntervalSince(lastActivityUpdate) >= 10 else { return }
+        lastActivityStateKey = state; lastActivityUpdate = .now
+        let title: String
+        let subtitle: String
+        switch phase {
+        case .active(let target):
+            if let routeActivity {
+                title = "Wayfarer · \(L10n.t(routeActivity.state == .running ? routeActivity.mode.title : routeActivity.stateTitle))"
+                subtitle = routeActivity.subtitle()
+            } else {
+                title = "Wayfarer · \(L10n.t("Holding location"))"
+                subtitle = target.name
+            }
+        case .stopping:
+            title = "Wayfarer"; subtitle = L10n.t("Restoring this iPhone's real location.")
+        case .openingLocalDevVPN, .discovering, .connecting:
+            title = "Wayfarer"; subtitle = L10n.t(isReconnecting ? "Reconnecting…" : "Connecting…")
+        case .failed:
+            title = "Wayfarer"; subtitle = L10n.t("Connection interrupted")
+        case .idle: return
+        }
+        backgroundTask.updateTitle(title, subtitle: subtitle)
+    }
+
     private(set) var lastAcceptedLocation: LocationTarget?
     private(set) var acceptedUpdateCount: UInt64 = 0
     private(set) var lastWriteAt: Date?
@@ -606,6 +656,7 @@ final class LocalDeviceSessionCoordinator: NSObject {
                     !self.backgroundTaskFinished
                 else { return }
 
+                self.refreshBackgroundActivity()
                 task.progress.completedUnitCount = min(
                     task.progress.completedUnitCount + 1,
                     task.progress.totalUnitCount - 1
@@ -690,17 +741,14 @@ final class LocalDeviceSessionCoordinator: NSObject {
     }
 
     fileprivate func nativeLocationStarted() {
-        guard workerIsRunning, !cancellationRequested, let target = pendingSession?.target else { return }
+        guard workerIsRunning, !cancellationRequested, pendingSession?.target != nil else { return }
         mobileDataDiscoveryLoopTask?.cancel()
         mobileDataDiscoveryLoopTask = nil
         readAcceptedLocation()
         if mobileDataGuidance == .turnOff {
             mobileDataGuidance = .turnBackOn
         }
-        backgroundTask?.updateTitle(
-            "Wayfarer",
-            subtitle: String(format: L10n.t("Location active at %@"), target.name)
-        )
+        refreshBackgroundActivity(force: true)
     }
 
     private func nativeLocationFinished(
@@ -1080,6 +1128,9 @@ final class LocalDeviceSessionCoordinator: NSObject {
         backgroundProgressTask = nil
         backgroundTask?.setTaskCompleted(success: success)
         backgroundTask = nil
+        routeActivity = nil
+        lastActivityStateKey = ""
+        lastActivityUpdate = .distantPast
         submittedTaskIdentifier = nil
     }
 

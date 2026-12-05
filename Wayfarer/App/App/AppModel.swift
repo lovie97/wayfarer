@@ -23,6 +23,7 @@ final class AppModel {
     private(set) var selectedTarget: LocationTarget?
     private(set) var favouriteLocations: [LocationTarget]
     private(set) var locationHistory: [LocationTarget]
+    private(set) var savedRoutes: [SavedRoute]
     private(set) var dismissedResumeLocationID: String?
     private(set) var appearance: AppAppearance
     private(set) var mapDisplayStyle: MapDisplayStyle
@@ -62,6 +63,7 @@ final class AppModel {
         self.hasCompletedOnboarding = hasCompletedOnboarding
         self.favouriteLocations = Self.locations(forKey: Self.favouritesKey, in: preferences)
         self.locationHistory = Self.locations(forKey: Self.historyKey, in: preferences)
+        self.savedRoutes = SavedRouteLibrary.load(from: preferences)
         self.dismissedResumeLocationID = preferences.string(forKey: Self.dismissedResumeLocationKey)
         self.appearance = AppAppearance(
             rawValue: preferences.string(forKey: Self.appearanceKey) ?? ""
@@ -202,8 +204,33 @@ final class AppModel {
     func setCustomCyclingSpeed(_ value: Double) { guard value.isFinite else { return }; customCyclingSpeed = min(25, max(0.5, value)); preferences.set(customCyclingSpeed, forKey: "cyclingSpeed") }
     func setCustomDrivingSpeed(_ value: Double) { guard value.isFinite else { return }; customDrivingSpeed = min(70, max(0.5, value)); preferences.set(customDrivingSpeed, forKey: "drivingSpeed") }
 
+    func saveRoute(_ route: RoutePlan, name: String, mode: MovementMode, speed: Double) throws {
+        let saved = SavedRoute(name: name.trimmingCharacters(in: .whitespacesAndNewlines), coordinates: route.coordinates,
+            destination: route.destination, source: route.source, mode: mode, speedMetresPerSecond: speed)
+        guard saved.isValid else { throw SavedRouteError.invalid }
+        try persistRoutes([saved] + savedRoutes)
+    }
+    func renameRoute(_ route: SavedRoute, name: String) throws {
+        var updated = savedRoutes
+        guard let index = updated.firstIndex(where: { $0.id == route.id }) else { return }
+        updated[index].name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard updated[index].isValid else { throw SavedRouteError.invalid }
+        try persistRoutes(updated)
+    }
+    func removeRoute(_ route: SavedRoute) {
+        savedRoutes.removeAll { $0.id == route.id }
+        save(savedRoutes, forKey: SavedRouteLibrary.key)
+    }
+    private func persistRoutes(_ routes: [SavedRoute]) throws {
+        guard SavedRouteLibrary.isValid(routes) else { throw SavedRouteError.limit }
+        let data = try JSONEncoder().encode(routes)
+        guard data.count <= 4_000_000 else { throw SavedRouteError.limit }
+        preferences.set(data, forKey: SavedRouteLibrary.key)
+        savedRoutes = routes
+    }
+
     func backupData() throws -> Data {
-        try WayfarerBackup(favourites: favouriteLocations, history: locationHistory, preferences: BackupPreferences(appearance: appearance, mapStyle: mapDisplayStyle, routeUnits: routeUnits, locationCompatibility: locationCompatibility, walkingSpeed: customWalkingSpeed, cyclingSpeed: customCyclingSpeed, drivingSpeed: customDrivingSpeed)).encoded()
+        try WayfarerBackup(favourites: favouriteLocations, history: locationHistory, savedRoutes: savedRoutes, preferences: BackupPreferences(appearance: appearance, mapStyle: mapDisplayStyle, routeUnits: routeUnits, locationCompatibility: locationCompatibility, walkingSpeed: customWalkingSpeed, cyclingSpeed: customCyclingSpeed, drivingSpeed: customDrivingSpeed)).encoded()
     }
 
     func restoreBackup(_ data: Data) throws {
@@ -212,6 +239,8 @@ final class AppModel {
         // Validate the entire archive before mutating any local preferences.
         favouriteLocations = backup.favourites
         locationHistory = backup.history
+        savedRoutes = backup.savedRoutes ?? []
+        save(savedRoutes, forKey: SavedRouteLibrary.key)
         save(favouriteLocations, forKey: Self.favouritesKey)
         save(locationHistory, forKey: Self.historyKey)
         setAppearance(backup.preferences.appearance)
@@ -314,6 +343,8 @@ final class AppModel {
         dismissedResumeLocationID = nil
         favouriteLocations = []
         locationHistory = []
+        savedRoutes = []
+        preferences.removeObject(forKey: SavedRouteLibrary.key)
         appearance = .automatic
         mapDisplayStyle = .standard
         sharesAnonymousUsageStatistics = false
@@ -717,7 +748,7 @@ final class AppModel {
         preferences.removeObject(forKey: Self.activeSessionRecoveryKey)
     }
 
-    private func save(_ locations: [LocationTarget], forKey key: String) {
+    private func save<T: Encodable>(_ locations: T, forKey key: String) {
         guard let data = try? JSONEncoder().encode(locations) else { return }
         preferences.set(data, forKey: key)
     }
