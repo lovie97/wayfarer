@@ -349,6 +349,7 @@
 "Report Preview" = "Report Preview";
 "Report a Bug" = "Report a Bug";
 "Request a Feature" = "Request a Feature";
+"Require this iPhone to be unlocked before continuing a refresh shortcut. Add this action before Connect VPN and SideStore Refresh All Apps. This action does not refresh apps itself." = "Require this iPhone to be unlocked before continuing a refresh shortcut. Add this action before Connect VPN and SideStore Refresh All Apps. This action does not refresh apps itself.";
 "Reset App" = "Reset App";
 "Reset Wayfarer" = "Reset Wayfarer";
 "Reset Wayfarer?" = "Reset Wayfarer?";
@@ -536,6 +537,7 @@
 "Undo" = "Undo";
 "Units" = "Units";
 "Unlock this iPhone, keep Wayfarer open, and try connecting again." = "Unlock this iPhone, keep Wayfarer open, and try connecting again.";
+"Unlock to Refresh Apps" = "Unlock to Refresh Apps";
 "Update Location" = "Update Location";
 "Update checks are not configured for this build." = "Update checks are not configured for this build.";
 "Updates" = "Updates";

@@ -4,7 +4,7 @@
   "identifier": "app.wayfarer.source",
   "sourceURL": "https://lovie97.github.io/wayfarer/source.json",
   "subtitle": "iPhone location simulation · development preview",
-  "description": "Official Wayfarer preview source. Requires a working, signed-in SideStore installation and iOS 27 or later. Build-4 walking start, expanded ETA and restoration were inspected on iPhone; build-5 device acceptance remains pending.",
+  "description": "Official Wayfarer preview source. Requires working SideStore and iOS 27 or later. Build 6 adds an unlock checkpoint for refresh shortcuts; the scheduled lock-screen prompt and continuation still require physical verification.",
   "website": "https://lovie97.github.io/wayfarer/",
   "iconURL": "https://lovie97.github.io/wayfarer/app-icon.png",
   "tintColor": "00847C",
@@ -14,10 +14,20 @@
       "bundleIdentifier": "app.wayfarer.location",
       "developerName": "lovie97",
       "subtitle": "Development preview · iOS 27+",
-      "localizedDescription": "Full-screen waypoint/freehand editor, Undo/Redo, road following, free map gestures, compact joystick and Connect VPN handoff to LocalDevVPN. Saved routes, live mode-capped speed, trip progress and ETA. Auto, Light and Dark appearance, favourites, history, GPX, backups and ten languages. Development preview: new build-5 hardware behavior and signing renewal still need validation. SideStore sign-in must already work; adding this source does not repair Apple authentication.",
+      "localizedDescription": "Unlock to Refresh Apps is a new Wayfarer Shortcuts action: insert it before VPN Connect and SideStore Refresh All Apps. It requires local iPhone authentication; the scheduled prompt and continuation still need phone testing. Full-screen route editor, Undo/Redo, road following, free map gestures, compact joystick, Connect VPN, mode-capped live speed, trip progress/ETA, Auto/Light/Dark appearance and ten languages. SideStore handles signing and renewal; its sign-in must already work.",
       "iconURL": "https://lovie97.github.io/wayfarer/app-icon.png",
       "tintColor": "00847C",
       "versions": [
+        {
+          "version": "0.1.4",
+          "buildVersion": "6",
+          "date": "2026-12-05T19:59:46Z",
+          "localizedDescription": "Adds Unlock to Refresh Apps, a discoverable Shortcuts action with system-enforced authentication on the running iPhone. Add it first in your existing refresh shortcut; the signed shortcut download is unchanged. 52 iOS tests plus a Shortcuts discovery/insertion check passed; Release authentication metadata verified. Scheduled lock-screen prompting, cancellation and continuation into SideStore remain unverified on hardware. Update over the existing app with the same SideStore account.",
+          "downloadURL": "https://github.com/lovie97/wayfarer/releases/download/v0.1.4-build6/Wayfarer-0.1.4-unsigned.ipa",
+          "size": 3105910,
+          "sha256": "ccd8fd0d8ff948b243a6e0333b3a0b517bac851a466d3c80d1f6527268d067da",
+          "minOSVersion": "27.0"
+        },
         {
           "version": "0.1.3",
           "buildVersion": "5",

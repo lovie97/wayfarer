@@ -349,6 +349,7 @@
 "Report Preview" = "報告預覽";
 "Report a Bug" = "回報問題";
 "Request a Feature" = "建議功能";
+"Require this iPhone to be unlocked before continuing a refresh shortcut. Add this action before Connect VPN and SideStore Refresh All Apps. This action does not refresh apps itself." = "繼續重新整理捷徑前，要求解鎖此 iPhone。將此動作放在連線 VPN 和 SideStore 重新整理所有 App 之前。此動作本身不會重新整理 App。";
 "Reset App" = "重設App";
 "Reset Wayfarer" = "重設 Wayfarer";
 "Reset Wayfarer?" = "重設 Wayfarer？";
@@ -536,6 +537,7 @@
 "Undo" = "復原";
 "Units" = "單位";
 "Unlock this iPhone, keep Wayfarer open, and try connecting again." = "請解鎖此 iPhone，保持 Wayfarer 開啟，然後重新連線。";
+"Unlock to Refresh Apps" = "解鎖以重新整理 App";
 "Update Location" = "更新位置";
 "Update checks are not configured for this build." = "此組建未設定更新檢查。";
 "Updates" = "更新";

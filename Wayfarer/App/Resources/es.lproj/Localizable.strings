@@ -349,6 +349,7 @@
 "Report Preview" = "Vista previa del informe";
 "Report a Bug" = "Informar de un error";
 "Request a Feature" = "Solicitar una función";
+"Require this iPhone to be unlocked before continuing a refresh shortcut. Add this action before Connect VPN and SideStore Refresh All Apps. This action does not refresh apps itself." = "Exige desbloquear este iPhone antes de continuar un atajo de renovación. Añade esta acción antes de conectar la VPN y de renovar todas las apps en SideStore. Esta acción no renueva las apps por sí sola.";
 "Reset App" = "Restablecer app";
 "Reset Wayfarer" = "Restablecer Wayfarer";
 "Reset Wayfarer?" = "¿Restablecer Wayfarer?";
@@ -536,6 +537,7 @@
 "Undo" = "Deshacer";
 "Units" = "Unidades";
 "Unlock this iPhone, keep Wayfarer open, and try connecting again." = "Desbloquea este iPhone, mantén Wayfarer abierto e intenta conectarte de nuevo.";
+"Unlock to Refresh Apps" = "Desbloquear para renovar apps";
 "Update Location" = "Actualizar ubicación";
 "Update checks are not configured for this build." = "Las comprobaciones de actualización no están configuradas en esta compilación.";
 "Updates" = "Actualizaciones";

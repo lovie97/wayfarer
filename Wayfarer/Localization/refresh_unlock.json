@@ -1,0 +1,24 @@
+{
+  "Unlock to Refresh Apps": {
+    "he": "ביטול נעילה לרענון אפליקציות",
+    "ar": "فتح القفل لتحديث التطبيقات",
+    "zh-Hans": "解锁以刷新 App",
+    "zh-Hant": "解鎖以重新整理 App",
+    "ja": "ロック解除してアプリを更新",
+    "vi": "Mở khóa để làm mới ứng dụng",
+    "fr": "Déverrouiller pour actualiser les apps",
+    "de": "Zum Aktualisieren von Apps entsperren",
+    "es": "Desbloquear para renovar apps"
+  },
+  "Require this iPhone to be unlocked before continuing a refresh shortcut. Add this action before Connect VPN and SideStore Refresh All Apps. This action does not refresh apps itself.": {
+    "he": "דרישה לביטול נעילת iPhone זה לפני המשך קיצור דרך לרענון. הוסיפו פעולה זו לפני חיבור VPN ורענון כל האפליקציות ב-SideStore. פעולה זו אינה מרעננת אפליקציות בעצמה.",
+    "ar": "يتطلب فتح قفل هذا الـ iPhone قبل متابعة اختصار التحديث. أضف هذا الإجراء قبل توصيل VPN وإجراء تحديث جميع التطبيقات في SideStore. هذا الإجراء لا يحدّث التطبيقات بنفسه.",
+    "zh-Hans": "继续刷新快捷指令前，要求解锁此 iPhone。将此操作放在连接 VPN 和 SideStore 刷新所有 App 之前。此操作本身不会刷新 App。",
+    "zh-Hant": "繼續重新整理捷徑前，要求解鎖此 iPhone。將此動作放在連線 VPN 和 SideStore 重新整理所有 App 之前。此動作本身不會重新整理 App。",
+    "ja": "更新用ショートカットを続ける前に、このiPhoneのロック解除を要求します。VPN接続とSideStoreの全アプリ更新より前に追加してください。このアクション自体はアプリを更新しません。",
+    "vi": "Yêu cầu mở khóa iPhone này trước khi tiếp tục phím tắt làm mới. Thêm tác vụ này trước Kết nối VPN và Làm mới tất cả ứng dụng của SideStore. Tác vụ này không tự làm mới ứng dụng.",
+    "fr": "Exige le déverrouillage de cet iPhone avant de poursuivre un raccourci d’actualisation. Ajoutez cette action avant la connexion VPN et l’actualisation de toutes les apps de SideStore. Cette action n’actualise pas elle-même les apps.",
+    "de": "Dieses iPhone muss entsperrt sein, bevor ein Aktualisierungskurzbefehl fortgesetzt wird. Diese Aktion vor der VPN-Verbindung und SideStores Aktualisierung aller Apps einfügen. Die Aktion aktualisiert selbst keine Apps.",
+    "es": "Exige desbloquear este iPhone antes de continuar un atajo de renovación. Añade esta acción antes de conectar la VPN y de renovar todas las apps en SideStore. Esta acción no renueva las apps por sí sola."
+  }
+}

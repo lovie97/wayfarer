@@ -2,7 +2,7 @@
 
 An iPhone location simulation app with its own branding, on-device pairing, fixed locations, walking/driving/cycling routes, joystick control, GPX, backups and ten languages. It uses LocalDevVPN to reach the iPhone's developer location service.
 
-**[Install on your iPhone](https://lovie97.github.io/wayfarer/)** · **[Download the preview](https://github.com/lovie97/wayfarer/releases/tag/v0.1.3-build5)** · [Source and build guide](Wayfarer/README.md)
+**[Install on your iPhone](https://lovie97.github.io/wayfarer/)** · **[Download the preview](https://github.com/lovie97/wayfarer/releases/tag/v0.1.4-build6)** · [Source and build guide](Wayfarer/README.md)
 
 The default iPhone setup is **a-Shell mini → siboot → SideStore 0.7.0-alpha → Wayfarer**. The guide shows the required steps in order, with one copyable setup command and optional troubleshooting. It installs SideStore directly and includes a one-time Shortcuts setup for automatic refresh. Wayfarer's own pairing and everyday location operation happen on the iPhone.
 
@@ -10,7 +10,9 @@ With SideStore signed in and able to refresh itself, the install page opens the 
 
 ## Development preview
 
-Build 5 adds a full-screen route editor with numbered editable waypoints, Undo/Redo, explicit Draw/Move map tools and optional road following. Map touches release camera following, zoom buttons preserve user control, and idle marker animation stops. A compact joystick leaves the map visible. The system activity ring uses confirmed route distance; session callbacks run independently of SwiftUI. Connect VPN opens LocalDevVPN with a return callback. Travel-mode spacing and empty-state cleanup are corrected. The suite passes 51 iOS unit/UI tests; native-engine/backend results are retained from their unchanged prior runs. Build-4 route start, expanded ETA and stop/restoration were inspected on the iPhone. Build-5 on-device acceptance remains pending. See the [validation record](Wayfarer/VALIDATION.md) and [103-requirement implementation ledger](Wayfarer/IMPLEMENTATION.md). The initial phone-only bootstrap has its own [verification limits](docs/TESTING.md), including fresh devices without Developer Mode.
+Build 6 adds **Unlock to Refresh Apps**, a discoverable Wayfarer Shortcuts action that requires authentication on the running iPhone before a refresh workflow continues. Add it before Connect VPN and SideStore Refresh All Apps; the shared download remains unchanged and needs this one-time insertion. Scheduled lock-screen prompting and continuation still need physical testing.
+
+Build 5 added a full-screen route editor with numbered editable waypoints, Undo/Redo, explicit Draw/Move map tools and optional road following. Map touches release camera following, zoom buttons preserve user control, and idle marker animation stops. A compact joystick leaves the map visible. The system activity ring uses confirmed route distance; session callbacks run independently of SwiftUI. Connect VPN opens LocalDevVPN with a return callback. Travel-mode spacing and empty-state cleanup are corrected. The current suite passes 52 iOS unit/UI tests; native-engine/backend results are retained from their unchanged prior runs. Build-4 route start, expanded ETA and stop/restoration were inspected on the iPhone. Build-5 on-device acceptance remains pending. See the [validation record](Wayfarer/VALIDATION.md) and [103-requirement implementation ledger](Wayfarer/IMPLEMENTATION.md). The initial phone-only bootstrap has its own [verification limits](docs/TESTING.md), including fresh devices without Developer Mode.
 
 The release IPA is unsigned; SideStore signs it with the user's Apple Account. No signing certificate, provisioning profile, pairing record or Apple Account credential is supplied by this repository.
 

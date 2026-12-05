@@ -1,23 +1,23 @@
 {
   "app": "Wayfarer",
-  "version": "0.1.3",
-  "build": 5,
-  "releaseTag": "v0.1.3-build5",
+  "version": "0.1.4",
+  "build": 6,
+  "releaseTag": "v0.1.4-build6",
   "prerelease": true,
   "runtimeRequirement": "iOS 27 or later",
-  "physicalDeviceValidation": "Build-4 walking start, expanded ETA and Stop & Restore were observed on iPhone. Build-5 installation, progress ring, VPN handoff, live speed, background/lock and reconnection acceptance pending.",
+  "physicalDeviceValidation": "Build-6 scheduled lock-screen authentication, cancellation/timeout, continuation and SideStore refresh require iPhone acceptance. Simulator Shortcuts discovery/insertion and Release authentication metadata verified; these do not establish the scheduled hardware prompt. Prior user tests: refresh works unlocked, reaches SideStore while locked but does not finish; Show Alert also failed while locked.",
   "downloads": [
     {
-      "file": "Wayfarer-0.1.3-unsigned.ipa",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.3-build5/Wayfarer-0.1.3-unsigned.ipa",
-      "sha256": "66537bbf01d07acd3c69961d98268a376dda325ba48f8da39d574e7ae7c41c3c",
-      "bytes": 3099875
+      "file": "Wayfarer-0.1.4-unsigned.ipa",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.4-build6/Wayfarer-0.1.4-unsigned.ipa",
+      "sha256": "ccd8fd0d8ff948b243a6e0333b3a0b517bac851a466d3c80d1f6527268d067da",
+      "bytes": 3105910
     },
     {
-      "file": "Wayfarer-install-kit-15.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.3-build5/Wayfarer-install-kit-15.zip",
-      "sha256": "be8f54f5a10745ddf87129a685a5cc0132a71494a9e84d7e10e81df56d220a3e",
-      "bytes": 3091181
+      "file": "Wayfarer-install-kit-16.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.4-build6/Wayfarer-install-kit-16.zip",
+      "sha256": "5766ab5eca0b4d69bc5676b6736aa46bd1c6c155d851e1c2fb08840b0615790a",
+      "bytes": 3096241
     }
   ],
   "upstreamDownloads": [
@@ -38,7 +38,7 @@
       "route": "default-ashell-mini"
     }
   ],
-  "installationGuideRevision": 15,
+  "installationGuideRevision": 16,
   "recommendedSideStore": {
     "version": "0.7.0-alpha",
     "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
@@ -58,7 +58,7 @@
     "physicalDeviceValidation": "User-reported successful SideStore and Wayfarer build-1 installation. Fresh Developer Mode activation and renewal remain unverified."
   },
   "refreshSetup": {
-    "method": "Import the noon-preset shortcut, select LocalDevVPN twice, check SideStore, confirm Daily and enable the automation",
+    "method": "Import the signed noon shortcut, select LocalDevVPN twice, add Wayfarer Unlock to Refresh Apps first, check SideStore, confirm Daily and enable the schedule",
     "file": "Refresh Apps with VPN.shortcut",
     "url": "https://lovie97.github.io/wayfarer/shortcuts/Refresh%20Apps%20with%20VPN.shortcut?v=12",
     "sha256": "4caa01a27fdfd2042af1dc48f1dea1503854cc0409030ca2ba8a08bacc763a58",
@@ -75,7 +75,7 @@
     "requiresWayfarerIdle": true,
     "failureBehavior": "A failed refresh can stop before VPN disconnection",
     "verifiedAgainstSideStoreCommit": "6032424a0e56c1c319762e786099bdd9186a238b",
-    "physicalDeviceValidation": "Recipient screenshot confirms noon trigger and configured actions imported, with automation initially turned off. Activation and scheduled refresh execution pending.",
+    "physicalDeviceValidation": "Recipient imported and enabled the noon trigger. Locked notification checkpoints reach SideStore Refresh All Apps but not the checkpoint after it; the same workflow works unlocked. Guide-16 action insertion and scheduled native-authentication test pending.",
     "asksForTimeDuringImport": false,
     "requiresAutomationReviewAndEnablement": true,
     "presetTimeOfDay": "12:00 PM",
@@ -83,6 +83,13 @@
     "explicitRecurrenceSerialized": false,
     "recurrenceValidation": "Daily repeat must be confirmed on import; no recurrence field is serialized",
     "activationRequiredAfterImport": true,
-    "initialImportState": "User screenshot shows Automation is turned off. Open the blue arrow beside 12:00 PM, enable the schedule and confirm Daily."
+    "initialImportState": "User screenshot shows Automation is turned off. Open the blue arrow beside 12:00 PM, enable the schedule and confirm Daily.",
+    "requiresWayfarerUnlockAction": true,
+    "minimumWayfarerBuild": 6,
+    "unlockAction": "Unlock to Refresh Apps",
+    "unlockActionPlacement": "First action, before VPN Connect",
+    "unlockActionIncludedInDownload": false,
+    "unlockActionAuthentication": "requiresLocalDeviceAuthentication",
+    "unlockActionPhysicalValidation": "Scheduled prompt, cancellation/timeout and continuation pending"
   }
 }

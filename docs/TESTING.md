@@ -1,6 +1,14 @@
 # Install-page verification
 
-Updated 5 December 2026 for guide revision 15 and Wayfarer 0.1.3 (build 5). The application is a development preview.
+Updated 5 December 2026 for guide revision 16 and Wayfarer 0.1.4 (build 6). The application is a development preview.
+
+## Guide 16: system unlock checkpoint
+
+Guide 16 targets Wayfarer 0.1.4, build 6. Refresh setup now has four steps: select the VPN actions; add **Wayfarer → Unlock to Refresh Apps** first; check SideStore; enable the schedule. The new action is a separate step users must add manually after updating/opening Wayfarer; the existing signed shortcut download does not contain it. The guide describes system-enforced local-device authentication, the fact that SideStore still performs refresh, and cancellation/timeout recovery. It does not claim the scheduled lock-screen UI or continuation has passed physical testing.
+
+Local Chrome checks passed at 375 and 1440 pixels and for the offline guide at 375 pixels. Checks cover current release/revision, four refresh steps, the manually inserted unlock action, retained schedule activation, locked-refresh Help, appearance/map guidance and no overflow, page errors or missing local resources. Evidence is under `Wayfarer/build/site-checks/guide16/`. These browser checks do not invoke a native shortcut or test authentication. A separate optional XCTest check found and inserted the Wayfarer action in the simulator’s real Shortcuts app (`Intent6-FinalDiscovery.xcresult`); locked authentication and SideStore execution remain pending.
+
+The user confirmed the locked run reaches the checkpoint before SideStore but not the one after it; the same workflow works unlocked. The Show Alert experiment also failed while locked. Health Check's optional DDI/JIT mount warning is distinguished from the passing core network/VPN/reachability/pairing checks. Recipient one-time schedule activation was established by the later notification checkpoints, while successful scheduled refresh remains unverified. The shared signed shortcut bytes remain unchanged from guide 12.
 
 ## Guide 15: map tools and one-time shortcut activation
 
