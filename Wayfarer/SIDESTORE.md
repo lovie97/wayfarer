@@ -15,7 +15,7 @@ You need:
 - **Wi-Fi** for installation and refreshes.
 - [a-Shell mini from the App Store](https://apps.apple.com/app/id1543537943).
 - [LocalDevVPN from the App Store](https://apps.apple.com/app/localdevvpn/id6755608044).
-- The [Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-0.1.0-unsigned.ipa), either by itself or inside the [installation kit](https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit-6.zip).
+- The [Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-0.1.0-unsigned.ipa), either by itself or inside the [installation kit](https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit-7.zip).
 
 Open LocalDevVPN, tap **Connect**, and allow its VPN configuration when iOS asks. Enter the iPhone passcode if requested. Keep it connected when installing, updating or refreshing with SideStore and when using Wayfarer.
 
@@ -35,19 +35,22 @@ Skip this section if SideStore already works and can refresh itself.
 
 The command uses a fixed siboot 2.1.0 installer and download location; the installer checks the downloaded program’s SHA-256 before loading it. You can [review the pinned installer](https://github.com/FrizzleM/siboot/blob/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell/install.sh) and [upstream instructions](https://github.com/FrizzleM/siboot/blob/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell/README.md).
 
-**Choose the fixed SideStore release:**
+**Install the exact SideStore 0.7.0-alpha IPA:**
 
-1. In siboot’s **Install** tab, tap the app selector, which initially shows **SideInstaller**, and choose **SideStore**.
-2. Select **Nightly**, tap **Advanced**, then choose the **0.7.0-alpha** build. If your picker only offers the latest Nightly, use the exact-build download option below.
-3. Confirm the button reads **Install SideStore 0.7.0-alpha**, then tap it.
+Use this [official SideStore 0.7.0-alpha download](https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa). On your iPhone, the [installation page](https://lovie97.github.io/wayfarer/) has a copy button beside this download so you can paste its link into a-Shell mini.
 
-If the picker only offers **Latest**, says **“Nightly always installs the latest build,”** or does not list **0.7.0-alpha**, use the exact-build download: choose **Custom .ipa → Paste a download link**, enter `https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa`, and tap **Get**. Confirm the page says **Set up as SideStore**, then continue installation.
+1. In siboot’s **Install** tab, tap the app selector and choose **Custom .ipa**.
+2. Tap **Paste a download link** and paste this exact address: `https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa`
+3. Tap **Get** and wait for the IPA to load.
+4. Keep **Set up as SideStore** enabled, then tap the install button.
+
+This fixed link selects **0.7.0-alpha** directly. Use it each time you need to reinstall this version.
 
 **Pair and finish installation:**
 
 1. Tap **Start pairing** when prompted and keep the **Picture in Picture** player open while switching to Settings. Tap **Allow** if a Local Discovery or Local Network permission pop-up appears.
 2. Open **iPhone Settings → Privacy & Security → Developer Mode → Pair with siboot**. Enter the iPhone passcode and the six-digit code shown by siboot.
-3. If Developer Mode only now becomes available, enable it, restart and confirm. Reconnect LocalDevVPN, open a-Shell mini, type `siboot`, then select SideStore 0.7.0-alpha and start pairing again. If the toggle still does not appear, see step 8.
+3. If Developer Mode only now becomes available, enable it, restart and confirm. Reconnect LocalDevVPN, open a-Shell mini, type `siboot`, then load the same SideStore 0.7.0-alpha URL through **Custom .ipa** and start pairing again. If the toggle still does not appear, see step 8.
 4. Return to a-Shell mini and complete Apple Account sign-in and verification locally in the setup tool. Select your team if asked. Keep a-Shell mini in the foreground until installation finishes; retain Picture in Picture whenever the setup asks you to switch apps.
 5. If iOS requests developer trust, open **Settings → General → VPN & Device Management**, select the developer account and follow the trust prompts.
 
@@ -70,7 +73,7 @@ SideStore and Wayfarer each occupy one sideloaded-app slot. a-Shell mini and Loc
 
 **Manual file-import fallback:**
 
-1. Save the supplied IPA to the iPhone’s **Files** app. For a Safari download, use Downloads or **Share → Save to Files**. If you received `Wayfarer-install-kit-6.zip`, tap it in Files to extract it; use the IPA inside the extracted folder.
+1. Save the supplied IPA to the iPhone’s **Files** app. For a Safari download, use Downloads or **Share → Save to Files**. If you received `Wayfarer-install-kit-7.zip`, tap it in Files to extract it; use the IPA inside the extracted folder.
 2. Join Wi-Fi and make sure **LocalDevVPN is connected**.
 3. Open **SideStore → My Apps**.
 4. Tap **+** (the add/sideload action), choose **Files** if offered, and select `Wayfarer-0.1.0-unsigned.ipa`.
@@ -133,23 +136,9 @@ For a new Wayfarer version, first save a backup from **Wayfarer → Settings →
 
 ## 8. Optional official computer-assisted fallback
 
-If you prefer SideStore’s official installation route, or the experimental phone bootstrap cannot proceed, use a supported Mac, Windows or Linux computer (or supported Chromebook), a USB cable, and [iloader](https://iloader.app). A computer may also be needed for a later SideStore pairing-file repair. Wayfarer’s own pairing still takes place on the iPhone.
+If the phone setup cannot proceed, SideStore also provides an [official computer-assisted installation guide](https://docs.sidestore.io/docs/installation/install) using [iloader](https://iloader.app). Follow its [prerequisites](https://docs.sidestore.io/docs/installation/prerequisites) for your computer. That guide may install a different release; use the fixed IPA route in step 2 for the exact **0.7.0-alpha** version covered here.
 
-On the computer:
-
-1. Install iloader using the [official SideStore prerequisites](https://docs.sidestore.io/docs/installation/prerequisites). Windows also needs the Apple device drivers described there; Linux needs `usbmuxd`.
-2. Connect and unlock the iPhone. Tap **Trust** when asked to trust the computer.
-3. Open iloader and sign in with the Apple Account you will use in SideStore. Complete account verification yourself.
-4. Select the iPhone and choose **Install SideStore (Stable)**.
-
-On the iPhone:
-
-1. Open **Settings → General → VPN & Device Management**, select the developer account and follow the trust or **Allow & Restart** prompts.
-2. Enable **Settings → Privacy & Security → Developer Mode**, restart, and confirm when asked.
-3. Join Wi-Fi, connect LocalDevVPN, and open SideStore. Sign in with the same account used in iloader.
-4. Open **My Apps** and refresh SideStore itself before installing Wayfarer. Once this succeeds, return to step 3 of this guide.
-
-The [official SideStore installation guide](https://docs.sidestore.io/docs/installation/install) is the authority for changes to this fallback’s screens.
+A computer may also be needed for [SideStore pairing-file repair](https://docs.sidestore.io/docs/advanced/pairing-file). Wayfarer’s own pairing still takes place on the iPhone.
 
 ## Source of these instructions
 

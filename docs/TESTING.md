@@ -1,6 +1,6 @@
 # Install-page verification
 
-Updated 4 December 2026 for guide revision 6. The application is a development preview.
+Updated 4 December 2026 for guide revision 7. The application is a development preview.
 
 ## Current setup
 
@@ -8,9 +8,11 @@ The guide uses a-Shell mini → siboot 2.1.0 → SideStore 0.7.0-alpha → Wayfa
 
 The official SideStore 0.7.0-alpha resolved sign-in in one user report, after an Apple HTML 503 response in another build. Full Wayfarer installation and renewal have not yet been confirmed on physical hardware.
 
-## Version selection
+## Exact SideStore release
 
-The guide follows the user's requested **Nightly → Advanced → 0.7.0-alpha** sequence. Read-only inspection of the pinned siboot ZIP and upstream source found that this pin returns no historical versions for Nightly and can display “Nightly always installs the latest build.” The guide directs users seeing that screen to import the fixed 0.7.0-alpha IPA. The Nightly historical-version picker is user-supplied guidance, not independently verified for this pin.
+The user's screenshot confirms that siboot's Nightly picker only offers Latest. Revision 7 now bypasses both channel pickers and imports the fixed official 0.7.0-alpha IPA URL through **Custom .ipa → Paste a download link → Get**, retaining **Set up as SideStore**. The same fixed URL was the target of the former installation link. The GitHub release API confirms the tag and SideStore.ipa asset. No selection of a moving Latest build is required.
+
+The download card and its copy-link action sit outside tabs and collapsed steps, so they are visible on mobile and desktop. The CSS and JavaScript URLs include the guide revision to refresh cached assets.
 
 The upstream installer and ZIP were downloaded, hash-checked and inspected without execution. The command pins both the installer URL and its `SIBOOT_BASE` package source. The upstream a-Shell 2.1.0 documentation does not claim a complete end-to-end iPhone acceptance run. The missing-Developer-Mode instructions follow upstream and remain physically unverified here.
 
@@ -22,6 +24,8 @@ The upstream installer and ZIP were downloaded, hash-checked and inspected witho
 - Guide revision 5 passed targeted 375- and 1440-pixel checks for the permission action, version-selection sequence and direct-IPA fallback. Its offline guide was checked at 375 pixels. No native installation links or setup commands were executed.
 - Public release artifacts are listed with SHA-256 hashes in `versions.json` and `SHA256SUMS.txt`.
 - Revision 6 passed 375- and 1440-pixel checks after removal of retired setup paths: expanded layout, local links, anchors, copy, tabs, keyboard navigation and all five SideStore URL targets. The offline guide passed at 375 pixels, matched the packaged HTML and retained the same IPA checksum. Screenshots were inspected; the published kit checksum was verified.
+
+Revision 7 passed 375-, 390- and 1440-pixel checks: the SideStore download card stays visible in both tabs; the link, clipboard value and historical button target match exactly; denied clipboard permission reveals and selects the full URL; setup-command copying and label restoration still work. The offline guide matched the packaged HTML and rendered cleanly at 375 pixels. Screenshots were inspected and the published kit checksum verified. No native install link or setup command was executed.
 
 ## Outstanding device acceptance
 

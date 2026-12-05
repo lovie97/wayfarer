@@ -33,24 +33,30 @@ document.querySelectorAll('[data-select-tab]').forEach((link) => {
 
 const copyStatus = document.getElementById('copy-status');
 document.querySelectorAll('[data-copy]').forEach((button) => {
+  const label = button.querySelector('.copy-label');
+  const originalLabel = label.textContent;
+  const contentKind = button.dataset.copyKind === 'link' ? 'Download link' : 'Command';
+  let feedbackTimeout;
   button.addEventListener('click', async () => {
-    const label = button.querySelector('.copy-label');
+    window.clearTimeout(feedbackTimeout);
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
       label.textContent = 'Copied';
-      copyStatus.textContent = `Command copied. Paste it into ${button.dataset.copyTarget || 'your terminal'}.`;
-      window.setTimeout(() => { label.textContent = 'Copy'; }, 1800);
+      copyStatus.textContent = `${contentKind} copied. Paste it into ${button.dataset.copyTarget || 'your terminal'}.`;
     } catch {
-      const code = button.closest('.command').querySelector('code');
+      const source = button.dataset.copySource
+        ? document.getElementById(button.dataset.copySource)
+        : button.closest('.command').querySelector('code');
+      source.hidden = false;
       const range = document.createRange();
-      range.selectNodeContents(code);
+      range.selectNodeContents(source.querySelector('code') || source);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
       label.textContent = 'Selected';
-      copyStatus.textContent = 'Command selected. Use your device’s Copy action.';
-      window.setTimeout(() => { label.textContent = 'Copy'; }, 2500);
+      copyStatus.textContent = `${contentKind} selected. Use your device’s Copy action.`;
     }
+    feedbackTimeout = window.setTimeout(() => { label.textContent = originalLabel; }, 2500);
   });
 });
 
