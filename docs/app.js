@@ -59,16 +59,3 @@ function applyStartingPoint() {
 }
 window.addEventListener('hashchange', applyStartingPoint);
 applyStartingPoint();
-
-function revealRecoveryStep() {
-  if (location.hash !== "#recover-sideinstaller") return;
-  const step = document.getElementById("recover-sideinstaller");
-  if (step) {
-    step.open = true;
-    const firstStep = step.querySelector("details.step");
-    if (firstStep) firstStep.open = true;
-    step.scrollIntoView({ behavior: "auto", block: "start" });
-  }
-}
-window.addEventListener("hashchange", revealRecoveryStep);
-revealRecoveryStep();

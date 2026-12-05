@@ -4,7 +4,7 @@ An iPhone location simulation app with its own branding, on-device pairing, fixe
 
 **[Install on your iPhone](https://lovie97.github.io/wayfarer/)** · **[Download the preview](https://github.com/lovie97/wayfarer/releases/tag/v0.1.0-build1)** · [Source and build guide](Wayfarer/README.md)
 
-The default iPhone setup is **a-Shell mini → siboot → SideStore 0.7.0-alpha → Wayfarer**. The guide links the two App Store downloads, provides one copyable setup command, and installs SideStore directly without a separate SideInstaller app. Existing Open Minis users have a separate recovery section that preserves their earlier signing store. Wayfarer's own pairing and everyday location operation happen on the iPhone.
+The default iPhone setup is **a-Shell mini → siboot → SideStore 0.7.0-alpha → Wayfarer**. The guide links the two App Store downloads, provides one copyable setup command, and installs SideStore directly without a separate SideInstaller app. Wayfarer's own pairing and everyday location operation happen on the iPhone.
 
 With SideStore signed in and able to refresh itself, the install page opens the IPA directly in SideStore. Its optional [Wayfarer source](https://lovie97.github.io/wayfarer/source.json) provides future updates inside SideStore. The official SideStore 0.7.0-alpha resolved sign-in in one user test. Full a-Shell mini setup, Wayfarer installation and operation remain unverified on physical hardware.
 
@@ -17,9 +17,9 @@ The release IPA is unsigned; SideStore signs it with the user's Apple Account. N
 ## Repository
 
 - `Wayfarer/`: SwiftUI/MapKit app, pinned Rust transport, rebuilt XCFramework, tests and optional first-party backend.
-- `docs/`: GitHub Pages installation guide, reviewed setup wrappers and local signing-key handoff helper.
+- `docs/`: GitHub Pages installation guide, source feed and download metadata.
 - `research/`: source history, protocol research and the documented feature inventory.
 
-The app adapts the historical MIT-licensed Roam Control Build 29 source. The current proprietary app implementation was not available. Original copyright notices and dependency licenses are retained. Installation-site components are adapted from the MIT-licensed [Toke-n installation guide](https://github.com/lovie97/toke-n-install); see [site notices](docs/NOTICES.md).
+The app and installation guide include MIT-licensed components. Original copyright notices and dependency licenses are retained; see the [application license](Wayfarer/LICENSE) and [site notices](docs/NOTICES.md).
 
 Location features require no Wayfarer backend. Public release checks and feedback links point to this repository. Optional analytics/support ingestion remains unconfigured. The guide has no analytics or credential-entry forms.

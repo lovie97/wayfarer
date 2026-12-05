@@ -1,6 +1,6 @@
 # Wayfarer
 
-An iPhone location simulation app with its own branding, adapted from the historical MIT-licensed Roam Control source and extended against the current public feature documentation. Intended device platform: **iOS 27 or newer**. Location operation runs on the phone through **LocalDevVPN**, with no Mac companion or server required during use.
+An iPhone location simulation app built with MIT-licensed components. Intended device platform: **iOS 27 or newer**. Location operation runs on the phone through **LocalDevVPN**, with no Mac companion or server required during use.
 
 This is a development build. The simulator build and automated checks validate application behavior, data handling and movement calculations. **On-device pairing, system-wide location changes, restoration and background behavior still require physical iOS 27 acceptance testing.** The included IPA is unsigned and must be signed before installation.
 
@@ -23,7 +23,7 @@ Read the [complete SideStore installation guide](SIDESTORE.md). It covers a fres
 
 If SideStore already works, join Wi-Fi, connect LocalDevVPN, then choose **SideStore → My Apps → +** and select `Wayfarer-0.1.0-unsigned.ipa`. SideStore signs and installs it. Complete Wayfarer's introduction and **Pair This iPhone** flow. No Xcode build or Wayfarer server is required.
 
-The `build/Wayfarer-install-kit.zip` bundles the IPA and an offline installation guide. The [public install page](https://lovie97.github.io/wayfarer/) includes an experimental phone-first Open Minis → SideInstaller → SideStore Nightly route, plus a shortcut for an existing SideStore installation. Fresh phones without Developer Mode remain unverified. SideStore’s official computer-assisted installation and pairing-file repair remain available as fallbacks.
+The installation kit bundles the IPA and an offline guide. The [public install page](https://lovie97.github.io/wayfarer/) uses a-Shell mini → siboot → SideStore 0.7.0-alpha, plus a shortcut for an existing SideStore installation. Fresh phones without Developer Mode remain unverified. SideStore’s official computer-assisted installation and pairing-file repair remain available as fallbacks.
 
 ## Build from source — developers only
 
@@ -59,10 +59,8 @@ The test script uses the `Wayfarer QA` simulator. Set `WAYFARER_TEST_DEVICE` to 
 
 ## Optional online services
 
-`Backend/` supplies a separate Python service for explicitly reviewed diagnostics, opt-in event counts, an install-country counter and release metadata. See [Backend/README.md](Backend/README.md). The service base URL and ingestion token are empty, so diagnostics uploads, analytics and country counts are unavailable in this package. Release checks use `https://api.github.com/repos/lovie97/wayfarer/releases`; bug/feature links open `https://github.com/lovie97/wayfarer/issues`. Stable-release checks ignore development prereleases. Forks should replace those two public project URLs with their own. No original Roam Control or TelemetryDeck service receives Wayfarer app data.
+`Backend/` supplies a separate Python service for explicitly reviewed diagnostics, opt-in event counts, an install-country counter and release metadata. See [Backend/README.md](Backend/README.md). The service base URL and ingestion token are empty, so diagnostics uploads, analytics and country counts are unavailable in this package. Release checks use `https://api.github.com/repos/lovie97/wayfarer/releases`; bug/feature links open `https://github.com/lovie97/wayfarer/issues`. Stable-release checks ignore development prereleases. Forks should replace those two public project URLs with their own.
 
-## Provenance
+## Licenses
 
-Historical source: Roam Control 0.9.0 Build 29, commit `0654d132fcf1129f6487173763222bc5a65315cc`, distributed under MIT. Current public docs were audited at `b53d785d85955a38cb12b1f53f88e6a1ffe9583f`; the current proprietary implementation was not available. This app therefore targets documented functional parity and does not claim identical undocumented behavior or backup interoperability with newer proprietary releases.
-
-The original MIT notice is preserved in `LICENSE`; dependency notices are bundled and visible under Open Source Licenses. Native `roam_pairing_*` symbols and some internal file/type names remain for ABI/source continuity. The app's name, icon, bundle identifier, URL scheme and service destinations use Wayfarer identity.
+Original copyright and permission notices are preserved in [LICENSE](LICENSE). Dependency notices are bundled and visible under Open Source Licenses. Some internal file/type names remain for ABI/source continuity. The app's name, icon, bundle identifier, URL scheme and service destinations use Wayfarer identity.

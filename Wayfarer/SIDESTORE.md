@@ -15,15 +15,13 @@ You need:
 - **Wi-Fi** for installation and refreshes.
 - [a-Shell mini from the App Store](https://apps.apple.com/app/id1543537943).
 - [LocalDevVPN from the App Store](https://apps.apple.com/app/localdevvpn/id6755608044).
-- The [Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-0.1.0-unsigned.ipa), either by itself or inside the [installation kit](https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit-5.zip).
+- The [Wayfarer IPA](https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-0.1.0-unsigned.ipa), either by itself or inside the [installation kit](https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit-6.zip).
 
 Open LocalDevVPN, tap **Connect**, and allow its VPN configuration when iOS asks. Enter the iPhone passcode if requested. Keep it connected when installing, updating or refreshing with SideStore and when using Wayfarer.
 
 Open a-Shell mini. **When the Local Discovery pop-up appears, tap Allow.** Also tap **Allow** if iOS asks for Local Network access. If previously denied, enable it in **iPhone Settings → Privacy & Security → Local Network → a-Shell mini**.
 
 Open **iPhone Settings → Privacy & Security → Developer Mode**. Enable it, restart when prompted, then confirm after restarting. If the toggle is missing, continue to siboot’s pairing step below: its maintainer says the toggle appears while siboot waits to pair. This fresh-phone case remains unverified here.
-
-**Previously used Open Minis?** Keep that app and its data. a-Shell mini has a separate signing store and does not automatically inherit Minis’ signing keys. For an existing Minis setup, use the recovery instructions in step 9 or the [Existing Open Minis recovery panel](https://lovie97.github.io/wayfarer/#recover-sideinstaller).
 
 ## 2. Install SideStore with a-Shell mini
 
@@ -62,17 +60,17 @@ The installation website does not ask for Apple Account credentials. If setup ca
 3. Follow SideStore’s signing prompts. If SideStore returns to the Home Screen during its own refresh, wait briefly and reopen it.
 4. Continue when SideStore can refresh itself successfully. With a free account, a renewed installation commonly shows **7 DAYS**.
 
-SideStore and Wayfarer each occupy one sideloaded-app slot. a-Shell mini and LocalDevVPN installed from the App Store do not use these slots. If SideInstaller remains from an earlier setup, you can free its temporary slot **after SideStore successfully refreshes itself**: hold SideInstaller on the Home Screen and choose **Remove App → Delete App**. Removing only its Home Screen icon does not free the slot.
+SideStore and Wayfarer each occupy one sideloaded-app slot. a-Shell mini and LocalDevVPN installed from the App Store do not use these slots.
 
 ## 3. Install Wayfarer entirely on the iPhone
 
 **Quick route:** once SideStore can sign in and refresh itself, open the [installation page](https://lovie97.github.io/wayfarer/) on your iPhone and tap **Install with SideStore**. Confirm in SideStore; it downloads and signs the IPA directly. You can also tap **Add Wayfarer to SideStore for future updates** and confirm the source. Both use SideStore’s supported URL schemes and do not change its authentication settings.
 
-**If SideStore sign-in returns error 503:** the install action cannot proceed until SideStore authentication works. The public website and Wayfarer cannot modify another app’s authentication settings. The official 0.7.0-alpha build resolved sign-in in the current user test. Use the pinned release linked above if starting fresh; a working installation does not need replacement. A custom installer is not required for the current route. The current manual recovery is described in [SideStore’s troubleshooting guide](https://github.com/SideStore/SideStore-Docs/blob/main/docs/troubleshooting/common-issues.mdx).
+**If SideStore sign-in returns error 503:** complete SideStore sign-in before installing Wayfarer. The official 0.7.0-alpha build resolved sign-in in one user test. A working installation does not need replacement. Follow [SideStore’s troubleshooting guide](https://github.com/SideStore/SideStore-Docs/blob/main/docs/troubleshooting/common-issues.mdx) if the error continues.
 
 **Manual file-import fallback:**
 
-1. Save the supplied IPA to the iPhone’s **Files** app. For a Safari download, use Downloads or **Share → Save to Files**. If you received `Wayfarer-install-kit-5.zip`, tap it in Files to extract it; use the IPA inside the extracted folder.
+1. Save the supplied IPA to the iPhone’s **Files** app. For a Safari download, use Downloads or **Share → Save to Files**. If you received `Wayfarer-install-kit-6.zip`, tap it in Files to extract it; use the IPA inside the extracted folder.
 2. Join Wi-Fi and make sure **LocalDevVPN is connected**.
 3. Open **SideStore → My Apps**.
 4. Tap **+** (the add/sideload action), choose **Files** if offered, and select `Wayfarer-0.1.0-unsigned.ipa`.
@@ -119,9 +117,7 @@ For a new Wayfarer version, first save a backup from **Wayfarer → Settings →
 
 ## 7. If something goes wrong
 
-**“Maximum number of installed apps using a free developer profile”:** iOS already counts three active sideloaded apps, including apps installed by other tools that may not appear in SideStore. If SideInstaller remains from an earlier setup and SideStore can successfully refresh itself, delete that temporary app using **Remove App → Delete App**, then retry Wayfarer. The a-Shell mini route does not install an intermediate SideInstaller app. The displayed “10 App IDs Remaining” is a separate registration limit, not ten active app slots.
-
-**SideInstaller fails its own Apple sign-in with HTTP 503:** the old 2.1.0 version predates the compatibility fix in 2.1.1. For an existing Minis installation, use the recovery command in step 9 to update to 2.4.1, retaining that signing store. New setups use a-Shell mini to install SideStore directly in step 2. Installing a different SideStore IPA does not change SideInstaller’s authentication client. If SideStore already opens and refreshes itself, use it directly.
+**“Maximum number of installed apps using a free developer profile”:** iOS already counts three active sideloaded apps, including apps installed by other tools that may not appear in SideStore. The displayed “10 App IDs Remaining” is a separate registration limit, not ten active app slots. Review your installed sideloaded apps and the limits in step 6 before retrying.
 
 **SideStore cannot install or refresh:** verify Wi-Fi, LocalDevVPN, Apple Account sign-in, available active-app slots and App ID limits. Complete SideStore’s own first refresh if this is a new setup. Follow its [current troubleshooting guide](https://docs.sidestore.io/docs/troubleshooting/common-issues).
 
@@ -155,46 +151,8 @@ On the iPhone:
 
 The [official SideStore installation guide](https://docs.sidestore.io/docs/installation/install) is the authority for changes to this fallback’s screens.
 
-## 9. Existing Open Minis recovery only
-
-Use this section only if Open Minis is already installed and holds the signing store from your earlier setup. Its maintainer reports Open Minis is no longer available in the App Store. **Keep Open Minis and its existing data**; moving to a-Shell mini does not transfer its signing keys. The [Existing Open Minis recovery panel](https://lovie97.github.io/wayfarer/#recover-sideinstaller) has the same recovery commands and the SideInstaller installation link. Fresh setups should use step 2.
-
-For this route, keep **Open Minis 1.16 or newer**, Wi-Fi and LocalDevVPN connected. In Minis, allow Local Network and Notifications, then enable **Settings → Network → Local Discovery**. Keep Developer Mode enabled.
-
-**Install or update SideInstaller using an existing Open Minis installation:**
-
-The earlier guide pinned SideInstaller 2.1.0, which predates an Apple sign-in 503 fix. The corrected command uses pinned Minis siboot 0.22.1 and official SideInstaller 2.4.1, retaining the signing store already in Minis. Use the same Apple Account. Keep Open Minis and its data while updating.
-
-1. Keep Wi-Fi and LocalDevVPN connected. In Open Minis, open **terminal icon → Shell Terminal**.
-2. Paste and run this command: `wget -qO /tmp/wayfarer-setup.sh https://lovie97.github.io/wayfarer/setup.sh && sh /tmp/wayfarer-setup.sh`
-3. Follow the local setup prompts. The script downloads a pinned siboot installer and SideInstaller 2.4.1; checksums are checked before execution or installation. When pairing is ready, leave the silent player open as instructed.
-4. Open **iPhone Settings → Privacy & Security → Developer Mode → Pair with siboot**. Enter the iPhone passcode and the pairing code locally when prompted.
-5. Enter Apple Account details only in the setup tools on your own phone. Return to Minis and keep it open until SideInstaller finishes installing. Stop if any prompt proposes revoking an existing signing certificate.
-6. If iOS requests developer trust, open **Settings → General → VPN & Device Management**, select the developer account and follow the trust prompts.
-
-You can [review the setup script](https://lovie97.github.io/wayfarer/setup.sh) and [published checksums](https://lovie97.github.io/wayfarer/SHA256SUMS.txt) before running it. The installation website does not ask for Apple Account credentials.
-
-**Install SideStore through SideInstaller:**
-
-1. Open SideInstaller and use the **same Apple Account** used in the preceding setup. Confirm the team and keep LocalDevVPN connected.
-2. Open [Existing Open Minis recovery](https://lovie97.github.io/wayfarer/#recover-sideinstaller) on the installation page and tap **Install SideStore 0.7.0-alpha**. The supported link opens SideInstaller with the fixed official IPA. Confirm installation there. If the link does not open, download the [official 0.7.0-alpha IPA](https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa) and use SideInstaller’s custom IPA option.
-3. If installation succeeds, complete SideStore’s first refresh in step 2. If SideInstaller reports **error 7460**, use the local key handoff described next.
-
-**Only for error 7460:**
-
-1. Return to the Minis Shell Terminal on the same iPhone and run: `wget -qO /tmp/wayfarer-repair.sh https://lovie97.github.io/wayfarer/repair.sh && sh /tmp/wayfarer-repair.sh`
-2. The helper opens a local page. Enter the Apple Account email used in both setup tools, then tap **Send key to SideInstaller**.
-3. Confirm the signing-key import in SideInstaller, then retry the **Install SideStore 0.7.0-alpha** button.
-4. If the key does not match, stop. Do not revoke existing certificates or delete installed apps as a workaround.
-
-This repair transfers the existing signing key locally from the Minis signing store to SideInstaller. Do not share the transfer page, its URL, or signing files. The helper does not upload the key to the installation website. [Review the repair script](https://lovie97.github.io/wayfarer/repair.sh) and [handoff helper](https://lovie97.github.io/wayfarer/handoff.py).
-
-After SideStore installs, complete **SideStore’s first refresh** in step 2 using the same Apple Account. Only after that succeeds, hold SideInstaller on the Home Screen and choose **Remove App → Delete App** to free its temporary sideloaded-app slot. Keep Open Minis and its signing store. Continue at step 3 to install Wayfarer.
-
 ## Source of these instructions
 
-Checked 4 December 2026 against Wayfarer’s implemented screens, [siboot’s a-Shell instructions and source](https://github.com/FrizzleM/siboot/tree/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell), and official SideStore documentation. The default route pins the siboot 2.1.0 installer and its download base to commit `8ef2e212193fe3d20e79e58c0f7a73be93ce2b32`, and selects official SideStore 0.7.0-alpha. One user reported successful SideStore sign-in on this release; this does not establish end-to-end a-Shell or Wayfarer installation success.
-
-The separate Minis recovery uses siboot 0.22.1 at commit `8e13dd2e13ad888de45bb866d65c200538d106d1` and SideInstaller 2.4.1. It follows the [Toke-n on-phone guide](https://lovie97.github.io/toke-n-install/) at commit `e9fa1bcc1308e690e81aacab19fa7519539331c7`. The reused recovery scripts retain the [Toke-n MIT notice](https://lovie97.github.io/wayfarer/BOOTSTRAP-LICENSE.txt).
+Checked 4 December 2026 against Wayfarer’s screens, [siboot’s a-Shell instructions](https://github.com/FrizzleM/siboot/tree/8ef2e212193fe3d20e79e58c0f7a73be93ce2b32/ashell), and official SideStore documentation. This guide uses siboot 2.1.0 and official SideStore 0.7.0-alpha.
 
 If the official SideStore website is unavailable, its documents are also available in GitHub: [prerequisites](https://github.com/SideStore/SideStore-Docs/blob/main/docs/installation/prerequisites.mdx), [installation](https://github.com/SideStore/SideStore-Docs/blob/main/docs/installation/install.mdx), [FAQ](https://github.com/SideStore/SideStore-Docs/blob/main/docs/faq.mdx), [troubleshooting](https://github.com/SideStore/SideStore-Docs/blob/main/docs/troubleshooting/common-issues.mdx), and [pairing repair](https://github.com/SideStore/SideStore-Docs/blob/main/docs/advanced/pairing-file.mdx).
