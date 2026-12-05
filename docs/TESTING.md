@@ -43,3 +43,10 @@ Upstream's a-Shell 2.1.0 documentation does not claim a completed end-to-end iPh
 
 
 Revision 4 browser checks passed at 375, 390 and 1440 pixels for the default a-Shell path, exact clipboard command, terminal-specific copy feedback, tabs and keyboard navigation, existing-SideStore shortcut, and legacy recovery deep links. Six native install/source links were decoded without invoking them. Screenshot inspection caught and corrected a nested disclosure layout issue; focused mobile and desktop checks passed after the CSS fix. The offline kit was rendered at 375 pixels, its HTML/text guide matched the source, and its IPA retained the original checksum. The newly published kit's bytes and SHA-256 were verified.
+
+
+## Guide correction, revision 5
+
+The user requested explicit instructions to tap **Allow** on the Local Discovery pop-up and to select **Nightly → Advanced → 0.7.0-alpha**. The website and offline guide now show that sequence. A read-only check of the pinned siboot 2.1.0 ZIP and current upstream source found a picker difference: `catalog.versions()` returns no historical versions for Nightly, and its UI says “Nightly always installs the latest build.” The guide therefore directs users seeing that screen to the exact 0.7.0-alpha IPA import before proceeding. The Nightly historical-version picker is user-supplied guidance, not independently verified for this pin. The selected release and final install confirmation remain 0.7.0-alpha.
+
+Revision 5 targeted browser checks passed at 375 and 1440 pixels with fresh steps expanded: the permission action, Nightly/Advanced/version sequence and fixed-IPA fallback are readable without overflow. The offline guide passed a 375-pixel render check and matched the kit contents. The published kit checksum was verified. No native install links or bootstrap commands were executed.

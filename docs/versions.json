@@ -14,10 +14,10 @@
       "bytes": 2958995
     },
     {
-      "file": "Wayfarer-install-kit-4.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit-4.zip",
-      "sha256": "36837a128b34c3405da109e5a14752607d3272a92c893a499120597cdcde2b68",
-      "bytes": 2943654
+      "file": "Wayfarer-install-kit-5.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.0-build1/Wayfarer-install-kit-5.zip",
+      "sha256": "c9789ceb6fd666b13776d22c53d73cb6bcdb79afe6da467b6f4f736b29e2e530",
+      "bytes": 2943850
     }
   ],
   "bootstrapScripts": [
@@ -81,11 +81,13 @@
       "route": "legacy-open-minis"
     }
   ],
-  "installationGuideRevision": 4,
+  "installationGuideRevision": 5,
   "recommendedSideStore": {
     "version": "0.7.0-alpha",
     "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
-    "evidence": "User-reported sign-in success. Full a-Shell mini bootstrap and Wayfarer device acceptance remain unverified."
+    "evidence": "User-reported sign-in success. Full a-Shell mini bootstrap and Wayfarer device acceptance remain unverified.",
+    "guideSelection": "Nightly \u2192 Advanced \u2192 0.7.0-alpha",
+    "pickerFallback": "If Nightly only offers Latest, import the fixed 0.7.0-alpha IPA using Custom .ipa \u2192 Paste a download link \u2192 Get."
   },
   "bootstrapCompatibility": "Default: a-Shell mini with siboot 2.1.0, installing SideStore directly. Legacy recovery: existing Open Minis 1.16+ only, with its existing signing store.",
   "defaultBootstrap": {
