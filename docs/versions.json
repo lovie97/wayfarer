@@ -14,10 +14,10 @@
       "bytes": 2976083
     },
     {
-      "file": "Wayfarer-install-kit-10.zip",
-      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-10.zip",
-      "sha256": "208c497a29496e9879fe804a07ccd793c0e10037030e94da4f3f164e1bbbd7cc",
-      "bytes": 2964789
+      "file": "Wayfarer-install-kit-11.zip",
+      "url": "https://github.com/lovie97/wayfarer/releases/download/v0.1.1-build2/Wayfarer-install-kit-11.zip",
+      "sha256": "17a3b84e01aab19b5103501ea723b3ec446255f05ff877df3ec41d1580b08987",
+      "bytes": 2965049
     }
   ],
   "upstreamDownloads": [
@@ -38,7 +38,7 @@
       "route": "default-ashell-mini"
     }
   ],
-  "installationGuideRevision": 10,
+  "installationGuideRevision": 11,
   "recommendedSideStore": {
     "version": "0.7.0-alpha",
     "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
@@ -75,6 +75,7 @@
     "requiresWayfarerIdle": true,
     "failureBehavior": "A failed refresh can stop before VPN disconnection",
     "verifiedAgainstSideStoreCommit": "6032424a0e56c1c319762e786099bdd9186a238b",
-    "physicalDeviceValidation": "VPN selection, cross-account import, daily scheduling and refresh pending"
+    "physicalDeviceValidation": "VPN selection, cross-account import, daily scheduling and refresh pending",
+    "asksForTimeDuringImport": false
   }
 }

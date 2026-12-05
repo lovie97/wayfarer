@@ -1,6 +1,6 @@
 # Install-page verification
 
-Updated 4 December 2026 for guide revision 10 and Wayfarer 0.1.1 (build 2). The application is a development preview.
+Updated 4 December 2026 for guide revision 11 and Wayfarer 0.1.1 (build 2). The application is a development preview.
 
 ## Current setup and user report
 
@@ -9,6 +9,10 @@ The guide uses a-Shell mini → siboot 2.1.0 → SideStore 0.7.0-alpha → Wayfa
 A user confirmed that **SideStore → Stable → Advanced → 0.7.0-alpha** worked and installed Wayfarer on iOS 27. Nightly's picker did not expose that historical build. Revision 8 makes the successful named-version path the default. The fixed official IPA remains a fallback; its ZIP integrity, app metadata, size and SHA-256 were verified. Its download remains available in Help for both starting paths.
 
 The user then reported an immediate connection error after Start while Device Setup showed “Pairing file ready.” Build 1 mapped all failures at one verification stage to an invalid-pairing message. That report does not establish whether the phone rejected the keys, disconnected, or returned an unexpected response. Build 2 distinguishes those errors, labels local storage “Pairing saved,” and provides re-pairing from interrupted-session recovery. Installation through SideStore does not silently complete Wayfarer's own confirmation in Settings.
+
+## Guide 11 and daily time selection
+
+The user reported that importing the shortcut did not ask for a time. The signed derivative has no automation trigger and only asks for VPN selections; its bytes remain unchanged. The guide now states beside the download that adding the shortcut does not set a daily time. Step 3 gives the explicit iOS 27 path **Shortcuts → Refresh Apps with VPN → Edit → Automation → Time of Day**, followed by Daily, enablement, and **Edit → options → Privacy → Allow Running When Locked**. Help explains the missing prompt. The scheduling path was checked against [Apple's current automation guide](https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios). The local macOS signing tool has no supported option to preserve the original newer trigger metadata; the guide does not promise an import-time schedule prompt.
 
 ## Guide 10 and the VPN refresh shortcut
 
@@ -25,6 +29,8 @@ Static workflow and signature verification do not establish physical iPhone impo
 Technical references: [Apple sharing guide](https://support.apple.com/guide/shortcuts/share-shortcuts-apdf01f8c054/ios), [Apple automation guide](https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios), [pinned SideStore intent](https://github.com/SideStore/SideStore/blob/6032424a0e56c1c319762e786099bdd9186a238b/AltStore/Intents/App%20Intents/RefreshAllAppsIntent.swift#L103), [bundle identifier construction](https://github.com/SideStore/SideStore/blob/6032424a0e56c1c319762e786099bdd9186a238b/SideStore/Core/Operations/PipelineOperations/FetchProvisioningProfilesOperation.swift#L143), [signed public VPN import-question fixture](https://github.com/JosssphZhou/poki/blob/e76bb234fb63b1cc18f78b2376f5a66e5a7a562a/native/ios-app/scripts/loopback-shortcut.py), [Wait schema](https://github.com/pfgithub/scpl/blob/f3ee66584f71020cf074c1b154f80519b2fabe31/docs/actions/wait.md).
 
 ## Browser and package evidence
+
+- Revision 11 passed focused checks at 375 and 1440 pixels and offline at 375 pixels: explicit manual time selection, Daily/enablement, Allow Running When Locked, the missing-time-prompt Help entry, guide revision, and overflow/resource checks. The final published kit and checksum match the manifest. Evidence is under `Wayfarer/build/site-checks/guide11/`.
 
 - Revision 10 passed targeted refresh-section checks at 375, 390 and 1440 pixels, plus the offline guide at 375 pixels. All three setup steps, both VPN selections, action replacement order, Wi-Fi/idle guidance and daily schedule setup were checked. No horizontal overflow, JavaScript errors or local resource failures were found; screenshots were inspected. Evidence is under `Wayfarer/build/site-checks/guide10/`.
 - The website and offline shortcut links return identical signed bytes. Kit HTML/text match their sources; shortcut and unchanged IPA hashes match the manifest. The published guide-10 kit and its checksum were downloaded and verified. Native import/execution and account actions were not performed.
